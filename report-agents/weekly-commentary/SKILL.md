@@ -30,7 +30,7 @@ If a file you need is missing, say which one, who owns it, and when a person wou
    python3 code/tools/brain.py find --task weekly-commentary --date 2026-12-14 --comparison latest_only
    ```
 
-   Open each note it lists that could change your answer. If the tool is not available, use [the index](../../brain/sample-company/notes/index.md) and check the status and dates in each note yourself.
+   Open each note it lists that could change your answer. If the tool is not available, use `index.md` in the company's notes folder and check the status and dates in each note yourself.
 4. **Choose the headline.** Follow the judgment note on choosing the headline. Do not skip this step, even when the answer looks obvious.
 5. **Check the facts behind it.** Follow the playbook that fits. Point to the file and row for every number.
 6. **Write the draft.** Use short sentences. Keep what you know apart from what you think.

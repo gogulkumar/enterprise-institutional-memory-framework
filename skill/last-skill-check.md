@@ -2,7 +2,7 @@
 type: Skill check
 title: The last check of the skill
 description: Who checked the learning skill last, the exact version they checked, and why each part changed.
-fingerprint: e916c2057c639c1111d69848cf2b09fe4adb6d794ed129bfe28784378cfcc3cc
+fingerprint: 2c05668c3704f4eb63526025e21580cee04fa66d0eda4c9417dd52c3d9a3ad2b
 checked_on: "2026-12-13"
 checked_by: "The AI agent that wrote the skill. Not independent."
 ---
@@ -22,6 +22,7 @@ checked_by: "The AI agent that wrote the skill. Not independent."
 | Hide a note while owners disagree | A disputed rule stayed in use | L039 |
 | How to handle a corrected old report | The old view could be lost | L041 |
 | Look for missing weeks, quiet weeks and copied text | A rule could come from loud weeks only | L104 |
+| Links to private folders became plain text | They were broken in the public repo | - |
 | A used hidden case leaves the test set | A test could prove nothing | L106 |
 
 ## Result

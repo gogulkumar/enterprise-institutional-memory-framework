@@ -32,7 +32,7 @@ The review checklist uses example file names. It says that equal files count. He
 | `team_learning_radar.yaml` | [settings/topics.md](../../settings/topics.md) |
 | `responsibilities.yaml` | [settings/responsibilities.yaml](../../settings/responsibilities.yaml) |
 | `brain/subjects.yaml` | The subject, other names and links at the top of each note, and the map |
-| `brain/` and `learning-runs/` | [brain/](../../brain/README.md), one folder for each company |
+| `brain/` and `learning-runs/` | `brain/`, one folder for each company. It stays on your own computer |
 | `working_notes.md` | `evidence.md` and `coverage.md` in each run |
 | `proposals/{id}.md` | `proposed.md` in each run |
 | `review.md` | `decision.md` in each run |

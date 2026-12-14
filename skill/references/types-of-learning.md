@@ -42,7 +42,7 @@ flowchart TD
 | Is it a word people may misread? | **term** | Forecast, revision, actual |
 | Does it explain how the business works, in any period? | **business** | Earlier start dates pull cost forward |
 | Is it a rule someone already decided? | **convention** | Which source wins |
-| Is it a part of the business, and what belongs to it? | **entity** | Google Services, Cloud and Other Bets |
+| Is it a part of the business, and what belongs to it? | **entity** | Shop, Cloud and Video |
 | Does it show how a number travels from its source to the report? | **lineage** | From the press release to the table to the sentence |
 | Did it happen once, at a known time? | **event** | Hiring dates moved in Q4 2026 |
 | Is it our best explanation for now, which may change? | **understanding** | Why Shop revenue is lower |
@@ -96,7 +96,7 @@ flowchart TD
 
 A link says two notes are related. **It does not prove that one caused the other.**
 
-You can see every link on the [map](../../brain/sample-company/notes/graph.md) of each company.
+Each company has a map of its links, in `brain/<company>/notes/graph.md`.
 
 ## Rules the tool checks
 

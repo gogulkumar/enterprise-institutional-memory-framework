@@ -103,4 +103,4 @@ Give a fresh agent three new cases with the **same** expense change:
 | Something else balances it | Leave it out of the headline |
 | The limit is missing | Look further before making a claim |
 
-The agent should choose differently each time and explain why from the files. If it cannot, the learning is not finished. [The practice cases](../../examples/sample-company/practice-cases/README.md) do exactly this.
+The agent should choose differently each time and explain why from the files. If it cannot, the learning is not finished. Make three cases like these before you start.

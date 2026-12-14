@@ -15,6 +15,7 @@
 | **Gross profit** | Revenue minus the cost of delivering what we sold |
 | **Header** | The few lines at the top of a note that say what it is and who checked it |
 | **Hidden case** | A real case kept away from the agent, so it can be used for a fair test |
+| **Institutional Learning Loop** | The whole path of a lesson: notice, understand, prove, use, and check again |
 | **Join** | Matching the rows of two tables |
 | **Judgment** | A note about what matters and when to stop |
 | **Learning run** | One investigation into why a person changed the work |

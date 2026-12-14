@@ -11,7 +11,7 @@ owner: "human:finance-lead"
 - **What it is for:** to catch a claim that could lead to a wrong decision, before the meeting.
 - **What goes in:** the draft, the tables behind it, dated plans and the two forecasts that may be compared.
 - **What comes out:** one page with what is proven, what is not, safer wording and open questions.
-- **Good looks like:** [this review](../examples/sample-company/profit-review/good-review.md). It splits $500M into what is proven and what is not. It is an answer key, so do not show it to an agent you are testing.
+- **Good looks like:** a short review that splits the amount. For example: "$350M of the $500M is a bill that moved to next quarter. The other $150M has no explanation yet."
 - **Comparison allowed:** two approved forecasts for the same quarter, unless the run says otherwise.
 - **Known gaps:** the cost owner's breakdown often arrives late.
 - **Stop here:** do not learn spelling, layout or one person's writing style.

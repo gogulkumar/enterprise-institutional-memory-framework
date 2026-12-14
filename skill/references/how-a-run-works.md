@@ -10,7 +10,7 @@ A learning run is one folder that holds one investigation, from "why did this ch
 
 Nothing here is live. The agent that writes drafts never reads this folder.
 
-Two examples: [LR-101](../../brain/alphabet/learning-runs/LR-101/run.md) is a real one that failed its test. [LR-042](../../brain/sample-company/learning-runs/LR-042/run.md) is the made-up $18M story.
+Two examples: the [README](../../README.md#a-real-lesson-from-start-to-end) shows a real run that failed its test. [This guide](../../guides/2-how-it-learns.md) follows a made-up one, step by step.
 
 ## What is in a run
 

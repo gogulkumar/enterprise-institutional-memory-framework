@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Look after a company's brain: check it, search it, and release approved changes.
 
-Each company has a folder in brain/. Add --company alphabet before the command to choose one.
+Each company has a folder in brain/. Add --company NAME before the command to choose one.
 Without it, the tool uses brain/sample-company. "check" always looks at all of them.
 
   brain.py check                     check every note, link and learning run
@@ -47,6 +47,8 @@ COMPARISONS = {"any", "latest_only", "forecast_vs_forecast"}
 RUN_FILES = ["run.md", "sources.md", "questions.md", "before.md", "evidence.md", "coverage.md",
              "proposed.md", "test-plan.md", "after.md", "decision.md"]
 # The check looks only here, so other folders in the repo can have their own rules.
+PRIVATE = ["brain", "examples"]  # git ignores these, so public pages must not link to them
+NAMES = "settings/private-names.txt"  # git ignores this list, because it holds the names we must not publish
 CHECKED = ["guides", "skill", "examples", "brain", "report-agents", "settings", "code"]
 SKILL_FILES = ["SKILL.md", "prompts/*.md", "references/*.md"]
 TRIAL_MARK = "THIS_IS_A_TEST_COPY"
@@ -428,10 +430,33 @@ def check_runs(root, company=SAMPLE):
     return problems
 
 
+def check_names(root):
+    """No file, file name or picture may hold a name from the private list."""
+    listed = root / NAMES
+    if not listed.is_file():
+        return []
+    names = [line.strip() for line in listed.read_text(encoding="utf-8").splitlines()
+             if line.strip() and not line.startswith("#")]
+    if not names:
+        return []
+    find_name = re.compile("|".join(rf"(?<![a-z]){re.escape(name)}(?![a-z])" for name in names), re.I)
+    problems = []
+    for path in sorted(root.rglob("*")):
+        relative = path.relative_to(root)
+        if not path.is_file() or relative.as_posix() == NAMES or set(relative.parts) & {".git", ".venv", "__pycache__"}:
+            continue
+        text = path.read_bytes().decode("utf-8", "ignore").replace("_", " ")
+        hits = len(find_name.findall(text)) + len(find_name.findall(relative.as_posix().replace("_", " ")))
+        if hits:
+            problems.append(f"{relative}: holds a private name, {hits} time(s)")
+    return problems
+
+
 def check(root, today):
     """Return (problems, reminders)."""
-    problems, reminders = [], []
-    for path in sorted(path for folder in CHECKED for path in (root / folder).rglob("*.md")):
+    problems, reminders = check_names(root), []
+    pages = [root / "README.md", *(path for folder in CHECKED for path in (root / folder).rglob("*.md"))]
+    for path in sorted(pages):
         relative = path.relative_to(root)
         if any(part.startswith(".") or part == "handoffs" for part in relative.parts):
             continue
@@ -441,6 +466,7 @@ def check(root, today):
         except (yaml.YAMLError, ValueError) as error:
             problems.append(f"{relative}: cannot read the header ({error})")
             continue
+        public = relative.parts[0] not in PRIVATE
         if path.name not in {"README.md", "index.md", "graph.md"} and relative.parts[0] not in {"guides"}:
             needed = ("name", "description") if path.name == "SKILL.md" else ("type", "title", "description")
             problems += [f"{relative}: missing '{key}'" for key in needed if not header.get(key)]
@@ -448,7 +474,10 @@ def check(root, today):
         for target in LINK.findall(prose):
             if re.match(r"[a-z]+:|#", target):
                 continue
-            if not (path.parent / target.split("#")[0]).exists():
+            place = Path(os.path.normpath(path.parent / target.split("#")[0]))
+            if public and any(place.is_relative_to(root / folder) for folder in PRIVATE):
+                problems.append(f"{relative}: links to {target}, which is private and missing in the public repo")
+            elif not place.exists():
                 problems.append(f"{relative}: broken link to {target}")
     if problems:
         return problems, reminders
@@ -773,7 +802,7 @@ def main(argv=None):
             command.add_argument("--why", required=True)
     args = parser.parse_args(argv)
     root = args.root.resolve()
-    if args.company not in companies(root):
+    if args.command not in {"new", "fingerprint", "check"} and args.company not in companies(root):
         parser.error(f"there is no brain/{args.company}/notes")
 
     if args.command == "check":

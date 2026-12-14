@@ -21,7 +21,7 @@ So it starts with the cost dates. That one file can change the answer.
 
 ## Following a second question
 
-Shop revenue fell by $400M. A [memory note](../brain/sample-company/notes/memory/shop-customers-expected-back.md) says one group of customers should come back soon. Now a second question makes sense: is this the same group?
+Shop revenue fell by $400M. A memory note says one group of customers should come back soon. Now a second question makes sense: is this the same group?
 
 If it is a different group, the note does not apply. The agent must check and not assume.
 

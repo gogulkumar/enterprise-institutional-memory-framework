@@ -15,9 +15,9 @@ Steps 1 to 4 need no automation.
 
 ## Make it yours
 
-1. Read the [$18M example](../brain/sample-company/learning-runs/LR-042/run.md) from start to end.
+1. Read [the $18M example](2-how-it-learns.md) from start to end.
 2. Copy this repo to a **private** place. Your notes will hold real company information.
-3. Replace the sample notes in the [brain](../brain/sample-company/notes/index.md) with a few of your own. Five good notes are better than fifty.
+3. Make a folder `brain/<your company>/notes/`, and write a few notes of your own. [This page](../skill/references/what-a-note-looks-like.md) shows how. Five good notes are better than fifty.
 4. Update the [scope list](../settings/topics.md) and write a [brief](../settings/weekly-commentary-brief.md) for one job.
 5. Run `python3 code/tools/brain.py index`, and then `python3 code/tools/brain.py check`.
 

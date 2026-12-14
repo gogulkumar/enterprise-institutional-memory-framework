@@ -19,6 +19,7 @@ TODAY = NOW.date()
 TARGET = "brain/sample-company/notes/judgment/choosing-the-headline.md"
 
 
+@unittest.skipUnless((REPO / "brain/sample-company").is_dir(), "needs the local folders brain/ and examples/")
 class BrainTest(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
@@ -64,6 +65,23 @@ class BrainTest(unittest.TestCase):
         with (self.root / "brain/sample-company/notes/index.md").open("a") as file:
             file.write("extra\n")
         self.assertIn("out of date", brain.check(self.root, TODAY)[0][0])
+
+    def test_private_names_are_found_in_text_file_names_and_pictures(self):
+        name_to_block = "Ac" + "me Rockets"  # in two parts, so this file does not hold the name
+        (self.root / brain.NAMES).write_text(f"# a comment\n{name_to_block}\n")
+        self.assertEqual(brain.check(self.root, TODAY)[0], [])
+        for name in ("guides/words.md", "images/hero.svg"):
+            with (self.root / name).open("a") as file:
+                file.write(f"\n<!-- {name_to_block.lower()} -->\n")
+        (self.root / f"images/{name_to_block.lower().replace(' ', '_')}.txt").write_text("nothing")
+        found = " ".join(brain.check(self.root, TODAY)[0])
+        for name in ("words.md", "hero.svg", "rockets.txt"):
+            self.assertIn(name, found)
+
+    def test_public_pages_must_not_link_to_private_folders(self):
+        page = self.root / "guides/words.md"
+        page.write_text(page.read_text() + "\n[a note](../brain/sample-company/README.md)\n")
+        self.assertIn("private and missing in the public repo", " ".join(brain.check(self.root, TODAY)[0]))
 
     def test_find_respects_task_date_and_comparison(self):
         self.assertIn("hiring-dates-moved-2026-q4", self.names())
@@ -240,7 +258,7 @@ class BrainTest(unittest.TestCase):
         others = {p.relative_to(b): p.read_bytes() for p in b.rglob("*") if p.is_file()}
         self.assertEqual(files.keys(), others.keys())
         self.assertEqual([str(p) for p in files if files[p] != others[p]], [TARGET])
-        self.assertFalse([p for p in files if any(w in str(p) for w in ("answer", "learning-runs", "ledger", "LR-042", "evaluation", "alphabet"))])
+        self.assertFalse([p for p in files if any(w in str(p) for w in ("answer", "learning-runs", "ledger", "LR-042", "evaluation", "public-company"))])
         for copy, revision in ((a, 3), (b, 4)):
             found = {p.stem: h["x-brain"]["version"] for p, h, _ in
                      brain.find(copy, "weekly-commentary", dt.date(2027, 2, 8), "latest_only")}
@@ -287,35 +305,35 @@ class BrainTest(unittest.TestCase):
         self.assertIn("choosing-the-headline", self.names())
 
     def test_approve_needs_a_person_and_approved_notes_first(self):
-        notes = self.root / "brain/alphabet/notes"
+        notes = self.root / "brain/public-company/notes"
         with self.assertRaisesRegex(brain.Refused, "only a person"):
-            brain.approve(self.root, notes / "knowledge/traffic-costs.md", "learning-skill/2", NOW, "alphabet")
+            brain.approve(self.root, notes / "knowledge/traffic-costs.md", "learning-skill/2", NOW, "public-company")
         with self.assertRaisesRegex(brain.Refused, "not live"):
-            brain.approve(self.root, notes / "knowledge/operating-margin.md", "human:someone", NOW, "alphabet")
-        brain.approve(self.root, notes / "knowledge/traffic-costs.md", "human:someone", NOW, "alphabet")
+            brain.approve(self.root, notes / "knowledge/operating-margin.md", "human:someone", NOW, "public-company")
+        brain.approve(self.root, notes / "knowledge/traffic-costs.md", "human:someone", NOW, "public-company")
         self.assertEqual(brain.check(self.root, TODAY)[0], [])
-        found = brain.find(self.root, "quarterly-review", TODAY, "latest_only", company="alphabet")
+        found = brain.find(self.root, "quarterly-review", TODAY, "latest_only", company="public-company")
         self.assertEqual([path.stem for path, _, _ in found], ["traffic-costs"])
 
     def test_ended_expectations_are_hidden_unless_asked_for(self):
-        options = {"task": "quarterly-review", "date": TODAY, "comparison": "latest_only", "company": "alphabet", "drafts": True}
-        ended = {"equipment-spending-2025", "youtube-after-elections"}
+        options = {"task": "quarterly-review", "date": TODAY, "comparison": "latest_only", "company": "public-company", "drafts": True}
+        ended = {"equipment-spending-2025", "video-after-elections"}
         self.assertFalse(ended & {path.stem for path, _, _ in brain.find(self.root, **options)})
         self.assertLessEqual(ended, {path.stem for path, _, _ in brain.find(self.root, **options, ended=True)})
 
     def test_drafts_are_hidden_unless_asked_for(self):
-        options = {"task": "quarterly-review", "date": TODAY, "comparison": "latest_only", "company": "alphabet"}
+        options = {"task": "quarterly-review", "date": TODAY, "comparison": "latest_only", "company": "public-company"}
         self.assertEqual(list(brain.find(self.root, **options)), [])
         found = {path.stem for path, _, _ in brain.find(self.root, **options, drafts=True)}
         self.assertIn("equipment-spending-2026", found)
 
     def test_an_idea_that_failed_its_test_cannot_be_released(self):
-        run = self.root / "brain/alphabet/learning-runs/LR-101"
+        run = self.root / "brain/public-company/learning-runs/LR-101"
         with self.assertRaises(brain.Refused):
-            brain.release(self.root, run, NOW, "alphabet")
+            brain.release(self.root, run, NOW, "public-company")
 
     def test_the_sealed_prediction_has_not_changed(self):
-        run = self.root / "brain/alphabet/learning-runs/LR-101"
+        run = self.root / "brain/public-company/learning-runs/LR-101"
         self.assertIn(brain.fingerprint(run / "prediction.md"), (run / "test-plan.md").read_text())
 
     def test_the_review_checklist_has_every_check(self):
