@@ -32,6 +32,38 @@ flowchart TD
     J --> J1[choice]
 ```
 
+*The examples on this page are made up, and come from a finance team. Yours will look different.*
+
+## Definitions
+
+A **lesson** is one thing the team knows, written on one page, with proof.
+
+There are four families:
+
+- **Knowledge** is something that is true until someone changes it.
+- **Memory** is something that belongs to a time. Without a date, it is not memory.
+- A **playbook** is how to do a piece of work, step by step.
+- **Judgment** is how to choose when there is more than one option.
+
+Each family has its own kinds:
+
+| Kind | What it is | What it is not |
+|---|---|---|
+| **table** | Where data sits, and what one row means | The data itself |
+| **join** | How two tables fit together, and the condition that matches them | A list of columns |
+| **metric** | A number, and how it is built | The value of that number today |
+| **term** | What the team means by a word | What a dictionary says |
+| **business** | How one thing moves another, in any period | Something that happened once |
+| **convention** | A rule someone already decided | A habit nobody decided |
+| **entity** | A part of the business, and what belongs to it | The table that holds its data |
+| **lineage** | The path of a number, from its source to the report | The number itself |
+| **event** | Something that happened once, at a known time | A rule |
+| **understanding** | Our best explanation today, and what else could explain it | A proven fact |
+| **expectation** | Something we believe **will happen**, **by a date**, for **a reason**. Later we can check it: met or missed | A wish, a target or a rule |
+| **watch** | A question we cannot answer yet, and what would answer it | A belief about the answer |
+| **steps** | How to do a piece of work, and how to check the result | Whether the work is worth doing |
+| **choice** | What to pick, why, and when to pick differently. It comes from a real event or a written policy | A personal taste, or a copied edit |
+
 ## Which kind is it?
 
 | Ask this | If yes, it is | Example |

@@ -30,7 +30,7 @@ def settings(name, folder=HERE):
 
 def jobs():
     """What each job is, by its id."""
-    return {job["id"]: job for job in settings("responsibilities.yaml", ROOT / "settings")["responsibilities"]}
+    return {job["id"]: job for job in settings("responsibilities.yaml", HERE)["responsibilities"]}
 
 
 def now():

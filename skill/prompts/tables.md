@@ -36,7 +36,7 @@ The table itself with real rows, its column list, the query people use today, an
 
 ### When the obvious answer is wrong
 
-**Example.** The total is twice as high after a join, so spending must have doubled. But one team had two owners, and each row was counted twice.
+**Made-up example.** After a join, a school has twice as many students as last year. But some students have two addresses, and each row was counted twice.
 
 ## Keep apart
 

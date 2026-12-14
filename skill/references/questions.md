@@ -17,7 +17,7 @@ Use these to start. They are not a form to fill in. Skip what does not help, and
 5. **Check if it repeats.** Does it happen in separate weeks, or was the same text copied?
 6. **Look for the exception.** Find a time when the pattern did not hold.
 
-A good question is narrow. "How does the team write about Shop revenue?" is too wide. Try this: "In the last four weeks, which Shop changes above $50M were left out, and which smaller ones were included? What explains it?"
+A good question is narrow. "How does the team write its updates?" is too wide. Try this: "In the last four updates, which large changes were left out, and which smaller ones were included? What explains it?"
 
 ## 22 questions about the work
 

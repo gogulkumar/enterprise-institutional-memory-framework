@@ -2,7 +2,7 @@
 
 This page shows what happens in real situations. Which question comes in, which notes get used, in which order, and what is learned.
 
-All names and numbers are made up.
+All names and numbers are made up, and come from a finance team. The paths are the same for any kind of work.
 
 ## The loop
 
@@ -312,4 +312,4 @@ This is the check on the skill **itself**. See section 5 of [the review checklis
 | 8. Not complete | Weak answers | any | A narrower note, or more learning |
 | 9. The skill changed | An edit to the skill | none | A skill that was checked |
 
-Next: check your own setup with the [checklists](../skill/checklist/README.md).
+Next: check your own setup with the [checklists](../skill/checklist/start-here.md).

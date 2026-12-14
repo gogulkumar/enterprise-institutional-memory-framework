@@ -11,6 +11,24 @@ description: Find out why a person changed the work, and propose one small, test
 
 > Copying an edit is not learning. Learning is knowing when the same edit would be wrong.
 
+## What this skill brings, and what the team brings
+
+| The skill brings | The team brings |
+|---|---|
+| How to investigate a change | What matters to them, and why |
+| Which questions to ask | The answers |
+| What a good lesson must contain | The facts, words, numbers and rules in it |
+| How to test a lesson | Real cases, and the decision to use it |
+
+**This skill knows nothing about the team's work.** So follow these four rules:
+
+1. **Use only the team's own files, brief and approved notes.** The examples in these pages are made up. Never use their amounts, limits, words or rules.
+2. **Do not look for our examples in their work.** One example is about a spending limit. Most teams have no such thing. Find what matters **here**.
+3. **Never fill a gap with a guess.** Thin files give a thin result. Say what is missing, and what would help.
+4. **Do not promise a better result.** Only the team's own test can show that. If the old way does as well, say so.
+
+If `brain/<team>/` does not exist yet, run `python3 code/tools/brain.py start NAME`, and ask the person to fill in the brief.
+
 ## Five ways to start
 
 | How it starts | What to do first | How far to go |
@@ -38,18 +56,18 @@ Decide this before you write anything.
 
 ## Step 1. Agree on what to improve
 
-Read [the scope list](../settings/topics.md) and the brief for the job. Which decision should get better? If "learn this" could mean two things, ask which one. If the topic is not on the scope list, ask before you start.
+Read `topics.md` and `brief.md` in `brain/<team>/`. Which decision should get better? If "learn this" could mean two things, ask which one. If the topic is not on the scope list, ask before you start.
 
 If there is a deadline today, finish the work first. Use facts you can check and say what is uncertain. Learn after the deadline.
 
 ## Step 2. Save the starting point
 
-Open a new folder in `brain/<company>/learning-runs/`. The files it needs are in [how a run works](references/how-a-run-works.md). Before you read for meaning:
+Open a new run: `python3 code/tools/brain.py learn "a short title"`. It makes all the pages. [How a run works](references/how-a-run-works.md) explains them. Before you read for meaning:
 
 - List the files in `sources.md`: the version, and what each one can and cannot prove. Mark copies. A copy is not new proof.
 - Write the five questions in `questions.md`.
 - Search the brain for a note that already covers this. Look at the notes it connects to as well.
-- Set aside a few whole weeks for testing. Do not open them.
+- Ask the tester to set aside a few past cases. Do not open them.
 - In a fresh session, do the job with today's guidance. Save the result in `before.md`. If you have already seen the answer, write `unknown`.
 
 ## Step 3. Find out what went wrong
@@ -63,7 +81,7 @@ Do this before you suggest a new note.
 | The steps were wrong | Correct the playbook |
 | The agent made a poor choice | Correct the judgment note |
 | A good note exists, but was not found | Fix the search. Do not write a second note |
-| The note was found, but not used | Fix the task skill |
+| The note was found, but not used | Fix the instructions of that job |
 | The note was right before, and the world changed | Close it, and write a new version |
 | It was one person's taste, one time | Write down "no change" and why |
 
@@ -92,17 +110,17 @@ Compare the draft with the version a person **confirmed** as reviewed. A newer v
 
 Use [the questions](references/questions.md), and answer the ones you must ask yourself. Write each finding on an [evidence card](references/evidence-card.md).
 
-Look hard for a case where your idea would be **wrong**. Look in quiet weeks too. Write in `coverage.md`:
+Look hard for a case where your idea would be **wrong**. Look in quiet periods too. Write in `coverage.md`:
 
-- which weeks are missing
+- which periods or cases are missing
 - which small changes nobody wrote about
-- which texts were only copied from the week before
+- which texts were only copied from the time before
 
 ## Step 6. Ask a person only what the files cannot tell you
 
-Bring your best answer and one clear question. For example:
+Bring your best answer and one clear question, in this form:
 
-> "Earlier start dates seem to put us $6M over the limit. What decision did that create?"
+> "I can see **[what changed]**. It looks like **[your best explanation]**, because **[proof]**. What did it change for the reader?"
 
 Do not ask, "Can you explain this document?" An answer explains a decision. It does not approve a change.
 
@@ -121,7 +139,7 @@ Fill in `coverage.md`. Can you see it, understand it, explain it, tell it apart 
 
 ## Step 9. Hand it over for testing
 
-You cannot mark your own work. A fresh session answers the five questions again for `after.md`, side by side with `before.md`. A different person reviews it and runs the test. The owner decides. Do not open the `code/test-answers/` folder. See [how a change is approved](references/how-a-run-works.md).
+You cannot mark your own work. A fresh session answers the five questions again for `after.md`, side by side with `before.md`. A different person reviews it and runs the test. The owner decides. Do not open the `test-answers/` folder. See [how a change is approved](references/how-a-run-works.md).
 
 If a hidden case was used to teach, it is not hidden any more. Take it out of the test set, and ask the tester for a new one.
 

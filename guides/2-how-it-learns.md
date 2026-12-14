@@ -6,7 +6,7 @@ Here is the story. An AI agent wrote a weekly note and led with **revenue, up $1
 
 The team was $12M under its spending limit. Earlier hiring added $18M, so it was now $6M over. Someone had to decide what to do.
 
-*The story is made up.*
+*The story is made up, and it is about finance. The steps are the same for any work: a support reply, a product text, a lesson plan.*
 
 ## 1. Choose the decision to improve
 

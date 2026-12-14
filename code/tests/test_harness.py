@@ -27,10 +27,10 @@ class HarnessTest(unittest.TestCase):
             shutil.copy(REPO / "code/automation" / name, self.folder)
         self.rules(watching=True, dispatching=True, background_learning=True)
         self.write("sources.yaml", {"sources": [
-            {"id": "plan", "path": "plan.csv", "job": "draft-challenge", "priority": "P1"},
+            {"id": "plan", "path": "plan.csv", "job": "check-draft", "priority": "P1"},
             {"id": "review", "path": "review.md", "job": "learn-from-work", "priority": "P3"}]})
         self.write("calendar_sla.yaml", {"deadlines": [
-            {"id": "weekly", "task_skill": "weekly-commentary", "due": "2026-12-14",
+            {"id": "weekly", "task_skill": "write-report", "due": "2026-12-14",
              "start_days_before": 1, "priority": "P0", "ready_when_file_exists": "forecast.csv"}]})
         (self.root / "plan.csv").write_text("a,1\n")
         (self.root / "review.md").write_text("old\n")
@@ -82,10 +82,9 @@ class HarnessTest(unittest.TestCase):
         self.assertEqual(self.change_plan("a,1\n\n"), (0, []))
         self.assertEqual(self.change_plan("a,2\n\n"), (1, []))
 
-    def test_a_review_starts_a_comparison_and_not_learning(self):
-        jobs = {source["id"]: source["job"] for source in store.settings("sources.yaml")["sources"]}
-        self.assertEqual(jobs["weekly-review"], "compare-review")
-        self.assertNotIn("learn-from-work", jobs.values())
+    def test_the_repo_starts_with_no_sources_and_no_dates(self):
+        self.assertEqual(store.settings("sources.yaml")["sources"], [])
+        self.assertEqual(store.settings("calendar_sla.yaml")["deadlines"], [])
 
     def test_a_missing_file_is_an_error_and_the_change_is_not_lost(self):
         self.watch()
@@ -124,7 +123,7 @@ class HarnessTest(unittest.TestCase):
     def test_a_job_without_instructions_is_shown_and_does_not_block(self):
         self.write("sources.yaml", {"sources": [
             {"id": "odd", "path": "review.md", "job": "make-tea", "priority": "P0"},
-            {"id": "plan", "path": "plan.csv", "job": "draft-challenge", "priority": "P1"}]})
+            {"id": "plan", "path": "plan.csv", "job": "check-draft", "priority": "P1"}]})
         self.watch()
         (self.root / "review.md").write_text("new\n")
         self.change_plan()

@@ -1,6 +1,12 @@
+---
+type: Guide
+title: "The checklists"
+description: "What is in this folder, and where to start."
+---
+
 # The checklists
 
-**Latest result:** [the skill, checked against all 153 checks](results-2026-12-13.md). 64 pass, 53 fail, 27 are blocked and 9 do not apply.
+**Our last check:** [all 153 checks](results-2026-12-13.md), on our own sample. 64 pass, 53 fail, 27 are blocked and 9 do not apply.
 
 | Checklist | Use it to | Size |
 |---|---|---|
@@ -28,17 +34,17 @@ The review checklist uses example file names. It says that equal files count. He
 |---|---|
 | `learning-skill/SKILL.md` | [skill/SKILL.md](../SKILL.md) |
 | `deliverables/weeklee/judgment.md` and the other prompts | [skill/prompts/](../prompts/judgment.md) |
-| `deliverables/weeklee/brief.md` | [settings/weekly-commentary-brief.md](../../settings/weekly-commentary-brief.md) |
-| `team_learning_radar.yaml` | [settings/topics.md](../../settings/topics.md) |
-| `responsibilities.yaml` | [settings/responsibilities.yaml](../../settings/responsibilities.yaml) |
+| `deliverables/weeklee/brief.md` | `brief.md` in the team's folder |
+| `team_learning_radar.yaml` | `topics.md` in the team's folder |
+| `responsibilities.yaml` | [code/automation/responsibilities.yaml](../../code/automation/responsibilities.yaml) |
 | `brain/subjects.yaml` | The subject, other names and links at the top of each note, and the map |
-| `brain/` and `learning-runs/` | `brain/`, one folder for each company. It stays on your own computer |
+| `brain/` and `learning-runs/` | `brain/`, one folder for each team. It stays on your own computer |
 | `working_notes.md` | `evidence.md` and `coverage.md` in each run |
 | `proposals/{id}.md` | `proposed.md` in each run |
 | `review.md` | `decision.md` in each run |
-| `task-skills/weeklee/SKILL.md` | [report-agents/weekly-commentary/SKILL.md](../../report-agents/weekly-commentary/SKILL.md) |
-| `activation_harness/` | [code/automation/](../../code/automation/README.md) |
-| `private/reference.md` and `private/holdouts.md` | [code/test-answers/](../../code/test-answers/README.md) |
+| `task-skills/weeklee/SKILL.md` | [report-agents/write-report/SKILL.md](../../report-agents/write-report/SKILL.md) |
+| `activation_harness/` | [guides/7-working-alone.md](../../guides/7-working-alone.md) |
+| `private/reference.md` and `private/holdouts.md` | `test-answers/` in the team's folder |
 | `x-fpa-...` fields | The fields under `x-brain` |
 
 Lines marked 🔧 in the second and third lists are also checked by `python3 code/tools/brain.py check`. The tool can see that something is there. Only a person can see if it is good.

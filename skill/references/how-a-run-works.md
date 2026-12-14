@@ -29,9 +29,13 @@ Every file is plain English, with its facts on top.
 | End | `after.md` | Fresh answers, side by side with the starting point |
 | End | `decision.md` | The review, the test result and the owner's decision |
 
-The correct answers are not here. They are in a [separate folder for the tester](../../code/test-answers/README.md).
+The correct answers are not here. They are in a separate folder for the tester, `test-answers/`.
 
-To start a new run, copy the LR-042 folder, give it a new number and clear the old content.
+To start a new run, with all its pages:
+
+```bash
+python3 code/tools/brain.py learn "a short title"
+```
 
 ## How "before", "learning" and "after" are tied together
 
@@ -73,13 +77,13 @@ There are three separate questions, and three separate answers.
 Get the fingerprint of the proposed text. A fingerprint is a short code that changes if even one letter changes.
 
 ```bash
-python3 code/tools/brain.py fingerprint brain/sample-company/learning-runs/LR-042/proposed.md
+python3 code/tools/brain.py fingerprint brain/my-team/learning-runs/LR-001/proposed.md
 ```
 
 The reviewer, the tester and the owner fill in the top of `decision.md`. Then run:
 
 ```bash
-python3 code/tools/brain.py release brain/sample-company/learning-runs/LR-042
+python3 code/tools/brain.py release brain/my-team/learning-runs/LR-001
 ```
 
 The tool says no if:
@@ -89,7 +93,7 @@ The tool says no if:
 - the owner has not approved it
 - the text changed after it was reviewed, tested or approved
 - the author is also the reviewer, the tester or the owner
-- the live note changed after the proposal was written
+- the live note changed after the proposal was written, or a "new" note already exists
 - the new note breaks a rule in the [types of learning](types-of-learning.md)
 
 When it says yes, it records who approved it in `approvals.md`. It also saves the old note in `brain/<company>/notes/history/`, puts the new one in place, and rebuilds the list and the map.
@@ -99,7 +103,7 @@ When it says yes, it records who approved it in `approvals.md`. It also saves th
 If a new note causes problems, bring back the one before it:
 
 ```bash
-python3 code/tools/brain.py undo brain/sample-company/notes/judgment/choosing-the-headline.md --by human:finance-lead
+python3 code/tools/brain.py undo brain/my-team/notes/judgment/my-note.md --by human:NAME
 ```
 
 The tool checks that the old text is exactly the text that was approved.

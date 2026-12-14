@@ -40,7 +40,7 @@ Reports from several periods in date order, the plans from that time, and actual
 
 ### When the obvious answer is wrong
 
-**Example.** Cost fell in the same month a new tool arrived. The tool must be the reason. But a bill had moved to the next quarter. Two things at the same time are not cause and effect.
+**Made-up example.** A support team gets fewer tickets in the month a new tool arrived. The tool must be the reason. But it was also a holiday month. Two things at the same time are not cause and effect.
 
 ## Keep apart
 

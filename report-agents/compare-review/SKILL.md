@@ -13,7 +13,7 @@ description: Compare a draft with the version a person reviewed, and decide if t
 
 Check that a person **confirmed** the version as reviewed. A newer file is not enough. If nobody confirmed it, stop and say so.
 
-Use the draft that was sent, the reviewed version, and the numbers people had on that day.
+Use the draft that was sent, the reviewed version, and what people knew on that day.
 
 ## Steps
 
@@ -21,7 +21,7 @@ Use the draft that was sent, the reviewed version, and the numbers people had on
 2. Search the brain for a note that explains it:
 
    ```bash
-   python3 code/tools/brain.py find --task weekly-commentary --date 2026-12-14 --comparison latest_only --subject headline
+   python3 code/tools/brain.py find --task NAME-OF-THE-REPORT
    ```
 
 3. Put each difference in one group:
@@ -44,6 +44,6 @@ A table with the difference, the group, and the proof. Then one sentence: "Learn
 
 - Guess why the person made a change.
 - Start learning for a style change.
-- Read the ledger, `code/test-answers/` or any answer key.
+- Read the ledger or `test-answers/`.
 
 **You are done when** every difference has a group. "Nothing to learn" is a good result.

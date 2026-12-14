@@ -1,13 +1,8 @@
 # The only files the watcher may look at. Only a person changes this file.
-# 'job' is the skill to use when the file changes.
+# It is empty on purpose. Copy the example, remove the # signs, and use your own files.
 
-sources:
-  - id: weekly-review
-    path: examples/sample-company/weekly-commentary/review-15.md
-    job: compare-review         # compare first. Learning starts only if nothing explains the change
-    priority: P2
-
-  - id: service-schedule
-    path: examples/sample-company/profit-review/schedule.csv
-    job: draft-challenge
-    priority: P1
+sources: []
+#  - id: reviewed-report
+#    path: examples/my-team/reviewed.md
+#    job: compare-review         # compare first. Learning starts only if nothing explains the change
+#    priority: P2

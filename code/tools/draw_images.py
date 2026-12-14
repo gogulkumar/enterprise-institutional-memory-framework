@@ -85,6 +85,20 @@ def hero():
         ring(880, 262, 140), lines(880, 256, ["One", "lesson"], 27, 32, color="#ffffff", weight=700, anchor="middle")], NAVY)
 
 
+def problem():
+    parts = [text(48, 60, "The same correction, again and again", 30, INK, 700),
+             text(48, 92, "The AI sees that its work was changed. Nobody tells it why.", 18, SOFT)]
+    for i, week in enumerate(("Week 1", "Week 2", "Week 3")):
+        x = 48 + i * 376
+        parts += [text(x, 138, week, 20, INK, 700), box(x, 154, 352, 62, "#f4f4f4", GRID, 10), text(x + 18, 192, "The AI makes a mistake", 19, INK),
+                  arrow(x + 176, 218, x + 176, 238), box(x, 244, 352, 62, PHASES[0][2], GRID, 10), text(x + 18, 282, "A person corrects it", 19, INK),
+                  arrow(x + 176, 308, x + 176, 328), box(x, 334, 352, 62, "#fdf0ef", BAD, 10), text(x + 18, 372, "The reason is lost", 19, BAD, 700), mark(x + 318, 365, False)]
+        if i < 2:
+            parts.append(f'<path d="M{x + 352} 365 H{x + 364} V185 H{x + 371}" stroke="{SOFT}" stroke-width="2.5" fill="none" marker-end="url(#tip)"/>')
+    parts.append(text(600, 440, "The person pays for the same lesson every week. The AI never learns it.", 20, INK, 700, "middle"))
+    save("the-problem", 1200, 470, "Each week the AI makes a mistake, a person corrects it, and the reason is lost.", parts)
+
+
 def loop():
     steps = [[("Something new arrives", ["An edit, a file, an answer,", "or a date that is due."]),
               ("Compare", ["What is different, and why?", "Only style? Stop here."]),
@@ -146,8 +160,8 @@ def ecosystem():
 
 
 def kinds():
-    columns = [("Knowledge", "What is true?", ["Tables: what one row means", "Joins: how tables fit", "Metrics: how a number is built", "Words people misread", "How the business works", "Rules already decided", "Parts of the business", "Where a number comes from"]),
-               ("Memory", "What happened?", ["Events, with their dates", "Our best explanation today", "What we expect, and by when", "Questions still open"]),
+    columns = [("Knowledge", "What is true, for now?", ["Tables: what one row means", "Joins: how tables fit", "Metrics: how a number is built", "Words people misread", "How the business works", "Rules already decided", "Parts of the business", "Where a number comes from"]),
+               ("Memory", "What belongs to a time?", ["Events: what happened", "Our best explanation today", "Expectations: what we believe", "will happen, and by when", "Open questions"]),
                ("Playbooks", "How do we do it?", ["What you need first", "The steps, in order", "How to check the result", "What to do when it fails"]),
                ("Judgment", "What should we choose?", ["What to raise", "What to leave out", "What goes first", "When to stop looking"])]
     parts = [text(48, 60, "What it can learn", 30, INK, 700), text(48, 92, "Every lesson gets one place, so people and agents can find it again.", 18, SOFT)]
@@ -157,7 +171,9 @@ def kinds():
         x = 48 + i * (width + gap)
         parts += [box(x, 120, width, 396, wash, GRID), box(x, 120, width, 8, color, r=4), text(x + 20, 166, name, 24, INK, 700), text(x + 20, 194, ask, 17, SOFT)]
         for k, row in enumerate(rows):
-            parts += [f'<circle cx="{x + 25}" cy="{228 + k * 35}" r="4" fill="{color}"/>', text(x + 38, 234 + k * 35, row, 16, INK)]
+            parts.append(text(x + 38, 234 + k * 35 - (9 if row[0].islower() else 0), row, 16, INK))
+            if not row[0].islower():
+                parts.append(f'<circle cx="{x + 25}" cy="{228 + k * 35}" r="4" fill="{color}"/>')
     save("what-it-can-learn", 1200, 544, "Knowledge, memory, playbooks and judgment, with what each one holds.", parts)
 
 
@@ -174,6 +190,19 @@ def depth():
                   text(x + 18, top + 38, f"{i + 1}. {name}", 22, INK if i < 2 else "#ffffff", 700), text(x + 18, top + 66, ask[0], 16, INK if i < 2 else "#ffffff")]
         parts += [text(x + 4, 484, one, 16, INK), text(x + 4, 506, two, 16, INK)]
     save("how-deep-it-learns", 1200, 538, "Five levels of learning: see, understand, explain, tell apart and reuse.", parts)
+
+
+def yours():
+    parts = [text(48, 60, "The skill brings the method. You bring the knowledge.", 30, INK, 700)]
+    for x, head, (_, color, wash), rows in (
+            (48, "THE SAME FOR EVERYONE", PHASES[0], ["How to investigate a change", "Which questions to ask", "What a good lesson must contain", "How to test it, and who approves it"]),
+            (648, "ONLY FROM YOUR TEAM", PHASES[3], ["Your files and your brief", "Your words, numbers and rules", "What matters to your readers", "Your test, and your decision"])):
+        parts += [box(x, 92, 504, 252, wash, GRID), box(x, 92, 504, 8, color, r=4), text(x + 28, 140, head, 17, INK, 700, extra="letter-spacing='1'")]
+        for i, row in enumerate(rows):
+            parts += [f'<circle cx="{x + 34}" cy="{176 + i * 42}" r="5" fill="{color}"/>', text(x + 52, 183 + i * 42, row, 20, INK)]
+    parts += [f'<circle cx="600" cy="218" r="26" fill="{NAVY}"/>', text(600, 228, "+", 32, "#ffffff", 700, "middle"),
+              text(600, 388, "It starts empty. Nothing from our own examples is inside.", 19, INK, 400, "middle")]
+    save("yours-and-ours", 1200, 420, "The method is the same for everyone. Files, words, rules and decisions come only from your team.", parts)
 
 
 def journey():
@@ -215,5 +244,5 @@ def note():
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    hero(), loop(), ecosystem(), kinds(), depth(), journey(), note()
+    hero(), problem(), loop(), ecosystem(), kinds(), depth(), journey(), yours(), note()
     print("Drawn:", ", ".join(sorted(path.name for path in OUT.glob("*.svg"))))

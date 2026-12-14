@@ -1,6 +1,6 @@
 ---
 name: keep-memory-current
-description: Review open expectations and old notes when real results arrive or a period ends. Use at quarter end, when actuals arrive, or when a brain note is past its review date.
+description: Review open expectations and old notes when real results arrive or a period ends. Use when a period ends, when results arrive, or when a brain note is past its review date.
 ---
 
 # Keep the memory current
@@ -15,7 +15,7 @@ description: Review open expectations and old notes when real results arrive or 
    python3 code/tools/brain.py check
    ```
 
-2. For each open expectation, ask: did it happen? Use actuals, not a newer forecast.
+2. For each open expectation, ask: did it happen? Use the real result, not a newer plan.
    A met, missed or closed expectation no longer shows in the search. Add `--ended` to see it.
 
 3. Choose one answer:

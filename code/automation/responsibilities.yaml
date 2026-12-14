@@ -2,18 +2,18 @@
 # Only a person changes this file. The dispatcher reads it to find the right instructions.
 
 responsibilities:
-  - id: weekly-commentary
-    skill: report-agents/weekly-commentary/SKILL.md
-    starts_when: A person asks for the weekly note, or its deadline is near and the forecast is ready.
-    needs: [the latest approved forecast, the approved spending limit]
-    finished_when: Every number has a source, the totals add up and each open question has an owner.
+  - id: write-report
+    skill: report-agents/write-report/SKILL.md
+    starts_when: A person asks for a report, or its deadline is near and its files are ready.
+    needs: [the team's brief, the files named in the brief]
+    finished_when: Every claim has a source, and each open question has an owner.
     if_blocked: Name the missing file and its owner. Tell a person in time to meet the deadline by hand.
     continues_when: The missing file arrives, or the question is answered.
 
-  - id: draft-challenge
-    skill: report-agents/draft-challenge/SKILL.md
+  - id: check-draft
+    skill: report-agents/check-draft/SKILL.md
     starts_when: A person asks for a review, or a source behind an open claim changes.
-    needs: [the draft, the tables behind it, the forecasts that may be compared]
+    needs: [the draft, the files behind it]
     finished_when: The most important claim is tested, or the missing proof is named.
     if_blocked: Give the safer wording and keep the question open.
     continues_when: The missing proof arrives. Test only the claim it affects.

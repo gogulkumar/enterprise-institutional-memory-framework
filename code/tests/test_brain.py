@@ -80,7 +80,7 @@ class BrainTest(unittest.TestCase):
 
     def test_public_pages_must_not_link_to_private_folders(self):
         page = self.root / "guides/words.md"
-        page.write_text(page.read_text() + "\n[a note](../brain/sample-company/README.md)\n")
+        page.write_text(page.read_text() + "\n[a note](../brain/sample-company/about.md)\n")
         self.assertIn("private and missing in the public repo", " ".join(brain.check(self.root, TODAY)[0]))
 
     def test_find_respects_task_date_and_comparison(self):
@@ -114,9 +114,9 @@ class BrainTest(unittest.TestCase):
 
     def test_check_finds_a_job_without_instructions(self):
         self.assertIn("missing 'finished_when'", self.problems_after(
-            "settings/responsibilities.yaml", "finished_when:", "other:"))
+            "code/automation/responsibilities.yaml", "finished_when:", "other:"))
         self.assertIn("not in responsibilities.yaml", self.problems_after(
-            "code/automation/sources.yaml", "job: draft-challenge", "job: make-tea"))
+            "code/automation/sources.yaml", "sources: []", "sources: [{id: x, path: y, job: make-tea}]"))
 
     def test_check_finds_changed_proof_and_missing_run_files(self):
         self.assertIn("changed after it was used as proof", self.problems_after(
@@ -249,7 +249,7 @@ class BrainTest(unittest.TestCase):
         self.approve()
         path = self.run / "decision.md"
         path.write_text(path.read_text().replace(TARGET, "README.md"))
-        self.refuses("four brain folders")
+        self.refuses("four folders of this team")
 
     def test_trial_copies_differ_only_in_the_note_and_hide_the_answers(self):
         brain.trial(self.root, self.run, self.out / "trial", NOW)

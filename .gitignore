@@ -12,4 +12,4 @@ brain/
 examples/
 
 # The names we must not publish. The list itself is private
-settings/private-names.txt
+private-names.txt

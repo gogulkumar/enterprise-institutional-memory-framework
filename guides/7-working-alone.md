@@ -15,17 +15,17 @@ It does **not** start an AI agent, send messages or change any finance file. You
 
 | File | What it holds | Who changes it |
 |---|---|---|
-| [guardrails.yaml](guardrails.yaml) | On and off switches, and limits | A person |
-| [calendar_sla.yaml](calendar_sla.yaml) | Dates, deadlines and how urgent each job is | A person |
-| [responsibilities.yaml](../../settings/responsibilities.yaml) | What each job needs, and when it is finished | A person |
-| [sources.yaml](sources.yaml) | The files the watcher may look at | A person |
+| [guardrails.yaml](../code/automation/guardrails.yaml) | On and off switches, and limits | A person |
+| [calendar_sla.yaml](../code/automation/calendar_sla.yaml) | Dates, deadlines and how urgent each job is | A person |
+| [responsibilities.yaml](../code/automation/responsibilities.yaml) | What each job needs, and when it is finished | A person |
+| [sources.yaml](../code/automation/sources.yaml) | The files the watcher may look at | A person |
 | `work_queue.db` | Open jobs, and the last version seen of each file | The program |
-| [watcher.py](watcher.py) | Finds changes | |
-| [triage.py](triage.py) | Picks the next job and tracks it | |
+| [watcher.py](../code/automation/watcher.py) | Finds changes | |
+| [triage.py](../code/automation/triage.py) | Picks the next job and tracks it | |
 
 ## Try it
 
-Set `watching` and `dispatching` to `true` in `guardrails.yaml`. Then:
+First add your own files to `sources.yaml` and your dates to `calendar_sla.yaml`. Both are empty at the start. Then set `watching` and `dispatching` to `true` in `guardrails.yaml`, and run:
 
 ```bash
 python3 code/automation/watcher.py     # the first run only saves the starting point
