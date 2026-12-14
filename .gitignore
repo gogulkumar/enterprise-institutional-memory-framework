@@ -1,2 +1,8 @@
 .DS_Store
 __pycache__/
+*.pyc
+.venv/
+
+# Made when the watcher and dispatcher run
+agent/activation_harness/work_queue.db*
+agent/activation_harness/handoffs/

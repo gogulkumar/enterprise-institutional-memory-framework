@@ -1,0 +1,15 @@
+# Limits for the watcher and dispatcher. Only a person changes this file.
+# Everything is off until the owner turns it on.
+
+switches:
+  watching: false               # may the watcher look for changes?
+  dispatching: false            # may the dispatcher hand out jobs?
+  background_learning: false    # may it hand out learning jobs (P3)?
+
+limits:
+  jobs_per_run: 2               # the most jobs handed out in one run
+  hours_to_hold_a_job: 4        # after this, a dropped job is ready again
+  questions_per_week: 3         # the most questions to people in any 7 days
+
+quiet_dates:                    # no new questions on these days, such as quarter close
+  - {from: "2027-01-04", to: "2027-01-15"}
