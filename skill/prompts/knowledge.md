@@ -44,7 +44,7 @@ The official definition, the file where the number is made, and an older version
 
 ### When the obvious answer is wrong
 
-**Example.** Revenue is up, so there must be more money to spend. That sounds right, and it is **wrong**. A spending limit is approved on its own. Higher revenue does not raise it.
+**Made-up example.** A shop says "active customer". You read it as anyone with an account. The team means anyone who bought something in the last 90 days. The word looked clear, and it was not.
 
 ## Keep apart
 

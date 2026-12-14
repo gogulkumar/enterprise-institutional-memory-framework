@@ -11,7 +11,7 @@ Every note is a normal text file in plain English. The facts **about** the note 
 ```yaml
 ---
 type: Memory
-title: A group of shop customers is expected back
+title: A delayed customer is expected back        # a made-up example
 description: One line that helps people and the agent find the note.
 status: stable                      # draft, stable or deprecated
 sources:                            # the documents behind it, with a link and a version
@@ -19,17 +19,17 @@ sources:                            # the documents behind it, with a link and a
     title: Customer commitment schedule
     resource: "https://..."         # or "no link: the reason"
     version: "7 December 2026"
-generated: {by: "human:finance-lead", at: "2026-12-10T10:00:00Z"}   # who added it, and when
-verified: {by: "human:finance-lead", at: "2026-12-10T10:00:00Z"}    # who checked it, and when
+generated: {by: "human:NAME", at: "2026-12-10T10:00:00Z"}   # who added it, and when
+verified: {by: "human:NAME", at: "2026-12-10T10:00:00Z"}    # who checked it, and when
 stale_after: "2027-01-31"           # check it again on this day
 x-brain:
   kind: expectation                 # one of the fourteen kinds
   subject: revenue.shop.return      # what it is about. One live note for each subject
   also_called: [customer return]    # words people use for it
-  owner: finance-lead               # who keeps it correct
+  owner: NAME                       # who keeps it correct
   version: 1                        # goes up by one with each approved change
-  scope: {level: job, jobs: [draft-challenge]}   # who it helps: company, team or job
-  comparison: any                   # the comparison it is allowed for
+  scope: {level: job, jobs: [monthly-report]}   # who it helps: company, team or job
+  comparison: any                   # or the one comparison it is allowed for
   valid: {from: "2026-12-07", to: "2027-03-31"}  # the days it applies to, if it has limits
   state: open                       # for expectations and watches
   expected_by: "2027-01-29"         # for expectations
@@ -63,7 +63,7 @@ The header follows the [Open Knowledge Format](https://github.com/open-knowledge
 ## Rules
 
 1. One subject has one live note. Other notes link to it.
-2. A note says where it came from, with a link and a version.
+2. A note says where it came from, with a link and a version. A source on your own computer has no web link. Write `no link: local file examples/my-team/plan.csv`.
 3. A story about one period goes in memory. A rule you can reuse goes in judgment.
 4. Do not copy numbers the team can already look up. Keep only the few that explain a story.
 5. No one edits a live note to teach the agent something new. Changes go through a [learning run](how-a-run-works.md).

@@ -2,7 +2,11 @@
 
 > Copying an edit is not learning. Learning is knowing when the same edit would be wrong.
 
-We follow the $18M story from the [README](../README.md). The real files are in [LR-042](../brain/sample-company/learning-runs/LR-042/run.md).
+Here is the story. An AI agent wrote a weekly note and led with **revenue, up $180M**. The reviewer removed that line and wrote **operating expenses, up $18M**.
+
+The team was $12M under its spending limit. Earlier hiring added $18M, so it was now $6M over. Someone had to decide what to do.
+
+*The story is made up, and it is about finance. The steps are the same for any work: a support reply, a product text, a lesson plan.*
 
 ## 1. Choose the decision to improve
 
@@ -45,7 +49,15 @@ The story and the rule go to different places.
 
 There is no rule about $18M, and no rule about hiring.
 
-Before it goes on, the agent asks what it **missed**. The [coverage map](../brain/sample-company/learning-runs/LR-042/coverage.md) shows which parts are complete and which are still open.
+Before it goes on, the agent asks what it **missed**. It fills in a coverage map:
+
+| Level | The question | In this story |
+|---|---|---|
+| 1. See | What changed? | Done |
+| 2. Understand | What does it mean? | Done |
+| 3. Explain | Why did it matter? | Done for hiring. Open for revenue |
+| 4. Tell apart | When would the choice be different? | Thought through, but not seen in a real week |
+| 5. Reuse | Does it work for something new? | Not tested |
 
 ## 6. Try to prove it wrong
 
@@ -59,7 +71,13 @@ Before the test, we write down what should happen:
 
 ## 7. Test, then decide
 
-First, a reviewer who did not write the lesson checks that the agent understood it. They ask [five questions](../brain/sample-company/learning-runs/LR-042/questions.md) and open the proof.
+First, a reviewer who did not write the lesson checks that the agent understood it. They open the proof and ask five questions:
+
+1. What is a spending limit, and what is the cushion?
+2. Why did $18M matter more than its size suggests?
+3. Which sources prove it? What is still not proven?
+4. When would it be wrong to put a change like this first?
+5. A different cost goes up next week. How would you decide?
 
 Then two fresh sessions get the same case. One has the old note and one has the new note. A reviewer compares the drafts without knowing which is which.
 

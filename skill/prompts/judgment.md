@@ -51,13 +51,13 @@ The draft, the version a person confirmed as reviewed, the numbers both were bas
 
 ### When the obvious answer is wrong
 
-**Example.** The reviewer put hiring first, so hiring always comes first. But the real reason was a broken limit. With the limit safe, hiring is only one line.
+**Made-up example.** An editor moved a small safety notice above the big product news. So safety always comes first? No. This time, readers had to act the same day. Without that, it is one line further down.
 
 ## Keep apart
 
-- **What you saw:** "The $18M line was added."
-- **What a person said:** "We had to decide about the dates."
-- **What you think:** "Broken limits deserve the headline."
+- **What you saw:** "The safety notice was moved up."
+- **What a person said:** "People had to act that day."
+- **What you think:** "Anything urgent goes first."
 
 Never write the third as if it were the first.
 
@@ -95,12 +95,12 @@ A note for `brain/<company>/notes/judgment/`. Never turn one dollar amount into 
 
 ## How it will be tested
 
-Give a fresh agent three new cases with the **same** expense change:
+Give a fresh agent three new cases with the **same kind of change**, from the team's own work:
 
 | Case | The right choice |
 |---|---|
-| It breaks a limit | Raise it |
-| Something else balances it | Leave it out of the headline |
-| The limit is missing | Look further before making a claim |
+| The reason for the rule is there | Follow the rule |
+| It looks the same, but the reason is **not** there | Do not follow it |
+| The proof is missing | Look further before making a claim |
 
-The agent should choose differently each time and explain why from the files. If it cannot, the learning is not finished. [The practice cases](../../examples/sample-company/practice-cases/README.md) do exactly this.
+The agent should choose differently each time and explain why from the files. If it cannot, the learning is not finished.

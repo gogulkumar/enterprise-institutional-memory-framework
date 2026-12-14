@@ -10,15 +10,15 @@ description: Use when the team believes something will happen, or is waiting for
 
 ## What this is
 
-An **expectation** is a belief about the future with a date. "Group A will be back by the next lock." It can be right or wrong, so it can be checked.
+An **expectation** is something the team believes **will happen**, **by a date**, for **a reason**. "The new menu will be ready by 1 May." It can be right or wrong, so it can be checked.
 
-A **watch** is a question without an answer. "What explains the other $150M?"
+A **watch** is a question without an answer. "Why do fewer people call on Mondays?"
 
 | It is an expectation | It is not |
 |---|---|
-| "Cost will return in April" | "Cost may change" (too vague to check) |
-| "Group A returns by 29 January" | "We want to grow" (a wish) |
-| | "Spending must stay under $400M" (a limit, which is knowledge) |
+| "Calls will go down after the new guide is out in April" | "Things may change" (too vague to check) |
+| "The supplier delivers by 29 January" | "We want to grow" (a wish) |
+| | "We never open on Sundays" (a rule, which is knowledge) |
 
 An expectation is **ongoing**. It stays open until it is met, missed or closed.
 
@@ -28,7 +28,7 @@ Who said it, when, what it was based on, and the plan or contract behind it.
 
 ## How to investigate
 
-1. Find sentences about the future: "should return", "only temporary", "by next quarter".
+1. Find sentences about the future: "should return", "only temporary", "by next month".
 2. Make each one checkable. **What** will move, **which way**, and **by when**?
 3. Find the reason. An expectation without a reason is only a hope.
 4. Find the deliverable it matters for. Which report would be wrong if this does not happen?
@@ -46,11 +46,11 @@ Who said it, when, what it was based on, and the plan or contract behind it.
 
 ### When the obvious answer is wrong
 
-**Example.** The customer is back in the new forecast, so the expectation is met. Not yet. A forecast is only a plan. Wait for the real result.
+**Made-up example.** The supplier is back in the new plan, so the expectation is met. Not yet. A plan is only a plan. Wait until the goods arrive.
 
 ## Keep apart
 
-- It is back in the **forecast**, and it really **happened**. Only an actual shows the second.
+- It is back in the **plan**, and it really **happened**. Only a real result shows the second.
 - What the team expects, and what one person hopes.
 
 ## What you may have missed

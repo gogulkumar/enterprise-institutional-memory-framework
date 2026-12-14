@@ -10,3 +10,6 @@ code/automation/handoffs/
 # Local data and learned brain notes (kept out of the repo)
 brain/
 examples/
+
+# The names we must not publish. The list itself is private
+private-names.txt

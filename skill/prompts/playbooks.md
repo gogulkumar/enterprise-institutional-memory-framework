@@ -34,7 +34,7 @@ Two or more finished examples, the files they started from, and any notes or que
 
 ### When the obvious answer is wrong
 
-**Example.** Five analysts changed one number by hand, so it must be a step. But it fixed an old error that no longer exists. Copying the step would add a new error.
+**Made-up example.** Five people change one number by hand, so it must be a step. But it fixed an old error that no longer exists. Copying the step would add a new error.
 
 ## Keep apart
 

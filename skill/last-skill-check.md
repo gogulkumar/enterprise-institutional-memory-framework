@@ -2,7 +2,7 @@
 type: Skill check
 title: The last check of the skill
 description: Who checked the learning skill last, the exact version they checked, and why each part changed.
-fingerprint: e916c2057c639c1111d69848cf2b09fe4adb6d794ed129bfe28784378cfcc3cc
+fingerprint: 0e4eaa0182547fcf6c3b2c744467bdfc6e23ca7d8ef88d7c80cf4afe2bee850f
 checked_on: "2026-12-13"
 checked_by: "The AI agent that wrote the skill. Not independent."
 ---
@@ -22,11 +22,17 @@ checked_by: "The AI agent that wrote the skill. Not independent."
 | Hide a note while owners disagree | A disputed rule stayed in use | L039 |
 | How to handle a corrected old report | The old view could be lost | L041 |
 | Look for missing weeks, quiet weeks and copied text | A rule could come from loud weeks only | L104 |
+| Links to private folders became plain text | They were broken in the public repo | - |
+| "What this skill brings, and what the team brings" | The skill could push our own examples onto another team's work | L044 |
+| Examples come from different fields, and are marked as made up | An agent could copy our finance rules | L069 |
+| `start` and `learn` commands, with empty pages | A new team could not begin without our private files | - |
+| A definition for each of the 14 kinds, with what it is not | The kinds were only explained with questions and examples | L022 |
 | A used hidden case leaves the test set | A test could prove nothing | L106 |
 
 ## Result
 
-- **Nothing was removed.** We compared the old and the new text.
+- **No step was removed.** Our own finance examples in the prompts were replaced with examples from other fields.
+- **A new team was tested:** the tests set up a support team from nothing and follow the whole path. That tests the **script**. Nobody has yet watched an AI agent use the skill for another team.
 - Every prompt still has all its sections. The tool checks this.
 - **Not done:** nobody has run the old and the new skill on the same cases. That needs a fixed set of tests, which does not exist yet (L111).
 

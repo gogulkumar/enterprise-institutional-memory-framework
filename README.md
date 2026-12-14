@@ -1,121 +1,191 @@
-# AI can check your numbers. Who tells it what to check?
+![The Institutional Learning Loop: notice, understand, prove, use](images/hero.svg)
 
-You can ask AI, "Did this start date move?" and get a good answer.
+<p align="center">
+  <a href="#the-problem">The problem</a> ·
+  <a href="#why-it-keeps-happening">Why it happens</a> ·
+  <a href="#the-answer-a-learning-skill">The answer</a> ·
+  <a href="#what-is-a-lesson">What is a lesson?</a> ·
+  <a href="#a-real-lesson-from-start-to-end">A real lesson</a> ·
+  <a href="#use-it-for-your-own-work">Use it</a>
+</p>
 
-But the hard part was already done. **Someone had to notice that the date mattered.** Today, that someone is always you. Next week you will have to notice it again.
+---
 
-This repo is a way to teach an AI agent what your team looks for, so it can raise the right question **before you point it out**.
+## The problem
 
-## The problem, in one story
+AI now writes a lot of our first drafts. And every week, someone has to correct them.
 
-An AI agent writes the weekly forecast note. It leads with the biggest number:
+That would be fine, if the AI learned from it. **Too often, it does not.** It makes the same kind of mistake again, and the same person fixes it again.
 
-> Revenue +$180M.
+![Each week the AI makes a mistake, a person corrects it, and the reason is lost](images/the-problem.svg)
 
-The reviewer deletes that line and writes this instead:
+Think about who makes these corrections. It is usually the person who knows the work best. They see what matters at a glance. But that knowledge is only in their head:
 
-> Operating expenses +$18M.
+- When they are **busy**, the work waits.
+- When they are **away**, the mistakes get through.
+- When they **leave**, the knowledge leaves with them.
 
-Why would $18M beat $180M?
+## Why it keeps happening
 
-The team had agreed on a spending limit, and it was $12M under it. New people are starting earlier than planned, which adds $18M. Now the team is **$6M over the limit**, and someone has to decide what to do.
+Because the AI sees **what** was changed. It does not see **why**.
 
-The edit shows **what** changed. It does not show **why**. So what does the agent learn from it?
+Here is an example. An AI writes a weekly finance note. It starts with the biggest number: **revenue, up $180M**. The reviewer removes it and writes: **hiring cost, up $18M**.
 
-| What the agent does | What happens next week |
+Why choose the smaller number? Because the team had a spending limit, and the hiring cost pushed it over. Someone had to make a decision. The $180M changed nothing.
+
+None of that is in the edit. So what can the AI learn?
+
+| The usual fix | What goes wrong |
 |---|---|
-| Copies the edit | It reports every hiring change |
-| Keeps sorting by size | It misses the same kind of problem again |
-| **Learns the decision** | **It checks if any change breaks a limit the team agreed to** |
+| Write a longer prompt | It holds only the rules you already thought of |
+| Save every chat and file | Facts, guesses and old news get mixed together |
+| Let the AI copy past edits | It now reports **every** hiring change, even when nobody needs it |
+| Let the AI change its own rules | One wrong guess spreads into all later work, and nobody notices |
 
-Most teams fix the draft and move on. The reason stays in one person's head. When that person is busy, or leaves, it is gone.
+**What is missing is a way to learn the reason, check it, and keep it.**
 
-*This story is made up. It shows the goal, not a test result.*
+## The answer: a learning skill
 
-## A real example: the idea that failed
+This project gives an AI agent that missing part. A **skill** is a set of instructions an agent can follow. This one teaches it **how to learn from people**, the way a good new colleague does:
 
-We ran the skill on **Alphabet's public earnings calls**. In one quarter, the CFO showed the profit margin twice: with a $3.5B fine, and without it. After three calls, the skill had an idea about when the CFO does that. It looked right.
-
-Then we tested it on the next call. **It was wrong.** So it did not become a rule.
-
-That is the point of this repo. An idea that fits the past is cheap. Here, it must also fit something new before anyone uses it. [Read the run](brain/alphabet/learning-runs/LR-101/run.md).
-
-## What is in each folder
-
-| Folder | What you find there |
+| A good new colleague | The learning skill |
 |---|---|
-| **[guides](guides/1-the-problem.md)** | Short guides. **Start here** |
-| **[skill](skill/SKILL.md)** | How the agent learns: the instructions, the prompts and [the checklist](skill/checklist/README.md) |
-| **[examples](examples/README.md)** | The files the skill reads: drafts, edits, tables and calls |
-| **[brain](brain/README.md)** | What it learned, for each company, with the proof |
-| **[report-agents](report-agents/weekly-commentary/SKILL.md)** | Agents that use the brain to write and check reports |
-| [settings](settings/topics.md) | What a person decides: topics, briefs and jobs |
-| [code](code/README.md) | Scripts and tests. Most people never need this |
+| Notices that their work was changed | Compares the draft with the final version |
+| Wonders why, and looks into it | Searches the files for the reason, and for other explanations |
+| Asks one good question | Asks a person only what the files cannot answer |
+| Tries the lesson on the next case | Tests it on a case it has not seen |
+| Checks with the boss before changing a rule | Needs a person to approve it |
+| Writes it down for the others | Saves it as a lesson that people and agents can use |
 
-```mermaid
-flowchart LR
-    I[examples<br/>files it reads] --> S[skill<br/>how it learns]
-    S --> R[brain: learning-runs<br/>ideas, proof and tests]
-    R -->|only if it passes<br/>and a person approves| B[brain: notes<br/>what the team knows]
-    B --> W[report-agents<br/>do the work]
-    W -->|a person edits the draft| I
-```
+We call the whole path the **Institutional Learning Loop**:
 
-**Who can do what:** the agent reads, drafts and proposes. A person owns the numbers, the approval and what is sent.
+![Twelve steps in four phases: notice, understand, prove and use](images/the-learning-loop.svg)
 
-## What the agent remembers
+Most changes are small and stop at step 2. Only a change with a reason worth keeping goes all the way.
 
-| Kind | The question it answers | Example |
+## What is a lesson?
+
+A **lesson** is one thing your team knows, written on one page, with proof.
+
+There are four families. The difference matters, because each one is learned, checked and forgotten in its own way.
+
+![Knowledge, memory, playbooks and judgment](images/what-it-can-learn.svg)
+
+| Family | What it means | Example | How long it lasts |
+|---|---|---|---|
+| **Knowledge** | Something that is true until someone changes it | "An active customer bought something in the last 90 days" | Until the rule changes |
+| **Memory** | Something that belongs to a time | "The supplier was late in March" | Depends on the kind, see below |
+| **Playbook** | How to do a piece of work, step by step | "How to check a total before you send it" | Until a tool or a step changes |
+| **Judgment** | How to choose when there is more than one option | "When is a small change worth the first line?" | Until real cases no longer agree |
+
+### The four kinds of memory
+
+| Kind | What it means | Example |
 |---|---|---|
-| **Knowledge** | What is true? | What a spending limit is, or how two tables join |
-| **Memory** | What happened, and what do we expect? | Hiring dates moved this quarter |
-| **Playbooks** | How do we do this? | Steps to check dates and offsets |
-| **Judgment** | What should we choose? | What deserves the headline |
+| **Event** | It happened once, at a known time | "The supplier was late in March" |
+| **Understanding** | Our best explanation today. It may change | "We think the new warehouse caused the delay" |
+| **Expectation** | We believe it **will happen**, **by a date**, for **a reason** | "Deliveries are on time again by 1 June, because the warehouse is then complete" |
+| **Open question** | We do not know yet, and must come back | "Why were only small orders late?" |
 
-Each note is a plain text file. On top, it says who added it, where it came from, when it goes stale and what it connects to. [See one](brain/alphabet/notes/memory/equipment-spending-2026.md), or [see the map](brain/alphabet/notes/graph.md).
+### Why expectations are special
 
-## Try it
+An expectation is the only lesson that can be **checked against the future**. That makes it very useful:
 
-You need Python 3.10 or newer.
+- **It has a date**, so someone looks again, and it is not forgotten.
+- **It ends clearly.** It is met, missed or closed.
+- **When it is missed, the team learns the most.** The explanation behind it may be wrong too.
+
+It is **not** a wish ("we want to grow"), a target ("sell 100 a day") or a rule ("we are closed on Sundays").
+
+[All 14 kinds are defined here](skill/references/types-of-learning.md#definitions), with what each one is **not**.
+
+## What makes a lesson good?
+
+**It goes deep enough.** Copying an edit stops at level 1. A lesson you can trust reaches level 5.
+
+![Five levels: see, understand, explain, tell apart and reuse](images/how-deep-it-learns.svg)
+
+**Anyone can read it.** Each lesson is a page of plain English. It says where it came from, who checked it, when to check it again, and what would break it.
+
+![A lesson with its kind, sources, links, reviewer and check date](images/what-a-lesson-looks-like.svg)
+
+## How the parts work together
+
+People stay in charge. The skill learns, the **brain** keeps the approved lessons, and the report agents use them.
+
+![People, inputs, the learning skill, the brain, report agents and safety](images/the-ecosystem.svg)
+
+---
+
+## A real lesson, from start to end
+
+Does it work outside of a story? We ran the loop on the **public earnings calls of a large company**. The question: *when a quarter has a big one-time cost, does the CFO show one profit margin, or two?*
+
+![Notice, understand, predict, test and decide. The test proved the idea wrong](images/one-lesson-through-the-loop.svg)
+
+**This is the result we are most proud of.** The idea looked right. Without a test, it would have been saved, and later reports would have used it. The loop stopped it first.
+
+It also saved five **expectations** from the CFO, each with a date, and came back to check:
+
+| What the CFO expected in 2025 | What happened | |
+|---|---|---|
+| Spending on equipment stays inside a narrow range | It did | ✅ Met |
+| One business grows more slowly after an unusually strong year | It slowed down | ✅ Met |
+| Sales and marketing cost rises at the end of the year | It rose | ✅ Met |
+| Another business stays short of supply | The CFO said so again | ✅ Met |
+| Depreciation grows slightly faster in Q4 | The number was not given | ⏳ Open |
+
+The run kept 17 connected lessons. They are drafts until a person checks them. We do not name the company, and its figures are not in this repo.
+
+---
+
+## It works with your knowledge, not ours
+
+This is the most important rule of the project. The skill brings a **way of learning**. It brings **no answers**.
+
+![The skill brings the method. Your team brings the knowledge](images/yours-and-ours.svg)
+
+- **It starts empty.** Nothing we learned from our own examples is in here.
+- **It must not guess.** If your files are thin, it says what is missing.
+- **It can tell you not to use it.** If your old way does as well, that is the honest result.
+
+## Use it for your own work
+
+It runs on any computer with Python 3.10 or newer. Your work can be a report, a support reply, a product text or anything else that a person reviews.
 
 ```bash
 python3 -m pip install -r requirements.txt
+python3 code/tools/brain.py start my-team
 ```
 
-Check that every note and link is in order:
+Put a draft and its reviewed version in `examples/my-team/`. Then open this folder in an AI agent that can read files, and say:
 
-```bash
-python3 code/tools/brain.py check
-```
+> Follow skill/SKILL.md. Learn from my draft and the reviewed version. Use only my files and my brief.
 
-Ask what the team knows about headcount. It also finds the connected notes:
+It should show what changed, give the most likely reason with proof, and ask you one clear question. [The full guide takes five minutes](guides/5-how-to-start.md).
 
-```bash
-python3 code/tools/brain.py find --task weekly-commentary --date 2026-12-14 --comparison latest_only --subject headcount
-```
+**Your files stay out of the repo.** Git ignores `examples/` and `brain/`. Your AI tool still reads them, so use one your company allows.
 
-Try to put the $18M lesson live. The tool will say **no**, because nobody has reviewed, tested or approved it:
+## Find your way
 
-```bash
-python3 code/tools/brain.py release brain/sample-company/learning-runs/LR-042
-```
-
-Then open this folder in an AI agent that can read files, and say:
-
-> Follow report-agents/draft-challenge/SKILL.md. Review examples/sample-company/profit-review/draft.md. Do not open good-review.md or the evaluation folder.
-
-Compare its answer with [a good review](examples/sample-company/profit-review/good-review.md).
-
-## What is ready, and what is not
-
-| Part | State |
+| Folder | What you find there |
 |---|---|
-| Skill, prompts, notes and checklists | Ready to read and try |
-| Script that checks, searches, tests and releases notes | Works, with tests |
-| Alphabet notes | Drafts. No person has checked them |
-| Watching files and tracking open work | Works, with tests. **Switched off** |
-| Starting an AI agent by itself | Not built. You start the agent |
-| Proof that an agent works better with these notes | **Not yet.** This is the first thing to test |
-| Our own check against 153 points | 64 pass, 53 fail. [See what is missing](skill/checklist/results-2026-12-13.md) |
+| **[guides](guides/1-the-problem.md)** | Short guides. [Start with your own work](guides/5-how-to-start.md) |
+| **[skill](skill/SKILL.md)** | How the agent learns: the instructions, the prompts and [the checklists](skill/checklist/start-here.md) |
+| **[report-agents](report-agents/write-report/SKILL.md)** | Agents that use your lessons to write and check your work |
+| [code](code/tools/brain.py) | One script, the automation and the tests. Most people never need to open it |
 
-Start small: one weekly report, read-only, next to your normal review. If a simple checklist works just as well, keep the checklist.
+## What is proven, and what is not
+
+We would rather tell you now than let you find out later.
+
+| | |
+|---|---|
+| ✅ **Works today** | The skill, the notes, the search, the approval rules and the protection. The scripts are tested from an empty start, the way you would use them |
+| ✅ **Shown once** | The skill stopped its own wrong idea, on real data |
+| ⏳ **Not proven yet** | That the work gets better with these lessons. Please test it on your own work |
+| ❌ **Not built** | An agent that starts by itself. You start it |
+
+We also checked the skill against 153 points, on our own made-up sample: 64 pass, 53 fail. [See what is missing](skill/checklist/results-2026-12-13.md).
+
+**Start small.** Take one weekly report, read-only, next to your normal review. If a simple checklist works just as well, keep the checklist.

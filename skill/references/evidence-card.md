@@ -19,11 +19,11 @@ A card is a working note. It is not a rule. Leave a field open if you do not kno
 6. **Question for a person:** only if the files cannot answer it.
 ```
 
-## Example
+## Made-up example
 
-1. **What I found:** In five of six weeks, changes under $25M were left out. In week 44, an $18M change was included.
+1. **What I found:** In five of six weeks, the note left out small changes. In week 44, it included one.
 2. **Proof:** Data and final notes for weeks 39 to 44 (fictional).
 3. **How sure:** Looks likely. We can see the choice. We cannot see the reason.
-4. **The catch:** Week 44 breaks the pattern. $25M is not a team rule.
+4. **The catch:** Week 44 breaks the pattern. "Leave out small changes" is not a team rule.
 5. **Next question:** Was the week 44 change linked to something the team was already watching?
 6. **Question for a person:** "What made the week 44 change worth including, even though it was small?"

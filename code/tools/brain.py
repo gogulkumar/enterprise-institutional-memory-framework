@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Look after a company's brain: check it, search it, and release approved changes.
 
-Each company has a folder in brain/. Add --company alphabet before the command to choose one.
-Without it, the tool uses brain/sample-company. "check" always looks at all of them.
+Each team has a folder in brain/. If there is only one, the tool finds it. If there are more,
+add --team NAME before the command. "check" always looks at all of them.
 
+  brain.py start NAME                set up a new team: empty folders and pages to fill in
+  brain.py learn "TITLE"             open a new learning run, with all its pages
   brain.py check                     check every note, link and learning run
   brain.py index                     rebuild the list and the map of the brain
   brain.py new KIND                  print an empty note with the right sections
-  brain.py find --task T --date D --comparison C [--subject S]
+  brain.py find [--subject S] [--task T] [--date D] [--comparison C]
                                      list the notes a job may use
   brain.py trial RUN_FOLDER OUT      make two clean copies (a and b) for a fair test
   brain.py fingerprint PATH          print the fingerprint of a file, or of the learning skill
@@ -30,7 +32,12 @@ import shutil
 import sys
 from pathlib import Path
 
-import yaml
+if sys.version_info < (3, 10):
+    sys.exit("This needs Python 3.10 or newer. You have " + sys.version.split()[0] + ".")
+try:
+    import yaml
+except ImportError:
+    sys.exit("One package is missing. Run: python3 -m pip install -r requirements.txt")
 
 ROOT = Path(__file__).resolve().parents[2]
 SAMPLE = "sample-company"
@@ -43,11 +50,14 @@ DETAILS = ["kind", "subject", "also_called", "version", "owner", "scope", "compa
 STATES = {"open", "met", "missed", "closed"}
 ENDED = STATES - {"open"}
 LEVELS = {"company", "team", "job"}
-COMPARISONS = {"any", "latest_only", "forecast_vs_forecast"}
+SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 RUN_FILES = ["run.md", "sources.md", "questions.md", "before.md", "evidence.md", "coverage.md",
              "proposed.md", "test-plan.md", "after.md", "decision.md"]
 # The check looks only here, so other folders in the repo can have their own rules.
-CHECKED = ["guides", "skill", "examples", "brain", "report-agents", "settings", "code"]
+PRIVATE = ["brain", "examples"]  # git ignores these, so public pages must not link to them
+TEMPLATES = "skill/templates"
+NAMES = "private-names.txt"  # git ignores this list, because it holds the names we must not publish
+CHECKED = ["guides", "skill", "examples", "brain", "report-agents", "code"]
 SKILL_FILES = ["SKILL.md", "prompts/*.md", "references/*.md"]
 TRIAL_MARK = "THIS_IS_A_TEST_COPY"
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
@@ -75,11 +85,12 @@ def read(path):
 def fingerprint(path):
     """A code that changes if one letter changes. For the skill folder, it covers the instructions."""
     if path.is_file():
-        return hashlib.sha256(path.read_bytes()).hexdigest()
+        # The same text gives the same code on every computer, whatever the line endings are.
+        return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
     total = hashlib.sha256()
     for pattern in SKILL_FILES:
         for file in sorted(path.glob(pattern)):
-            total.update(f"{file.relative_to(path)}:{fingerprint(file)}\n".encode())
+            total.update(f"{file.relative_to(path).as_posix()}:{fingerprint(file)}\n".encode())
     return total.hexdigest()
 
 
@@ -258,7 +269,7 @@ def rebuild(root, company=SAMPLE):
 def write_safely(path, text):
     """Write to a side file first, so a crash never leaves half a file."""
     side = path.with_name(path.name + ".tmp")
-    side.write_text(text, encoding="utf-8")
+    side.write_text(text, encoding="utf-8", newline="\n")
     os.replace(side, path)
 
 
@@ -280,8 +291,8 @@ def check_note(root, folder, text, rules=None, company=SAMPLE):
         problems.append(f"a '{details['kind']}' note needs the type {kind['type']} and the folder {kind['folder']}")
     if header["status"] not in {"draft", "stable", "deprecated"}:
         problems.append("status should be draft, stable or deprecated")
-    if details["comparison"] not in COMPARISONS:
-        problems.append(f"comparison should be one of {sorted(COMPARISONS)}")
+    if not str(details["comparison"] or "").strip():
+        problems.append("comparison should be 'any', or the one comparison this note is for")
     scope = details["scope"]
     if scope.get("level") not in LEVELS or not isinstance(scope.get("jobs"), list) or not scope["jobs"]:
         problems.append("scope needs a level (company, team or job) and a list of jobs")
@@ -394,7 +405,7 @@ def check_approvals(root, company=SAMPLE):
 def check_jobs(root):
     """Every job has full instructions, and every setting points to a real job."""
     problems, ids = [], set()
-    for job in settings(root / "settings/responsibilities.yaml")["responsibilities"]:
+    for job in settings(root / "code/automation/responsibilities.yaml")["responsibilities"]:
         ids.add(job.get("id"))
         problems += [f"responsibilities.yaml: {job.get('id')} is missing '{key}'" for key in
                      ("id", "skill", "starts_when", "needs", "finished_when", "if_blocked", "continues_when")
@@ -421,17 +432,43 @@ def check_runs(root, company=SAMPLE):
                     problems.append(f"{run.name}: the source {source['file']} does not exist")
                 elif fingerprint(path) != source["fingerprint"]:
                     problems.append(f"{run.name}: the source {source['file']} changed after it was used as proof")
-        if "proposed.md" not in missing and "decision.md" not in missing:
-            folder = Path(read(run / "decision.md")[0]["target"]).parent.name
-            problems += [f"{run.name}/proposed.md: {problem}" for problem in
-                         check_note(root, folder, (run / "proposed.md").read_text(encoding="utf-8"), company=company)]
+        if "proposed.md" in missing or "decision.md" in missing:
+            continue
+        if read(run / "proposed.md")[0].get("status") == "not written yet":
+            continue
+        folder = Path(read(run / "decision.md")[0]["target"] or "").parent.name
+        problems += [f"{run.name}/proposed.md: {problem}" for problem in
+                     check_note(root, folder, (run / "proposed.md").read_text(encoding="utf-8"), company=company)]
+    return problems
+
+
+def check_names(root):
+    """No file, file name or picture may hold a name from the private list."""
+    listed = root / NAMES
+    if not listed.is_file():
+        return []
+    names = [line.strip() for line in listed.read_text(encoding="utf-8").splitlines()
+             if line.strip() and not line.startswith("#")]
+    if not names:
+        return []
+    find_name = re.compile("|".join(rf"(?<![a-z]){re.escape(name)}(?![a-z])" for name in names), re.I)
+    problems = []
+    for path in sorted(root.rglob("*")):
+        relative = path.relative_to(root)
+        if not path.is_file() or relative.as_posix() == NAMES or set(relative.parts) & {".git", ".venv", "__pycache__"}:
+            continue
+        text = path.read_bytes().decode("utf-8", "ignore").replace("_", " ")
+        hits = len(find_name.findall(text)) + len(find_name.findall(relative.as_posix().replace("_", " ")))
+        if hits:
+            problems.append(f"{relative}: holds a private name, {hits} time(s)")
     return problems
 
 
 def check(root, today):
     """Return (problems, reminders)."""
-    problems, reminders = [], []
-    for path in sorted(path for folder in CHECKED for path in (root / folder).rglob("*.md")):
+    problems, reminders = check_names(root), []
+    pages = [root / "README.md", *(path for folder in CHECKED for path in (root / folder).rglob("*.md"))]
+    for path in sorted(pages):
         relative = path.relative_to(root)
         if any(part.startswith(".") or part == "handoffs" for part in relative.parts):
             continue
@@ -441,6 +478,7 @@ def check(root, today):
         except (yaml.YAMLError, ValueError) as error:
             problems.append(f"{relative}: cannot read the header ({error})")
             continue
+        public = relative.parts[0] not in PRIVATE
         if path.name not in {"README.md", "index.md", "graph.md"} and relative.parts[0] not in {"guides"}:
             needed = ("name", "description") if path.name == "SKILL.md" else ("type", "title", "description")
             problems += [f"{relative}: missing '{key}'" for key in needed if not header.get(key)]
@@ -448,7 +486,10 @@ def check(root, today):
         for target in LINK.findall(prose):
             if re.match(r"[a-z]+:|#", target):
                 continue
-            if not (path.parent / target.split("#")[0]).exists():
+            place = Path(os.path.normpath(path.parent / target.split("#")[0]))
+            if public and any(place.is_relative_to(root / folder) for folder in PRIVATE):
+                problems.append(f"{relative}: links to {target}, which is private and missing in the public repo")
+            elif not place.exists():
                 problems.append(f"{relative}: broken link to {target}")
     if problems:
         return problems, reminders
@@ -477,7 +518,7 @@ def check(root, today):
                 path = home(root, company) / name
                 if not path.exists() or path.read_text(encoding="utf-8") != build(root, company):
                     problems.append(f"{path.relative_to(root)} is out of date. "
-                                    f"Run: python3 code/tools/brain.py --company {company} index")
+                                    f"Run: python3 code/tools/brain.py --team {company} index")
     return problems, reminders
 
 
@@ -493,12 +534,12 @@ def matches(root, words, company=SAMPLE):
     return found | near
 
 
-def find(root, task, date, comparison, subject=None, company=SAMPLE, drafts=False, ended=False):
+def find(root, task=None, date=None, comparison=None, subject=None, company=SAMPLE, drafts=False, ended=False):
     """Notes that are approved, in date, and allowed for this job.
 
     Drafts, and expectations that have ended, come back only if you ask for them.
     """
-    held = held_back(root, company)
+    held, date = held_back(root, company), date or dt.date.today()
     wanted, rules = matches(root, subject, company) if subject else None, ontology(root)
     for folder, path, header in notes(root, company):
         if header.get("status") not in ({"stable", "draft"} if drafts else {"stable"}) or check_note(
@@ -507,7 +548,7 @@ def find(root, task, date, comparison, subject=None, company=SAMPLE, drafts=Fals
         details = header["x-brain"]
         if f"{folder}/{path.name}" in held or (details.get("state") in ENDED and not ended):
             continue
-        if not {task, "all"} & set(details["scope"]["jobs"]):
+        if task and not {task, "all"} & set(details["scope"]["jobs"]):
             continue
         if details["comparison"] not in {"any", comparison}:
             continue
@@ -533,8 +574,10 @@ def live_target(root, run, company=SAMPLE):
     decision = read(run / "decision.md")[0]
     brain = home(root, company).resolve()
     live = (root / decision["target"]).resolve()
-    if live.parent.parent != brain or live.parent.name not in KINDS or not live.is_file():
-        raise Refused("the target must be a live note in one of the four brain folders")
+    if live.parent.parent != brain or live.parent.name not in KINDS or live.suffix != ".md":
+        raise Refused("the target must be a note in one of the four folders of this team's brain")
+    if not live.is_file() and decision["live_fingerprint_at_start"] != "new":
+        raise Refused("there is no such note. For a new one, write: live_fingerprint_at_start: new")
     return decision, live
 
 
@@ -558,6 +601,7 @@ def trial(root, run, out, now, company=SAMPLE):
             shutil.copytree(case, copy / "cases" / case.name)
         (copy / TRIAL_MARK).write_text("A copy for testing. Do not use it for real work.\n", encoding="utf-8")
     swapped = out / "b" / decision["target"]
+    swapped.parent.mkdir(exist_ok=True)
     swapped.write_text(make_live((run / "proposed.md").read_text(encoding="utf-8"),
                                  "process:trial-copy", now), encoding="utf-8")
     write_safely(home(out / "b", company) / "index.md", build_index(out / "b", company))
@@ -602,6 +646,22 @@ def release(root, run, now, company=SAMPLE):
     current = fingerprint(proposal)
     if any(part["proposed_fingerprint"] != current for part in (review, test, approval)):
         raise Refused("the proposed text is not the text that was reviewed, tested and approved")
+    if header.get("status") != "draft":
+        raise Refused("the proposed note should have the status 'draft'")
+    if decision["live_fingerprint_at_start"] == "new":
+        if live.exists():
+            raise Refused("a note with this name is already live. Compare them and test again")
+        if header["x-brain"]["version"] != 1:
+            raise Refused("the version of a new note should be 1")
+        text = make_live(proposal.read_text(encoding="utf-8"), approval["by"], now)
+        problems = check_note(root, live.parent.name, text, company=company)
+        if problems:
+            raise Refused("; ".join(problems))
+        live.parent.mkdir(exist_ok=True)
+        write_safely(live, text)
+        record(root, company, live, approval["by"], now, run.name)
+        rebuild(root, company)
+        return live
     if fingerprint(live) != decision["live_fingerprint_at_start"]:
         raise Refused("the live note changed after this proposal was written. Compare them and test again")
     name = f"{live.parent.name}/{live.name}"
@@ -612,8 +672,6 @@ def release(root, run, now, company=SAMPLE):
     last = max([old, *(a["version"] for a in approvals(root, company)["approvals"] if a["note"] == name)])
     if header["x-brain"]["version"] != last + 1:
         raise Refused(f"the new version should be {last + 1}")
-    if header.get("status") != "draft":
-        raise Refused("the proposed note should have the status 'draft'")
 
     text = make_live(proposal.read_text(encoding="utf-8"), approval["by"], now)
     problems = check_note(root, live.parent.name, text, company=company)
@@ -711,6 +769,64 @@ def settle(root, path, by, company=SAMPLE):
     save_approvals(root, company, log)
 
 
+# ---------- a new team, a new run ----------
+
+def copy_templates(source, target, words):
+    for page in sorted(source.rglob("*.md")):
+        text = page.read_text(encoding="utf-8")
+        for name, value in words.items():
+            text = text.replace("{" + name + "}", value)
+        place = target / page.relative_to(source)
+        place.parent.mkdir(parents=True, exist_ok=True)
+        write_safely(place, text)
+
+
+def start(root, name, today):
+    """Empty folders and pages for a new team. Nothing from any other team is copied."""
+    if not SLUG.fullmatch(name):
+        raise Refused("use small letters, numbers and dashes, such as sales-team")
+    team = root / "brain" / name
+    if team.exists():
+        raise Refused(f"brain/{name} already exists")
+    for folder in KINDS:
+        (team / "notes" / folder).mkdir(parents=True)
+    (team / "learning-runs").mkdir()
+    (root / "examples" / name).mkdir(parents=True, exist_ok=True)
+    copy_templates(root / TEMPLATES / "team", team, {"team": name, "today": today.isoformat()})
+    save_approvals(root, name, {"approvals": [], "disputes": []})
+    rebuild(root, name)
+    return team
+
+
+def learn(root, title, today, company):
+    """A new learning run, with the next free number."""
+    runs = home(root, company).with_name("learning-runs")
+    runs.mkdir(exist_ok=True)
+    used = [int(match[1]) for path in runs.iterdir() if (match := re.fullmatch(r"LR-(\d+)", path.name))]
+    run = runs / f"LR-{max(used, default=0) + 1:03d}"
+    copy_templates(root / TEMPLATES / "run", run, {"run": run.name, "team": company, "today": today.isoformat(),
+                                                   "title": title.replace('"', "'").replace("\n", " ")})
+    return run
+
+
+def pick_team(root, asked, path):
+    """The team a command is about: the one asked for, the one in the path, or the only one."""
+    teams = companies(root)
+    if asked:
+        if asked not in teams:
+            raise Refused(f"there is no brain/{asked}. Teams here: {', '.join(teams) or 'none yet'}")
+        return asked
+    if path:
+        for team in teams:
+            if path.resolve().is_relative_to((root / "brain" / team).resolve()):
+                return team
+    if not teams:
+        raise Refused("no team is set up yet. Run: python3 code/tools/brain.py start my-team")
+    if len(teams) > 1:
+        raise Refused(f"there is more than one team. Add --team and one of: {', '.join(teams)}")
+    return teams[0]
+
+
 def blank(root, kind):
     """An empty note with the right facts and sections."""
     rules = ontology(root)
@@ -748,15 +864,17 @@ x-brain:
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--root", type=Path, default=ROOT, help=argparse.SUPPRESS)
-    parser.add_argument("--company", default=SAMPLE, help="a folder in brain/")
+    parser.add_argument("--team", "--company", dest="company", help="a folder in brain/, if there is more than one")
     commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("start").add_argument("name")
+    commands.add_parser("learn").add_argument("title")
     commands.add_parser("check")
     commands.add_parser("index")
     commands.add_parser("new").add_argument("kind")
     search = commands.add_parser("find")
-    search.add_argument("--task", required=True)
-    search.add_argument("--date", required=True, type=dt.date.fromisoformat, help="the date of the review")
-    search.add_argument("--comparison", required=True, choices=sorted(COMPARISONS - {"any"}))
+    search.add_argument("--task", help="the report or job you are working on")
+    search.add_argument("--date", type=dt.date.fromisoformat, help="the date of the work, such as 2026-12-31. Default: today")
+    search.add_argument("--comparison", help="if the job allows only one kind of comparison, its name")
     search.add_argument("--drafts", action="store_true", help="also show notes no person has checked yet")
     search.add_argument("--ended", action="store_true", help="also show expectations that are met, missed or closed")
     search.add_argument("--subject", help="an everyday name, such as headcount. Also finds connected notes")
@@ -773,8 +891,12 @@ def main(argv=None):
             command.add_argument("--why", required=True)
     args = parser.parse_args(argv)
     root = args.root.resolve()
-    if args.company not in companies(root):
-        parser.error(f"there is no brain/{args.company}/notes")
+    try:
+        if args.command not in {"start", "new", "fingerprint", "check"}:
+            args.company = pick_team(root, args.company, getattr(args, "note", None) or getattr(args, "run", None))
+    except Refused as reason:
+        print(f"Refused: {reason}.")
+        return 1
 
     if args.command == "check":
         problems, reminders = check(root, dt.date.today())
@@ -798,13 +920,20 @@ def main(argv=None):
         for name, why in held_back(root, args.company).items():
             print(f"NOT USED  {name}: {why}")
         if not count:
-            print("No approved note fits. Work from the sources and say what is unknown.")
+            print("No approved note fits. Work from the team's own files, and say what is unknown.")
     elif args.command == "fingerprint":
         print(fingerprint(args.path))
     else:
         now = dt.datetime.now(dt.timezone.utc)
         try:
-            if args.command == "new":
+            if args.command == "start":
+                team = start(root, args.name, dt.date.today()).relative_to(root).as_posix()
+                print(f"Ready: {team}\n\n1. Fill in {team}/topics.md and {team}/brief.md.\n"
+                      f"2. Put your files in examples/{args.name}/.\n"
+                      "3. Tell your AI agent: Follow skill/SKILL.md. Learn from my draft and the reviewed version.")
+            elif args.command == "learn":
+                print(f"Ready: {learn(root, args.title, dt.date.today(), args.company).relative_to(root).as_posix()}")
+            elif args.command == "new":
                 print(blank(root, args.kind), end="")
             elif args.command == "trial":
                 trial(root, args.run.resolve(), args.out.resolve(), now, args.company)

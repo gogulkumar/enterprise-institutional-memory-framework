@@ -2,7 +2,7 @@
 
 This page shows what happens in real situations. Which question comes in, which notes get used, in which order, and what is learned.
 
-All names and numbers are made up.
+All names and numbers are made up, and come from a finance team. The paths are the same for any kind of work.
 
 ## The loop
 
@@ -162,7 +162,19 @@ flowchart TD
     N --> X[Which metrics can now use it?]
 ```
 
-**Real example in this repo:** [spending](../brain/sample-company/notes/knowledge/spending-by-team.md) joined to [team owners](../brain/sample-company/notes/knowledge/team-list.md). Match on the team only, and the total is $512M. Match on the team **and** the date, and it is the correct $406M. See [the join note](../brain/sample-company/notes/knowledge/spending-to-team-owner.md).
+**Example:** join spending to team owners. One team changed its owner, so it has two owner rows.
+
+| Match on | Total | |
+|---|---|---|
+| The team only | $512M | Wrong. One team is counted twice |
+| The team **and** the date | $406M | Correct |
+
+```sql
+JOIN teams AS t
+  ON  s.team_id = t.team_id
+  AND s.as_of_date >= t.owner_from
+  AND (s.as_of_date <= t.owner_to OR t.owner_to IS NULL)
+```
 
 ## Scenario 4. "Did it happen as we expected?"
 
@@ -185,8 +197,8 @@ flowchart TD
 | | |
 |---|---|
 | **Notes used, in order** | Expectation → understanding → metric |
-| **Real example** | [Customers expected back](../brain/sample-company/notes/memory/shop-customers-expected-back.md), due on 29 January 2027 |
-| **What we may learn** | If it is missed, [why Shop is lower](../brain/sample-company/notes/memory/why-shop-is-lower.md) may be wrong too |
+| **Example** | A group of customers delayed its orders. The team expects it back by 29 January 2027 |
+| **What we may learn** | If it is missed, our explanation for the lower Shop revenue may be wrong too |
 
 ## Scenario 5. "Is this really a saving?"
 
@@ -224,7 +236,7 @@ flowchart TD
     V --> G2[Check what depends on that one]
 ```
 
-The [map](../brain/sample-company/notes/graph.md) has a table with the title "If this changes, look again at these". It answers the second step.
+The map, `graph.md` in each company's notes, has a table with the title "If this changes, look again at these". It answers the second step.
 
 ## Scenario 7. "It is due in an hour, and we don't know"
 
@@ -263,7 +275,7 @@ flowchart TD
     L --> A
 ```
 
-**Real example:** [the coverage map of LR-042](../brain/sample-company/learning-runs/LR-042/coverage.md). It reached level 3, with one part still open.
+**Example:** [the $18M story](2-how-it-learns.md) reached level 3, with one part still open.
 
 ## Scenario 9. "Someone edited the skill"
 
@@ -300,4 +312,4 @@ This is the check on the skill **itself**. See section 5 of [the review checklis
 | 8. Not complete | Weak answers | any | A narrower note, or more learning |
 | 9. The skill changed | An edit to the skill | none | A skill that was checked |
 
-Next: check your own setup with the [checklists](../skill/checklist/README.md).
+Next: check your own setup with the [checklists](../skill/checklist/start-here.md).
