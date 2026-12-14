@@ -1,0 +1,13 @@
+# The only files the watcher may look at. Only a person changes this file.
+# 'job' is the skill to use when the file changes.
+
+sources:
+  - id: weekly-review
+    path: examples/sample-company/weekly-commentary/review-15.md
+    job: compare-review         # compare first. Learning starts only if nothing explains the change
+    priority: P2
+
+  - id: service-schedule
+    path: examples/sample-company/profit-review/schedule.csv
+    job: draft-challenge
+    priority: P1

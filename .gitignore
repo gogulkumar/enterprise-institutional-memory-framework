@@ -4,5 +4,9 @@ __pycache__/
 .venv/
 
 # Made when the watcher and dispatcher run
-agent/activation_harness/work_queue.db*
-agent/activation_harness/handoffs/
+code/automation/work_queue.db*
+code/automation/handoffs/
+
+# Local data and learned brain notes (kept out of the repo)
+brain/
+examples/
