@@ -148,23 +148,29 @@ class FreshStartTest(unittest.TestCase):
         for page in pages:
             self.assertEqual(ours.findall(page.read_text(encoding="utf-8")), [], page.name)
 
-    def test_every_kind_is_defined_and_the_front_page_explains_the_main_ones(self):
+    def test_every_kind_is_defined_and_its_reference_is_reachable_from_the_front_page(self):
         page = (self.root / "skill/references/types-of-learning.md").read_text(encoding="utf-8")
         definitions = page.split("## Definitions")[1].split("## Which kind is it?")[0]
         for kind in brain.ontology(self.root)["kinds"]:
             self.assertRegex(definitions, rf"\| \*\*{kind}\*\* \| .+ \| .+ \|")
         front = (self.root / "README.md").read_text(encoding="utf-8")
-        for word in ("Knowledge", "Memory", "Playbook", "Judgment", "Event", "Understanding", "Expectation"):
-            self.assertIn(f"| **{word}** |", front)
-        self.assertLess(front.index("## The problem"), front.index("## The answer"))
+        # The README tells the product story; the linked reference owns all kind definitions.
+        links = re.findall(r"\[[^\]]*\]\(([^)]+)\)", front)
+        self.assertIn("skill/references/types-of-learning.md", [link.split("#", 1)[0] for link in links])
 
     def test_there_is_one_readme_and_its_pictures_are_here(self):
         self.assertEqual([p.relative_to(self.root).as_posix() for p in self.root.rglob("*")
                           if p.name.lower().startswith("readme")], ["README.md"])
         pictures = re.findall(r"!\[[^\]]*\]\(([^)]+)\)", (self.root / "README.md").read_text(encoding="utf-8"))
-        self.assertGreater(len(pictures), 5)
+        self.assertTrue(pictures)
+        # Count and wording can evolve with the story; broken/invalid assets cannot.
         for picture in pictures:
-            self.assertTrue((self.root / picture).is_file(), picture)
+            image = self.root / picture
+            self.assertTrue(image.is_file(), picture)
+            if image.suffix == ".svg":
+                from xml.etree import ElementTree
+                self.assertEqual(ElementTree.parse(image).getroot().tag,
+                                 "{http://www.w3.org/2000/svg}svg", picture)
 
 
 if __name__ == "__main__":

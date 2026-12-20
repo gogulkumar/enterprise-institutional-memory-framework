@@ -58,7 +58,7 @@ The preview contains draft candidates and an exact manifest awaiting independent
 
 ## Establish improvement separately
 
-Understanding, original-case correction and unfamiliar-case generalization are separate outcomes. A later test needs fresh control/candidate sessions, withheld answers, separate outputs and reviewer assessment. No opportunity remains untested; appropriate non-application can be success.
+Understanding, original-case correction and unfamiliar-case generalization are separate outcomes. A later test needs fresh control/candidate sessions, withheld answers, separate outputs and reviewer assessment. When no meaningful opportunity to test a lesson arises, its result remains untested; appropriate non-application on an inapplicable case can be success.
 
 Hold the model, task skill, Learning Profile, tools and permitted evidence constant when claiming a retained-guidance contribution. Resource or profile repairs can be useful, but their gains belong to those changes or the combined condition. Cases used in profile design are already exposed. Clearing a session does not make them holdouts.
 

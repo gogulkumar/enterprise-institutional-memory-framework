@@ -1,207 +1,189 @@
-![The Institutional Learning Loop: notice, understand, prove, use](images/hero.svg)
+![The Institutional Learning Loop: learn from work so the next agent can handle the next assignment better](images/assignment-hero.svg)
 
-<p align="center">
-  <a href="#the-problem">The problem</a> ·
-  <a href="#why-it-keeps-happening">Why it happens</a> ·
-  <a href="#the-answer-a-learning-skill">The answer</a> ·
-  <a href="#what-is-a-lesson">What is a lesson?</a> ·
-  <a href="#a-real-lesson-from-start-to-end">A real lesson</a> ·
-  <a href="#use-it-for-your-own-work">Use it</a>
-</p>
+**Can a fresh agent perform the next assignment better without asking the team to teach the same lesson again?**
 
----
+The Institutional Learning Loop gives an agent a way to discover what good work requires, attempt an assignment independently and investigate its decisions. It then proposes what should influence future work. A later agent must demonstrate whether that learning helps.
+
+[The problem](#the-problem) · [The approach](#the-answer) · [A worked example](#find-the-cause-before-writing-a-lesson) · [What carries forward](#what-should-carry-forward) · [Evidence of improvement](#how-we-find-out-whether-learning-helped) · [Start here](#start-with-one-private-assignment)
 
 ## The problem
 
-AI now writes a lot of our first drafts. And every week, someone has to correct them.
+When an analyst asks an AI to investigate a timing adjustment, much of the analytical direction has already been supplied. The analyst noticed the issue, remembered its history and chose the question.
 
-That would be fine, if the AI learned from it. **Too often, it does not.** It makes the same kind of mistake again, and the same person fixes it again.
+Delegating weekly commentary asks the agent to supply that direction. It must notice important developments, choose useful questions and recognize what the evidence cannot settle. Across later updates, it must revisit open expectations and let go of explanations that no longer hold.
 
-![Each week the AI makes a mistake, a person corrects it, and the reason is lost](images/the-problem.svg)
+A finished report shows what someone communicated. It rarely shows every check, why another finding was omitted or what information arrived too late. Copying it can carry yesterday's conclusion into a different situation. A successful attempt alone does not establish what helped or whether the approach will transfer.
 
-Think about who makes these corrections. It is usually the person who knows the work best. They see what matters at a glance. But that knowledge is only in their head:
+The aim is to turn experience into useful future decisions, with its evidence and limits intact. The learning process must demonstrate what it adds to strong task instructions and retrieval.
 
-- When they are **busy**, the work waits.
-- When they are **away**, the mistakes get through.
-- When they **leave**, the knowledge leaves with them.
+## The answer
 
-## Why it keeps happening
+**Start with the responsibility, observe the work and learn only what the evidence supports.**
 
-Because the AI sees **what** was changed. It does not see **why**.
+The agent defines the assignment, identifies the questions it must resolve and works with the permitted inputs. A separate review examines its successes, mistakes and limitations before proposing a reusable change.
 
-Here is an example. An AI writes a weekly finance note. It starts with the biggest number: **revenue, up $180M**. The reviewer removes it and writes: **hiring cost, up $18M**.
+This keeps three things distinct:
 
-Why choose the smaller number? Because the team had a spending limit, and the hiring cost pushed it over. Someone had to make a decision. The $180M changed nothing.
+![Required competence describes the job; an observed attempt records this occasion; reusable guidance helps future work](images/competence-attempt-guidance.svg)
 
-None of that is in the edit. So what can the AI learn?
+The **Learning Profile** describes the competence required. The **attempt** shows what happened on one occasion. The **Brain** holds approved, reusable understanding and guidance. A good profile is not proof of a good attempt, and approving a lesson does not prove that it improves later work.
 
-| The usual fix | What goes wrong |
-|---|---|
-| Write a longer prompt | It holds only the rules you already thought of |
-| Save every chat and file | Facts, guesses and old news get mixed together |
-| Let the AI copy past edits | It now reports **every** hiring change, even when nobody needs it |
-| Let the AI change its own rules | One wrong guess spreads into all later work, and nobody notices |
+## Discover what competent work requires
 
-**What is missing is a way to learn the reason, check it, and keep it.**
+Learning begins before the first attempt. The coordinator uses the team's brief, permitted examples, demonstrations and corrections to propose what the job requires. The owner settles important boundaries the evidence cannot resolve; they should not have to describe every step.
 
-## The answer: a learning skill
-
-This project gives an AI agent that missing part. A **skill** is a set of instructions an agent can follow. This one teaches it **how to learn from people**, the way a good new colleague does:
-
-| A good new colleague | The learning skill |
-|---|---|
-| Notices that their work was changed | Compares the draft with the final version |
-| Wonders why, and looks into it | Searches the files for the reason, and for other explanations |
-| Asks one good question | Asks a person only what the files cannot answer |
-| Tries the lesson on the next case | Tests it on a case it has not seen |
-| Checks with the boss before changing a rule | Needs a person to approve it |
-| Writes it down for the others | Saves it as a lesson that people and agents can use |
-
-We call the whole path the **Institutional Learning Loop**:
-
-![Twelve steps in four phases: notice, understand, prove and use](images/the-learning-loop.svg)
-
-Most changes are small and stop at step 2. Only a change with a reason worth keeping goes all the way.
-
-## Learning from an independent assignment
-
-The observer-agent branch also supports a private assignment exercise. Define the responsibility, develop the current Learning Profile and identify the evidence required. A fresh task agent attempts the work before seeing the reviewed answer. A separate reviewer traces successes and failures through available inputs, investigation choices, knowledge, judgment, writing, retrieval and execution. Only then does learning discovery propose the smallest warranted change.
-
-The Learning Profile describes required competence; the attempt records observed performance; the Brain holds reusable approved guidance. These remain distinct. The profile stays open to unfamiliar problems, and direct teaching or source study can still use a shorter route.
-
-After opening an ordinary learning run, initialize its optional assignment records:
-
-```bash
-python3 code/tools/assignment.py init brain/my-team/learning-runs/LR-001
-```
-
-Follow [the assignment evidence contract](skill/references/assignment-evidence.md) to fill the setup, freeze the first attempt, review decision attribution and build a checked private preview. This route cannot release live notes. Structural checks do not establish analytical improvement; matched fresh-agent correction and unfamiliar-case tests are still required.
-
-Five logical responsibilities use the existing note format: Knowledge, Playbooks, Judgment, Expectations and Memory. Expectations stay in the existing memory kinds; Playbooks distinguish investigation reasoning from execution mechanics. Existing records need no migration.
-
-## What is a lesson?
-
-A **lesson** is one thing your team knows, written on one page, with proof.
-
-There are four families. The difference matters, because each one is learned, checked and forgotten in its own way.
-
-![Knowledge, memory, playbooks and judgment](images/what-it-can-learn.svg)
-
-| Family | What it means | Example | How long it lasts |
-|---|---|---|---|
-| **Knowledge** | Something that is true until someone changes it | "An active customer bought something in the last 90 days" | Until the rule changes |
-| **Memory** | Something that belongs to a time | "The supplier was late in March" | Depends on the kind, see below |
-| **Playbook** | How to do a piece of work, step by step | "How to check a total before you send it" | Until a tool or a step changes |
-| **Judgment** | How to choose when there is more than one option | "When is a small change worth the first line?" | Until real cases no longer agree |
-
-### The four kinds of memory
-
-| Kind | What it means | Example |
+| Establish | Question to answer | Result |
 |---|---|---|
-| **Event** | It happened once, at a known time | "The supplier was late in March" |
-| **Understanding** | Our best explanation today. It may change | "We think the new warehouse caused the delay" |
-| **Expectation** | We believe it **will happen**, **by a date**, for **a reason** | "Deliveries are on time again by 1 June, because the warehouse is then complete" |
-| **Open question** | We do not know yet, and must come back | "Why were only small orders late?" |
+| **Responsibility** | Who relies on this work, what decision does it support and how could an apparently complete answer still fail them? | Scope, accountable duties, output requirements and human decision points |
+| **Learning Profile** | What must competent work recognize, resolve, qualify or leave open? | Current known problems, dependencies, required capabilities and stopping criteria |
+| **Resource requirements** | What evidence would settle each important question, and what is actually available? | Permitted sources, versions, availability cutoff, missing inputs and affected conclusions |
 
-### Why expectations are special
+The **Order of Problems** maps the questions the assignment must address. The agent chooses its investigation path from current evidence. Stopping criteria say when it can conclude or must qualify an answer. These serve different purposes; they do not prescribe one fixed sequence.
 
-An expectation is the only lesson that can be **checked against the future**. That makes it very useful:
+The profile stays open to new problems. It describes the required standard, independently of the agent's current ability or available notes. An empty Brain does not lower that standard; a missing input does not establish a lack of skill.
 
-- **It has a date**, so someone looks again, and it is not forgotten.
-- **It ends clearly.** It is met, missed or closed.
-- **When it is missed, the team learns the most.** The explanation behind it may be wrong too.
+## Attempt, review and discover learning
 
-It is **not** a wish ("we want to grow"), a target ("sell 100 a day") or a rule ("we are closed on Sundays").
+The full assignment exercise follows three stages, with setup before it and evaluation afterward:
 
-[All 14 kinds are defined here](skill/references/types-of-learning.md#definitions), with what each one is **not**.
+![Define the responsibility, profile and resources; perform and freeze an independent attempt; review decisions; propose warranted learning; prepare a private preview; evaluate future performance](images/assignment-learning-cycle.svg)
 
-## What makes a lesson good?
-
-**It goes deep enough.** Copying an edit stops at level 1. A lesson you can trust reaches level 5.
-
-![Five levels: see, understand, explain, tell apart and reuse](images/how-deep-it-learns.svg)
-
-**Anyone can read it.** Each lesson is a page of plain English. It says where it came from, who checked it, when to check it again, and what would break it.
-
-![A lesson with its kind, sources, links, reviewer and check date](images/what-a-lesson-looks-like.svg)
-
-## How the parts work together
-
-People stay in charge. The skill learns, the **brain** keeps the approved lessons, and the report agents use them.
-
-![People, inputs, the learning skill, the brain, report agents and safety](images/the-ecosystem.svg)
-
----
-
-## A real lesson, from start to end
-
-Does it work outside of a story? We ran the loop on the **public earnings calls of a large company**. The question: *when a quarter has a big one-time cost, does the CFO show one profit margin, or two?*
-
-![Notice, understand, predict, test and decide. The test proved the idea wrong](images/one-lesson-through-the-loop.svg)
-
-**This is the result we are most proud of.** The idea looked right. Without a test, it would have been saved, and later reports would have used it. The loop stopped it first.
-
-It also saved five **expectations** from the CFO, each with a date, and came back to check:
-
-| What the CFO expected in 2025 | What happened | |
+| Stage | What happens | Evidence retained |
 |---|---|---|
-| Spending on equipment stays inside a narrow range | It did | ✅ Met |
-| One business grows more slowly after an unusually strong year | It slowed down | ✅ Met |
-| Sales and marketing cost rises at the end of the year | It rose | ✅ Met |
-| Another business stays short of supply | The CFO said so again | ✅ Met |
-| Depreciation grows slightly faster in Q4 | The number was not given | ⏳ Open |
+| **Turn 1: independent attempt** | A fresh task agent uses permitted evidence and applicable approved guidance, without the reviewed answer. It investigates, produces the result and records important actions. | Original output, located observations, checks, findings, qualifications and concise decision summaries |
+| **Turn 2: comparison and attribution** | A separate reviewer checks the evidence before comparing the confirmed human report. It traces what worked or failed through inputs, investigation, analysis and communication. | Supported findings, competing diagnoses, missing evidence and the limits of the comparison |
+| **Turn 3: learning discovery** | The coordinator compares with existing guidance and selects the smallest warranted change. Type-specific specialists develop substantive learning in separate contexts. | Proposed record changes or owner-directed repairs, their evidence, boundaries and expected effect |
 
-The run kept 17 connected lessons. They are drafts until a person checks them. We do not name the company, and its figures are not in this repo.
+Freeze the attempt and setup before exposing the reference answer. Preserve observable work and concise reasons; never rewrite the original or invent a past rationale after seeing the answer. The trace does not request private internal thoughts.
 
----
+The human report is evidence of what was communicated, not an automatic answer key. Different wording or a supported extra finding can be correct. Later information cannot establish that the agent should have guessed it before the cutoff.
 
-## It works with your knowledge, not ours
+Not every request needs all three turns. A lookup can end with an answer. Direct teaching can establish a scoped fact or convention. Source and process study can develop understanding without recreating an entire report. The coordinator chooses the route proportionate to the question and evidence.
 
-This is the most important rule of the project. The skill brings a **way of learning**. It brings **no answers**.
+## Find the cause before writing a lesson
 
-![The skill brings the method. Your team brings the knowledge](images/yours-and-ours.svg)
+Consider an **illustrative** weekly finance assignment. The agent describes a lower expense outlook as permanent savings. The human report describes expenses moving into a later period.
 
-- **It starts empty.** Nothing we learned from our own examples is in here.
-- **It must not guess.** If your files are thin, it says what is missing.
-- **It can tell you not to use it.** If your old way does as well, that is the honest result.
+That difference starts an investigation. It does not establish which lesson to teach.
 
-## Use it for your own work
+| What the evidence establishes | Appropriate response |
+|---|---|
+| A required supporting schedule was unavailable | Resolve the resource limitation and qualify the affected conclusion |
+| The schedule was available, but the relevant check was not performed | Investigate question selection, retrieval, activation or execution before choosing the remedy |
+| Located work shows that expense timing was misunderstood | Develop the missing knowledge and test its application |
+| The analysis established timing, but the writer dropped its qualification | Repair the writing decision or handoff |
+| Correct approved guidance existed but was not retrieved | Repair retrieval; another copy of the lesson does not solve the problem |
+| The explanation became available only after the cutoff | Preserve the evidence limitation; that later fact does not establish an analytical failure at the time |
+| The available trace cannot distinguish the causes | Keep competing diagnoses open and identify the smallest check that could distinguish them |
 
-It runs on any computer with Python 3.10 or newer. Your work can be a report, a support reply, a product text or anything else that a person reviews.
+A result can have several contributors, and several errors can share one cause. Trace the evidence backward through the work and forward through its consequences. A model's retrospective explanation alone cannot establish its earlier internal cause.
+
+Suppose the evidence supports a useful method for distinguishing timing from a lasting change. The proposal should explain what to check, when that check matters, what would reverse the interpretation and when to stop. It should help a later agent handle a different expense movement without assuming that every decrease is timing.
+
+This example describes the intended process. It is not a completed financial exercise or a measured improvement result.
+
+## What should carry forward?
+
+Learning discovery reviews the whole verified assignment. A mistake can expose missing understanding; a successful choice can reveal useful judgment; correct work can establish a business development worth following. A new note is only one possible result. Resource repairs, retrieval repairs, task-skill changes, profile revisions and **no change** are also useful outcomes.
+
+The Brain has five logical responsibilities:
+
+| Responsibility | What future work can use | Boundary |
+|---|---|---|
+| **Knowledge** | Definitions, data meaning, established relationships and prescribed conventions | A definition does not establish the cause of today's movement |
+| **Playbook** | Ways to develop questions, select evidence, investigate, execute and stop | Investigation reasoning and execution mechanics retain distinct roles |
+| **Judgment** | Criteria for significance, selection, communication, qualification and escalation | A choice depends on the situation; one accepted output is not a universal rule |
+| **Expectation** | An attributed anticipation or unresolved watch, with a horizon and evidence for review | A forecast is not an actual outcome; silence is not proof of resolution |
+| **Memory** | Dated events, current interpretations and useful experience | A previous pattern does not establish that it is recurring today |
+
+An assignment need not produce a record in every category. Reuse shared understanding across relevant work; keep local guidance together when it shares scope and lifecycle. Separate records when access, ownership or change conditions require it.
+
+The current file format stores expectations and open watches within Memory; it keeps the existing four storage folders and fourteen note kinds. Playbooks can identify investigation, execution or mixed roles. [The type reference](skill/references/types-of-learning.md) and [compatibility mapping](skill/references/assignment-evidence.md#five-responsibilities-and-existing-records) explain the details.
+
+A proposal explains what someone should do differently, its evidence, applicability and limits. Compare with the accepted record before proposing a change. Copies do not add independent confirmation, and generated output cannot establish its own correctness.
+
+## A preview makes the change reviewable
+
+A **private preview** contains the exact proposed text, targets and current record versions. An independent reviewer checks it before the owner decides whether reuse is allowed.
+
+Agreement on the assignment, acceptance of report wording, approval of a lasting lesson and evidence of improved performance are separate decisions.
+
+This route currently stops at preview. It does not publish the report or write accepted Brain notes, and the legacy release command refuses assignment-marked runs. Existing review runs retain their separate approval and release contract. [The evidence contract](skill/references/assignment-evidence.md) describes both paths and their limits.
+
+## How we find out whether learning helped
+
+The central test is future performance, with three achievements kept separate:
+
+![Understanding explains a lesson; correction improves an exposed original case; generalization makes appropriate choices on unfamiliar relevant and irrelevant cases](images/assignment-validation.svg)
+
+**Understanding** means the agent can explain the lesson, its evidence, rationale and limits. **Correction** means screened reusable guidance helps a fresh agent handle the original case. **Generalization** means an agent makes appropriate decisions on unfamiliar relevant cases and avoids applying the lesson when it would be wrong.
+
+A replay remains an exposed case. A case used to design the Learning Profile is also exposed. Starting a new session cannot turn either into a holdout. A task without a meaningful opportunity to use a lesson remains untested; appropriate non-application on an irrelevant case can be success.
+
+Compare fresh control and candidate agents with the same model, task skill, Learning Profile, tools and permitted evidence packet when testing retained guidance. Preserve their outputs and a separate reviewer assessment. If resources, the profile or the model also change, report the combined result rather than assigning the improvement solely to the Brain.
+
+Measure missed important developments, unsupported conclusions, unnecessary investigations, repeated teaching, substantive corrections and the human effort of review and upkeep. Check whether an improvement damages previously correct behavior. Define the criteria before examining results.
+
+## Where raw files, RAG and playbooks fit
+
+Raw files remain evidence. Retrieval brings relevant sources and guidance into the task. Task skills define responsibilities; playbooks provide investigation and execution methods.
+
+Learning changes the versioned guidance available to future agents. The hypothesis is that this improves recognition, continuity and decisions. A living playbook with validated updates can implement the idea; separate categories must justify their retrieval, scope or lifecycle needs.
+
+Compare strong task instructions and raw retrieval, comprehensive playbooks, retained intelligence and continuing lifecycle development. Track breadth across unfamiliar subjects and assignments separately from depth within recurring work. If a simpler setup performs as well with less effort, use it.
+
+## Start with one private assignment
+
+From a checkout with Python 3.10 or newer:
 
 ```bash
 python3 -m pip install -r requirements.txt
 python3 code/tools/brain.py start my-team
+python3 code/tools/brain.py --team my-team learn "First independent assignment"
+python3 code/tools/assignment.py init brain/my-team/learning-runs/LR-001
 ```
 
-Put a draft and its reviewed version in `examples/my-team/`. Then open this folder in an AI agent that can read files, and say:
+Put authorized inputs in `examples/my-team/` and complete the team brief. Let the coordinator propose the responsibility, Learning Profile and required evidence. Resolve important scope questions; keep reference answers outside the task agent's access.
 
-> Follow skill/SKILL.md. Learn from my draft and the reviewed version. Use only my files and my brief.
+Ask your agent to follow [skill/SKILL.md](skill/SKILL.md) using the private assignment route. Its host must provide separate learner, reviewer and specialist contexts with appropriate access. The Python helper prepares and checks records; it does not launch or isolate agents.
 
-It should show what changed, give the most likely reason with proof, and ask you one clear question. [The full guide takes five minutes](guides/5-how-to-start.md).
+After saving the independent output and trace, before exposing the reviewed answer:
 
-**Your files stay out of the repo.** Git ignores `examples/` and `brain/`. Your AI tool still reads them, so use one your company allows.
+```bash
+python3 code/tools/assignment.py freeze brain/my-team/learning-runs/LR-001
+```
+
+After the evidence review and learning discovery have populated the audit and warranted change proposals:
+
+```bash
+python3 code/tools/assignment.py check brain/my-team/learning-runs/LR-001
+python3 code/tools/assignment.py preview brain/my-team/learning-runs/LR-001
+```
+
+A successful preview is written under `brain/my-team/private-previews/LR-001/`. It awaits independent review and owner decision; it is not an accepted release or proof of improvement. [The assignment walkthrough](guides/8-assignment-learning.md) explains the sequence. [The shorter review workflow](guides/5-how-to-start.md) remains available when a full assignment exercise is unnecessary.
+
+Working evidence, runs and previews belong in the git-ignored `examples/` and `brain/` directories. Those ignore rules do not restrict what an agent or its tools can access.
+
+## Current implementation and evidence
+
+| Area | What is available | What remains to establish |
+|---|---|---|
+| Learning method | Coordinator, lifecycle prompts, specialist guides, templates and compatibility mapping | Whether agents consistently follow them on real assignments |
+| Evidence integrity | Source and cutoff declarations, frozen artifact checks, decision/audit references and candidate preconditions | Source truth, complete provenance and sound substantive attribution |
+| Evaluation records | Checks for fresh-session declarations, exposed cases, matched contexts, separate results and reviewer assessment | Actual independent performance and useful transfer |
+| Private previews | Checked draft candidates and exact manifests; assignment runs cannot use legacy live release | A separately authorized accepted-write path for this route |
+| Host execution | Instructions for separate contexts and access receipts | Real agent launching, tool/file isolation and authenticated receipts |
+
+The latest public verification ran **107 tests: 72 passed and 35 were skipped** because the private fixtures were unavailable. Package, skill and whitespace checks passed. These are structural checks on synthetic/public fixtures. They do not demonstrate improved analyst judgment, a live isolated-agent assignment or autonomous operation. [The review record](skill/last-skill-check.md) states the evidence and limits.
 
 ## Find your way
 
-| Folder | What you find there |
+| Location | Purpose |
 |---|---|
-| **[guides](guides/1-the-problem.md)** | Short guides. [Start with your own work](guides/5-how-to-start.md) |
-| **[skill](skill/SKILL.md)** | How the agent learns: the instructions, the prompts and [the checklists](skill/checklist/start-here.md) |
-| **[report-agents](report-agents/write-report/SKILL.md)** | Agents that use your lessons to write and check your work |
-| [code](code/tools/brain.py) | One script, the automation and the tests. Most people never need to open it |
-
-## What is proven, and what is not
-
-We would rather tell you now than let you find out later.
-
-| | |
-|---|---|
-| ✅ **Works today** | The skill, the notes, the search, the approval rules and the protection. The scripts are tested from an empty start, the way you would use them |
-| ✅ **Shown once** | The skill stopped its own wrong idea, on real data |
-| ⏳ **Not proven yet** | That the work gets better with these lessons. Please test it on your own work |
-| ❌ **Not built** | An agent that starts by itself. You start it |
-
-We also checked the skill against 153 points, on our own made-up sample: 64 pass, 53 fail. [See what is missing](skill/checklist/results-2026-12-13.md).
-
-**Start small.** Take one weekly report, read-only, next to your normal review. If a simple checklist works just as well, keep the checklist.
+| [Assignment walkthrough](guides/8-assignment-learning.md) | Follow the work from responsibility definition to a private preview and later evaluation |
+| [Learning coordinator](skill/SKILL.md) | Select an appropriate route and commission the required work |
+| [Lifecycle prompts](skill/lifecycle/define_responsibility.md) | Define competence, attempt, review, discover learning and evaluate subsequent performance |
+| [Assignment evidence contract](skill/references/assignment-evidence.md) | Read the record format, compatibility mapping and enforcement limits |
+| [Reporting agents](report-agents/write-report/SKILL.md) | Apply relevant approved guidance while performing an assignment |
+| [Assignment helper](code/tools/assignment.py) and [Brain helper](code/tools/brain.py) | Prepare/check private exercises and maintain existing approved-note workflows |
+| [Evaluation guide](guides/4-how-to-prove-it.md) | Compare alternatives, measure effort and accept simpler solutions when they suffice |
