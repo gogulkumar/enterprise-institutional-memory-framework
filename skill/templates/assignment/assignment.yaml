@@ -1,0 +1,57 @@
+# Fill these declarations from real permitted evidence. Empty values do not pass validation.
+schema_version: 1
+mode: private_preview
+assignment_id: ""
+cutoff: ""
+problem_ids: []
+profile_files: [responsibility.md, learning-profile.md, resources.md]
+baseline_files: [before.md, trace.md]
+context:
+  model: ""
+  task_skill: ""
+  profile: ""
+  tools: ""
+  evidence_packet: ""
+  brain: ""
+access:
+  analyst_session: ""
+  reviewer_session: ""
+  reference_exposed_before_freeze: false
+  isolation: unverified
+  receipt_ref: null
+brain_lookup:
+  status: unavailable  # empty, no_match, found or unavailable
+  receipt: ""
+sources: []
+# Source: id, path relative to repo, revision, known_at (ISO timestamp), family,
+# role (permitted/review_only/withheld), origin (source/teaching/generated/human_review/
+# business_outcome/evaluation), derived_from (source IDs), outcome_basis
+# (actual/forecast/unknown/not_applicable). Source files stay outside this run.
+decisions: []
+# Decision: id, problem_id, depends_on (earlier decision IDs), observation, question,
+# evidence [{source_id, locator, observation}], action, result, uncertainty,
+# next_check, disposition (continue/stop/escalate), reason.
+audit: []
+# Audit: id, decision_ids, source_ids, difference, finding (supported_error/
+# supported_success/later_information/unresolved/no_error), recommended_action,
+# diagnoses [{category, status, source_ids, decision_ids, reason}].
+# Categories: resource/knowledge/investigation/judgment/writing/retrieval/activation/
+# execution/profile/changed_world/unknown/no_error. Status: supported/hypothesis/unresolved.
+changes: []
+# Change: id, operation (create/update/retire/no_change/resource_fix/retrieval_fix/
+# task_skill_fix/profile_fix), audit_ids, source_ids, support_kind, reason.
+# Record changes also need target (repo-relative existing note layout), proposal
+# (run-relative draft), base_fingerprint (SHA256 bytes or "new"), and producer
+# {session_id, assigned_kind, isolation: host_attested, receipt_ref}. The producer
+# matches the draft author and owns one learning kind in a fresh context.
+# Support: observation/reported_claim/attributed_teaching/decision_guidance/
+# output_description/review_acceptance/business_outcome/behavioral_result.
+evaluations: []
+# Evaluation: id, case_id, stage (understanding/correction/generalization), change_ids,
+# result (pass/fail/mixed/untested), opportunity (applicable/inapplicable/none),
+# case_exposure (exposed/held_out/unknown), credit (none/retained_guidance/combined_changes),
+# control_context and candidate_context (same six keys as context above).
+# Observed results also need separate control_result and candidate_result artifact
+# paths relative to the run, a separate assessment artifact, control_session,
+# candidate_session, an independent reviewer_session and references_withheld: true.
+# Retained-guidance credit requires only brain to differ and host_receipt_ref for that test.

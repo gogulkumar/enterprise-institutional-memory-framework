@@ -26,9 +26,11 @@ If a file is missing, say which one, who owns it, and when a person must take ov
    ```
 
    Open each note that could change your answer.
-4. **Choose the main point.** If the team has a lesson about this, follow it. **If it has none, do not borrow a rule from the skill's examples.** Say which order you used and why, and ask if it is right.
+4. **Develop the direction and choose the main point.** Use the agreed responsibility and current Learning Profile when available. Relevant history and open expectations may change which question matters. Retrieve guidance as consequential observations emerge, test applicability and inspect discriminating evidence. If no learned note fits, make and verify a bounded choice using general competence and permitted sources. Explain consequential uncertainty; ask only for missing facts, authority or owner decisions that the evidence cannot settle. Do not borrow a team rule from the skill's examples.
 5. **Check the facts behind it.** Point to the file and place for every number and claim.
 6. **Write the draft.** Use short sentences. Keep what you know apart from what you think.
+
+At writing and verification, preserve qualifications established during analysis. Reopen a specific check if a proposed sentence exceeds the evidence. A forecast change is not proof of an actual outcome; an earlier generated explanation is not its own source. Missing persistence or specialist isolation does not block otherwise authorized delivery.
 
 ## What to hand over
 

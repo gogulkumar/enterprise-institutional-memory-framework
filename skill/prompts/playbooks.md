@@ -10,7 +10,9 @@ description: Use when the agent did not know how to do a piece of work, or did t
 
 ## What this is
 
-A playbook says **how**. It does not say whether the work matters. That is judgment.
+A playbook supplies a method. An investigation playbook helps choose the next discriminating question, evidence, branch and stopping point. An execution playbook carries out selected calculations or construction with checks. The importance of a finding and what to communicate remain judgment. Keep these roles distinct even when one coherent playbook combines them.
+
+Use optional `x-brain.playbook_role: investigation`, `execution` or `mixed` on existing `kind: steps` notes. Older notes remain valid. A missing exact playbook does not remove the task agent's ability to reason from permitted evidence and verify a temporary method.
 
 ## Proof you need
 
@@ -19,8 +21,8 @@ Two or more finished examples, the files they started from, and any notes or que
 ## How to investigate
 
 1. List what must be ready before step 1. Which file, which version, which access?
-2. Follow one finished example from start to end. Write down each step.
-3. Follow a second example. Where did the steps differ, and what made them differ? That is a decision point.
+2. Follow one supported example from start to end. Record observed actions; a finished output alone does not establish the hidden investigation path or rationale.
+3. Compare another example and a counterexample. Identify which observation activates a branch, what evidence could disconfirm it and when further work would not change the answer. Unobserved rationale remains a candidate, not established team practice.
 4. Find the checks. How did people know the result was right?
 5. Find what went wrong before. What did they do when a file was late or the totals did not match?
 6. Ask if there is a simpler way, or if a fixed check or script should do it.

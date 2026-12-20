@@ -63,6 +63,22 @@ We call the whole path the **Institutional Learning Loop**:
 
 Most changes are small and stop at step 2. Only a change with a reason worth keeping goes all the way.
 
+## Learning from an independent assignment
+
+The observer-agent branch also supports a private assignment exercise. Define the responsibility, develop the current Learning Profile and identify the evidence required. A fresh task agent attempts the work before seeing the reviewed answer. A separate reviewer traces successes and failures through available inputs, investigation choices, knowledge, judgment, writing, retrieval and execution. Only then does learning discovery propose the smallest warranted change.
+
+The Learning Profile describes required competence; the attempt records observed performance; the Brain holds reusable approved guidance. These remain distinct. The profile stays open to unfamiliar problems, and direct teaching or source study can still use a shorter route.
+
+After opening an ordinary learning run, initialize its optional assignment records:
+
+```bash
+python3 code/tools/assignment.py init brain/my-team/learning-runs/LR-001
+```
+
+Follow [the assignment evidence contract](skill/references/assignment-evidence.md) to fill the setup, freeze the first attempt, review decision attribution and build a checked private preview. This route cannot release live notes. Structural checks do not establish analytical improvement; matched fresh-agent correction and unfamiliar-case tests are still required.
+
+Five logical responsibilities use the existing note format: Knowledge, Playbooks, Judgment, Expectations and Memory. Expectations stay in the existing memory kinds; Playbooks distinguish investigation reasoning from execution mechanics. Existing records need no migration.
+
 ## What is a lesson?
 
 A **lesson** is one thing your team knows, written on one page, with proof.

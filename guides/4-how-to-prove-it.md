@@ -48,3 +48,11 @@ To check every part, use the [review checklist](../skill/checklist/learning-skil
 Stopping is a good result if the evidence says so.
 
 Next: [How to start](5-how-to-start.md)
+
+## Attribute improvement to the change tested
+
+Keep the assignment Learning Profile fixed when comparing retained guidance. Better inputs, a revised profile, a new model and a retrieval repair are legitimate improvements, but their combined effect cannot be assigned solely to the Brain. Record model, task skill, profile, tools, permitted evidence packet and Brain versions in both conditions.
+
+Understanding a lesson, correcting its original case and applying it on unfamiliar work are different achievements. A replay is exposed; a case used to design the profile is also exposed. A fresh session does not make either a holdout. An inapplicable lesson can be correctly ignored; no meaningful opportunity means untested. Retain control/candidate outputs and inspect regressions, unnecessary investigation and maintenance effort.
+
+The optional [assignment route](../skill/references/assignment-evidence.md) pins the first attempt, checks declared attribution and prepares a private preview. Hashes and declared host receipts do not measure improved judgment or enforce access by themselves. The host must provide real isolation. See [continuous evaluation](../skill/lifecycle/continuous_learning.md).

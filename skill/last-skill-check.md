@@ -2,9 +2,9 @@
 type: Skill check
 title: The last check of the skill
 description: Who checked the learning skill last, the exact version they checked, and why each part changed.
-fingerprint: 0e4eaa0182547fcf6c3b2c744467bdfc6e23ca7d8ef88d7c80cf4afe2bee850f
-checked_on: "2026-12-13"
-checked_by: "The AI agent that wrote the skill. Not independent."
+fingerprint: ce692b03a3c52a106b1147741178e172785aaa49ddc663b034fef30f56fd9311
+checked_on: "2026-12-20"
+checked_by: "Codex author review and synthetic structural tests. Not an independent task-performance evaluation."
 ---
 
 # The last check of the skill
@@ -29,7 +29,7 @@ checked_by: "The AI agent that wrote the skill. Not independent."
 | A definition for each of the 14 kinds, with what it is not | The kinds were only explained with questions and examples | L022 |
 | A used hidden case leaves the test set | A test could prove nothing | L106 |
 
-## Result
+## Result of the earlier review
 
 - **No step was removed.** Our own finance examples in the prompts were replaced with examples from other fields.
 - **A new team was tested:** the tests set up a support team from nothing and follow the whole path. That tests the **script**. Nobody has yet watched an AI agent use the skill for another team.
@@ -44,3 +44,26 @@ checked_by: "The AI agent that wrote the skill. Not independent."
 4. Put the new code, the date and your name at the top.
 
 The fingerprint covers the skill, the prompts and the references. If one letter changes, the check command reminds you to look again.
+
+## Assignment route revision on 2026-12-20
+
+The observer-agent revision adds an optional private assignment exercise while preserving the five entry points, original run files, fourteen note kinds, four storage families and legacy non-assignment release behavior.
+
+| Change | Problem addressed | Acceptance checks / executable evidence |
+|---|---|---|
+| Responsibility, current Learning Profile and resource setup | The agent could know a task name without a supported competence definition | L001-L004, L010-L013; profile/source/cutoff checks in test_assignment.py |
+| Open problem discovery, variable investigation path and sufficiency criteria | A profile could become a rigid or supposedly exhaustive checklist | L096-L105; lifecycle instructions; actual model behavior remains untested |
+| Frozen independent output, setup, located decisions and source bytes | Later review could silently improve the baseline or use later facts | L010-L012, L110-L116; mutation, exposure, hidden-parent and cutoff tests |
+| Evidence-backed, potentially ambiguous decision attribution | A result difference could invent an internal cause or create duplicate knowledge | L014-L020, L028-L041; audit evidence/coverage, multiple-contributor and later-information tests |
+| Compatible five-responsibility view and playbook roles | Reasoning/question selection could be lost when grouped with execution | L032-L037; optional role validation; no existing note migration |
+| Type-specific declared producer isolation | A coordinator could acquire all types through one role-play context | L014, L018-L021; producer kind/author/session tests; host enforcement remains external |
+| Checked private multi-candidate preview and blocked assignment release | A review exercise could change accepted notes before owner decision | L109, L117-L126; no-write, no-overwrite, all-candidate preflight and release guard tests |
+| Matched fresh-agent correction/generalization declarations | Design exposure or changed profiles/resources could masquerade as retained-guidance benefit | L106, L111-L116, L127-L142; exposure, result artifact, reviewer, context and attribution tests |
+
+Changed wording retains the earlier responsibilities: the edit-only job statement now includes independent assignments; the past-file and direct-teaching rows use proportionate routes; forced per-category notes give way to independently useful/governed records; investigation reasoning is made explicit within Playbooks; the writer can use bounded general competence when learned guidance is absent. No original specialist prompt or legacy run template was removed.
+
+The local helper checks declarations, paths, lineage, file integrity, candidate preconditions and selected evaluation conditions. It does not launch isolated agents, authenticate receipts/reviewers, assess all source meanings or prove improved judgment. No real team assignment, financial comparison or model benchmark was executed. Tests requiring private sample-company data remain skipped because those fixtures are absent.
+
+### Verification result
+
+The complete public suite ran 107 tests: 72 passed and 35 private-fixture tests were skipped. This includes 47 new synthetic assignment tests plus 25 retained public fresh-start/automation tests. The skipped tests require private sample data that is not present in this checkout. The package check, skill frontmatter validation and diff whitespace check also pass. These checks establish structural behavior and compatibility with the public fixtures; they do not establish improved analyst judgment or a real isolated-agent run.

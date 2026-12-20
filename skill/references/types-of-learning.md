@@ -8,6 +8,10 @@ description: What kinds of notes exist, what each one must contain, and which li
 
 "Ontology" is a big word for a simple idea: **agree on what kinds of things we know, and how they relate.** Then everyone, person or agent, puts the same thing in the same place.
 
+## Five responsibilities, compatible storage
+
+The assignment route describes five logical responsibilities: Knowledge, Playbooks, Judgment, Expectations and Memory. The existing four storage families remain authoritative: expectations and open watches keep their existing memory kinds. No folder/status/record migration is required. Playbooks retain distinct investigation reasoning and execution roles; optional `x-brain.playbook_role` records investigation, execution or mixed on `steps` notes. See [the assignment contract](assignment-evidence.md#five-responsibilities-and-existing-records).
+
 ## The family tree
 
 ```mermaid

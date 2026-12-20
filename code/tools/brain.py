@@ -58,7 +58,7 @@ PRIVATE = ["brain", "examples"]  # git ignores these, so public pages must not l
 TEMPLATES = "skill/templates"
 NAMES = "private-names.txt"  # git ignores this list, because it holds the names we must not publish
 CHECKED = ["guides", "skill", "examples", "brain", "report-agents", "code"]
-SKILL_FILES = ["SKILL.md", "prompts/*.md", "references/*.md"]
+SKILL_FILES = ["SKILL.md", "prompts/*.md", "references/*.md", "lifecycle/*.md", "templates/assignment/*"]
 TRIAL_MARK = "THIS_IS_A_TEST_COPY"
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 
@@ -284,6 +284,9 @@ def check_note(root, folder, text, rules=None, company=SAMPLE):
     problems += [f"missing 'x-brain: {key}'" for key in DETAILS if key not in details]
     if problems:
         return problems
+    role = details.get("playbook_role")
+    if role is not None and (details["kind"] != "steps" or role not in {"investigation", "execution", "mixed"}):
+        problems.append("playbook_role is investigation, execution or mixed, on steps notes only")
     kind = rules["kinds"].get(details["kind"])
     if not kind:
         return [f"'{details['kind']}' is not one of the kinds in types-of-learning.md"]
@@ -622,6 +625,8 @@ def retire(text, live):
 
 def release(root, run, now, company=SAMPLE):
     """Move an approved, tested proposal into the live brain. Refuse anything else."""
+    if (run / "assignment.yaml").exists():
+        raise Refused("assignment exercises stop at a private preview; they cannot use the legacy live release path")
     decision, live = live_target(root, run, company)
     brain = live.parent.parent
     proposal = run / "proposed.md"

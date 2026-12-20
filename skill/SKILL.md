@@ -1,11 +1,11 @@
 ---
 name: learn-from-work
-description: Find out why a person changed the work, and propose one small, tested improvement to the team's guidance. Use when someone says "learn this", corrects a draft, or shares past work, tables or files to study.
+description: Develop reusable understanding and decision guidance from authorized source study, teaching, reviews or independent assignment exercises. Use when asked to learn from work or improve future performance; propose checked changes for review.
 ---
 
-# Learn from a review
+# Learn from work and assignments
 
-**The job:** find the decision behind an edit, so the next draft is better without another hint.
+**The job:** develop supported understanding and decision guidance so a fresh agent can perform the next assignment better without repeated teaching.
 
 **The result:** a proposed note, with proof. You never change the live brain yourself.
 
@@ -29,12 +29,31 @@ description: Find out why a person changed the work, and propose one small, test
 
 If `brain/<team>/` does not exist yet, run `python3 code/tools/brain.py start NAME`, and ask the person to fill in the brief.
 
-## Five ways to start
+## Choose the learning route
+
+Use the least complicated route that can answer the request. Retrieval alone can answer what the team already knows. Direct teaching can establish a scoped convention or fact without an artificial reporting exercise. Source/process study can develop understanding from permitted evidence. A task attempt is useful when we need evidence of independent performance and decision attribution.
+
+For an unfamiliar or recurring assignment that needs a performance exercise, use this route:
+
+1. [Define the responsibility](lifecycle/define_responsibility.md).
+2. [Develop the Learning Profile](lifecycle/develop_learning_profile.md), then [establish required evidence](lifecycle/establish_resource_requirements.md).
+3. [Turn 1: perform and freeze the independent attempt](lifecycle/turn1_execution_and_audit.md).
+4. [Turn 2: compare evidence and attribute decisions](lifecycle/turn2_comparison_and_audit.md).
+5. [Turn 3: discover warranted learning](lifecycle/learning_discovery.md).
+6. [Prepare a checked private preview](lifecycle/approve_and_promote.md), then [evaluate correction and generalization](lifecycle/continuous_learning.md).
+
+The responsibility, required competence, source availability, attempt and approved guidance are separate records. The Learning Profile contains the current known problems and remains open to discovery. It does not prescribe every investigation step or assert that the agent is competent already. Preserve versions and source cutoffs across repeated occasions.
+
+The coordinator commissions substantive learning from one kind-specific specialist per fresh isolated context. It may inspect, route, compare, challenge and integrate; it does not invent missing specialist content. Host isolation must be real and evidenced. If unavailable, mark reusable acquisition blocked while independently authorized task work continues. Record observable actions and concise evidence/decision summaries, never private chain of thought.
+
+This new route follows [the assignment evidence contract](references/assignment-evidence.md) and stops at a private preview. The existing shorter routes and legacy review-run format below remain supported. Both use the same canonical subjects, current notes, evidence rules and ownership; no acquired/refined duplicate Brain is introduced.
+
+## Five existing entry points
 
 | How it starts | What to do first | How far to go |
 |---|---|---|
-| **Past files** to study | List the files. Choose one decision | All steps |
-| **A person explains** or corrects something | Save your own answer first, in `before.md`, if you still can | All steps |
+| **Past files** to study | Map purpose, regions, dates, subjects and inspection limits before choosing opportunities | Source study; use an assignment exercise only when independent performance needs testing |
+| **A person explains** or corrects something | Check authority, scope, evidence and whether the answer was already exposed | Short route for explicit facts/conventions; investigate uncertain reusable judgment |
 | **A reviewed draft** differs | Use [compare-review](../report-agents/compare-review/SKILL.md) first | Only the differences that nothing explains |
 | **One open question** | Read that question | Stop when it is answered |
 | **A quick answer** before a deadline | Look once in the files | Use it in this draft only. It **ends with this draft**. To keep it, start a run later |
@@ -98,7 +117,7 @@ Use the table in [the types of learning](references/types-of-learning.md). Then 
 | steps | [Playbooks](prompts/playbooks.md) |
 | choice | [Judgment](prompts/judgment.md) |
 
-One edit may hold several learnings. Write a separate note for each one.
+One source or edit may hold several learning opportunities. Keep independently reusable or independently governed understanding separately retrievable; keep operation-local guidance together when scope and lifecycle match. Do not force one note per category or append merely to show activity.
 
 **A fact and a choice need two separate investigations.** First find out what is true. Then find out why the person chose as they did. Write down both results, and only then compare them. A definition never explains a person's reason.
 
