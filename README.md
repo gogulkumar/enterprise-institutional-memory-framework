@@ -4,7 +4,7 @@
 
 **Can a fresh analyst do the next assignment better without asking the team to teach the same lesson again?**
 
-[The problem](#the-problem) · [Order of Problems](#00--define-the-job-and-map-its-problems) · [Order of Thinking](#03--follow-the-evidence-then-write-the-report) · [What carries forward](#09--decide-what-the-next-analyst-should-inherit) · [Proof of reuse](#18--find-out-whether-the-next-analyst-benefits) · [Try the Studio](#try-the-studio)
+[The problem](#the-problem) · [Order of Problems](#00--define-the-job-and-map-its-problems) · [Order of Thinking](#0305--follow-the-evidence-then-write-the-report) · [What carries forward](#0913--decide-what-the-next-analyst-should-inherit) · [Proof of reuse](#18--find-out-whether-the-next-analyst-benefits) · [Try the Studio](#try-the-studio)
 
 ## The problem
 
