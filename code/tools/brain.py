@@ -935,7 +935,7 @@ def main(argv=None):
                 team = start(root, args.name, dt.date.today()).relative_to(root).as_posix()
                 print(f"Ready: {team}\n\n1. Fill in {team}/topics.md and {team}/brief.md.\n"
                       f"2. Put your files in examples/{args.name}/.\n"
-                      "3. Tell your AI agent: Follow skill/SKILL.md. Learn from my draft and the reviewed version.")
+                      "3. Tell your AI agent: Follow skill/SKILL.md. Define the responsibility and evidence for my first assignment.")
             elif args.command == "learn":
                 print(f"Ready: {learn(root, args.title, dt.date.today(), args.company).relative_to(root).as_posix()}")
             elif args.command == "new":

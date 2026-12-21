@@ -10,7 +10,7 @@ A learning run is one folder that holds one investigation, from "why did this ch
 
 Nothing here is live. The agent that writes drafts never reads this folder.
 
-Two examples: the [README](../../README.md#a-real-lesson-from-start-to-end) shows a real run that failed its test. [This guide](../../guides/2-how-it-learns.md) follows a made-up one, step by step.
+This page covers individual note review. If assignment.yaml exists, follow the [three turns](../../guides/8-assignment-learning.md) instead. The assignment uses its own audit, preview and verification records and cannot use this release process.
 
 ## What is in a run
 

@@ -27,7 +27,7 @@ If there is no event behind it and no written policy, it is only an opinion. Do 
 
 ## Proof you need
 
-The draft, the version a person confirmed as reviewed, the numbers both were based on, any comments, and a few other weeks.
+Use the observed choice, the evidence available then and any authorized policy or attributed explanation. Where a reviewed pair exists, confirm its versions. Compare other occasions when available. An edit alone leaves motive open.
 
 ## How to investigate
 
@@ -87,7 +87,7 @@ The files show the choice but not the reason, and the reason would change future
 
 You can say what to do, why, what proves it, and when **not** to do it. Stop when more reading would not change the rule. Write down what is still unknown.
 
-**"No change" is a good result.** If the brain already says it, or it happened only once, write that down and stop.
+Separate a prescribed decision rule from a pattern inferred from examples. Keep the latter provisional until the counterexample is tested. Compare with the current subject and return no change if already covered. Stage any proposed text privately for review.
 
 ## What to write, and where
 

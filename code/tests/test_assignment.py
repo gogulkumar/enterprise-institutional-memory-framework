@@ -23,7 +23,7 @@ class AssignmentTest(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name) / "repo"
         shutil.copytree(REPO, self.root, ignore=shutil.ignore_patterns(
-            ".git", "brain", "examples", "private-names.txt", "__pycache__", "*.db*", "handoffs", ".venv"))
+            "node_modules", ".git", "brain", "examples", "private-names.txt", "__pycache__", "*.db*", "handoffs", ".venv"))
         brain.start(self.root, "support-team", dt.date(2030, 3, 1))
         self.run = brain.learn(self.root, "An independent support assignment", dt.date(2030, 3, 1), "support-team")
         exercise.init(self.root, self.run)

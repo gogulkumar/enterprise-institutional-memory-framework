@@ -1,0 +1,303 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #182f37;
+  background: #f5f7f8;
+  font:
+    15px/1.55 system-ui,
+    sans-serif;
+}
+aside {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 272px;
+  background: #102d36;
+  color: #e7f1ef;
+  padding: 30px 20px;
+  overflow: auto;
+}
+.brand,
+button,
+header,
+footer,
+.tags {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand {
+  font-size: 20px;
+  font-weight: 650;
+  margin: 0 8px 38px;
+}
+.brand svg,
+aside small {
+  color: #89d9c1;
+}
+small,
+dt {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  font-weight: 650;
+  color: #51717b;
+}
+button,
+select,
+input,
+textarea {
+  border: 1px solid #d4dfe2;
+  padding: 10px 13px;
+  border-radius: 9px;
+  font: inherit;
+  background: white;
+  color: inherit;
+}
+button,
+summary,
+select {
+  cursor: pointer;
+}
+button {
+  font-size: 14px;
+  font-weight: 550;
+}
+button:hover {
+  filter: brightness(0.94);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+aside button,
+aside select {
+  width: 100%;
+  background: transparent;
+  border-color: #345059;
+}
+aside select {
+  background: #1a3944;
+  margin-top: 8px;
+  font-size: 13px;
+}
+nav {
+  margin: 25px 0;
+}
+nav button {
+  text-align: left;
+  gap: 14px;
+  border: none;
+  padding: 13px;
+  margin: 5px 0;
+}
+nav span {
+  flex: 1;
+}
+nav small {
+  display: block;
+  font-size: 10px;
+}
+nav button:hover,
+nav .active {
+  background: #24515a;
+}
+.active {
+  box-shadow: inset 3px 0 #79d4b4;
+}
+main {
+  margin-left: 272px;
+  padding: 24px clamp(20px, 6vw, 105px) 70px;
+  max-width: 1300px;
+}
+header {
+  justify-content: space-between;
+  color: #536872;
+  font-size: 14px;
+}
+main > header {
+  padding-bottom: 18px;
+  border-bottom: 1px solid #dae3e5;
+}
+.intro {
+  margin: 32px 0;
+}
+.intro small {
+  color: #08735e;
+}
+h1,
+h3,
+h4,
+p {
+  margin: 6px 0 12px;
+}
+h1 {
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.16;
+  letter-spacing: -1.3px;
+}
+h3 {
+  font-size: 18px;
+  color: #183942;
+}
+h3:first-letter,
+label:first-letter,
+b:first-letter {
+  text-transform: uppercase;
+}
+.intro p {
+  font-size: 17px;
+  color: #516871;
+}
+article,
+form {
+  border: 1px solid #dee6e8;
+  border-radius: 15px;
+  background: white;
+  padding: 23px 26px;
+  margin: 16px 0;
+  box-shadow: 0 3px 6px #243c4405;
+  overflow-wrap: anywhere;
+}
+mark {
+  display: inline-block;
+  background: #e2f4ec;
+  color: #176750;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  font-weight: 600;
+}
+mark:first-letter {
+  text-transform: uppercase;
+}
+.tags {
+  flex-wrap: wrap;
+  margin-top: 19px;
+}
+.tags mark:last-child {
+  background: #e6ecf0;
+  color: #4b5967;
+}
+pre {
+  white-space: pre-wrap;
+  font: inherit;
+  margin: 4px 0;
+  color: #435860;
+}
+dl {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  gap: 7px;
+}
+dd {
+  margin: 0;
+}
+blockquote,
+section,
+[role="alert"] {
+  padding: 16px;
+  background: #f1f6f7;
+  margin: 14px 0;
+  border-radius: 8px;
+}
+blockquote {
+  border-left: 3px solid #159779;
+}
+[role="alert"] {
+  background: #ffeed9;
+  color: #763905;
+}
+footer {
+  justify-content: space-between;
+  margin: 26px 0;
+}
+.primary {
+  background: #086b5a;
+  border-color: transparent;
+  color: white;
+}
+footer .primary {
+  margin-left: auto;
+}
+.grid,
+.pair {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.grid article {
+  margin: 0;
+  padding: 16px;
+}
+.pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+label {
+  display: block;
+  font-weight: 550;
+  font-size: 14px;
+  margin: 12px 0;
+}
+input:not([type="checkbox"]),
+select,
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  font-weight: 400;
+}
+textarea {
+  min-height: 100px;
+}
+form button {
+  display: inline-flex;
+}
+details {
+  padding: 10px 0;
+}
+summary {
+  color: #08735e;
+}
+@media (max-width: 850px) {
+  aside {
+    position: static;
+    width: auto;
+    padding: 16px;
+  }
+  .brand {
+    margin: 0 0 10px;
+  }
+  nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 10px 0;
+  }
+  nav button {
+    padding: 7px;
+    font-size: 12px;
+    gap: 5px;
+  }
+  main {
+    margin: 0;
+    padding: 18px;
+  }
+  .grid,
+  .pair {
+    grid-template-columns: 1fr;
+  }
+  article,
+  form {
+    padding: 16px;
+  }
+  header {
+    flex-wrap: wrap;
+  }
+  dl {
+    display: block;
+  }
+  dd {
+    margin-bottom: 9px;
+  }
+}

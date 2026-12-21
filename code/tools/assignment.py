@@ -207,7 +207,7 @@ def freeze(root, run):
     return lock
 
 
-def validate(root, run):
+def validate(root, run, extra_evaluations=()):
     company, spec, sources, decisions, roots, payload = setup(root, run)
     lock = run / "baseline-lock.json"
     need(lock.is_file() and json.loads(lock.read_text()) == payload, "baseline, setup or permitted evidence changed after freeze")
@@ -274,6 +274,8 @@ def validate(root, run):
             problems = brain.check_note(root, target.parent.name, proposal.read_text(), company=company)
             need(not problems, "; ".join(problems))
     evaluations = rows(spec.get("evaluations"), "evaluations")
+    if extra_evaluations:
+        evaluations = rows([*evaluations.values(), *extra_evaluations], "evaluations")
     for e in evaluations.values():
         need(e.get("case_id"), "evaluation needs a case identity")
         need(e.get("stage") in {"understanding", "correction", "generalization"}, "unknown evaluation stage")

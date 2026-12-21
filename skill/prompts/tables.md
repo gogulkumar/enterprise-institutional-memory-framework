@@ -69,7 +69,7 @@ Nobody can say what one row means, two tables give different totals, or you need
 
 You can state the row, the key, every column you use, the traps and a total that proves the join.
 
-**"No change" is a good result.** If the brain already says it, or it happened only once, write that down and stop.
+One schema can establish a declared key. Test actual uniqueness and join coverage before relying on it. Compare with the current subject and return no change if already covered. Stage any proposed text privately for review.
 
 ## What to write, and where
 

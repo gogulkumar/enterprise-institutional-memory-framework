@@ -82,7 +82,7 @@ There is no date, no reason or no owner, or the date has passed and you cannot s
 
 A new person could check it on the right day without asking you anything.
 
-**"No change" is a good result.** If the brain already says it, or it happened only once, write that down and stop.
+One documented commitment can warrant follow-up. If the next update is silent, check the underlying outcome. Keep an unresolved watch distinct from a promise. Compare with the current subject and return no change if already covered. Stage any proposed text privately for review.
 
 ## What to write, and where
 

@@ -13,3 +13,5 @@ examples/
 
 # The names we must not publish. The list itself is private
 private-names.txt
+
+node_modules/

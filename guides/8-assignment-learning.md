@@ -33,9 +33,11 @@ This is a designed example. It is not an executed financial assignment or measur
 
 ## Use the private exercise records
 
-Open a team and learning run with the existing brain.py commands, then initialize the optional route:
+For the full file workflow, create the team once and use the run number printed by the second command. Use the [Studio](../README.md#try-learning-studio) to inspect the work at each handoff.
 
 ```bash
+python3 code/tools/brain.py start my-team
+python3 code/tools/brain.py --team my-team learn "Independent assignment"
 python3 code/tools/assignment.py init brain/my-team/learning-runs/LR-001
 ```
 
@@ -63,3 +65,9 @@ Understanding, original-case correction and unfamiliar-case generalization are s
 Hold the model, task skill, Learning Profile, tools and permitted evidence constant when claiming a retained-guidance contribution. Resource or profile repairs can be useful, but their gains belong to those changes or the combined condition. Cases used in profile design are already exposed. Clearing a session does not make them holdouts.
 
 The helper checks declarations, file integrity, reference structure and selected evaluation conditions. It does not evaluate the financial meaning, authenticate reviewers, enforce host isolation or demonstrate improved judgment. The public tests use synthetic fixtures. Compare actual task performance and human effort against strong instructions, raw retrieval and living playbooks before expanding the system.
+
+## Save a comparison after preview
+
+Select the run in Studio, open Verification and choose Record comparison. Choose the change, exposure and opportunity. Replace the suggested context versions with the actual conditions for each analyst. Enter both outputs and the independent assessment. Record any new critical error even if the original mistake disappeared.
+
+Studio saves a separate verification folder under the run, including the preview fingerprint, output files and assessment. It rechecks them on load. The original assignment.yaml and manifest stay fixed. The CLI checks the original file, while Studio also validates the later records. Studio assigns no automatic credit to the Brain. A changed model or task can contribute to the result.

@@ -6,7 +6,7 @@ The brain does not hold a script for every case. It gives the agent enough under
 
 ```mermaid
 flowchart LR
-    A[Read the draft] --> B[Find the claim that matters most]
+    A[Identify the decision and prior expectations] --> B[Choose a question that could change the answer]
     B --> C[Open the proof]
     C --> D{Could one more answer change the decision?}
     D -- Yes --> C
@@ -27,7 +27,7 @@ If it is a different group, the note does not apply. The agent must check and no
 
 ## Knowing when to stop
 
-The agent stops when one of these is true:
+Continue independent checks where possible. Qualify or stop the affected part when
 
 - another answer would not change the decision
 - the next file is not available

@@ -24,30 +24,12 @@ Use the draft that was sent, the reviewed version, and what people knew on that 
    python3 code/tools/brain.py find --task NAME-OF-THE-REPORT
    ```
 
-3. Put each difference in one group:
+3. For each consequential choice, identify the evidence available then, what the draft conveyed, what the reviewer conveyed and what each could support. Include correct choices, qualifications and omissions even if wording stayed the same.
+4. Trace the outcome through source availability, interpretation, investigation, selection and writing. A missed note may have been inaccessible, irrelevant or lost during handoff. Check the lookup and observable work before choosing a repair. Preserve several contributors or competing explanations where needed.
+5. Mark each explanation supported, hypothesis or unresolved. Separate later information from the original decision. Ask a targeted question only when its answer would change the remedy.
 
-| What you see | Group | What happens next |
-|---|---|---|
-| Only spelling or an isolated aesthetic preference changed | Style | Usually no durable learning; an explicitly prescribed recurring convention can use the short teaching route |
-| A source was missing or late | Input | Tell the person who owns the source |
-| A good note exists, but the search did not return it | Search | Fix the search |
-| The note was returned, but the draft ignored it | Job instructions | Fix the skill of that job |
-| The reviewer made a mistake | Question | Show the proof and ask |
-| Nothing explains it, and it could matter again | **Learn** | Start [the learning skill](../../skill/SKILL.md) with this one difference |
-| Nothing explains it, and it will not matter again | One time | Write it down. Nothing more |
+## Hand over the review
 
-Trace an issue backward through communicated meaning, writing handoff, findings, chosen checks and available inputs, then forward through its consequences. Several symptoms can share one cause. Mark each diagnosis supported, hypothesis or unresolved using observable evidence; do not infer the model's internal cause from its retrospective explanation. A later partner answer does not establish a failure at the original cutoff. Preserve supported successes, valid extra findings and competing explanations.
+Return the finding, source location, affected decisions, evidence for each diagnosis, remaining uncertainty and next action. Include useful successes, open developments and no-change findings. A person accepting wording grants no authority to save a general rule.
 
-For the full independent assignment route, use [Turn 2](../../skill/lifecycle/turn2_comparison_and_audit.md) after its first attempt is frozen. Classification is not permission to acquire all learning kinds or publish a rule.
-
-## What to hand over
-
-A table with the difference, the group, and the proof. Then one sentence: "Learn from these: ..." or "**Nothing to learn this time.**"
-
-## Do not
-
-- Guess why the person made a change.
-- Turn an isolated style preference into a lasting rule. An explicitly prescribed recurring convention can use the short teaching route.
-- Read the ledger or `test-answers/`.
-
-**You are done when** every difference has a group. "Nothing to learn" is a good result.
+For an assignment use [Turn 2](../../skill/lifecycle/turn2_comparison_and_audit.md) after freeze and pass the complete audit to [Turn 3](../../skill/lifecycle/learning_discovery.md). For a standalone comparison use [scoped learning](../../skill/SKILL.md) only where useful. Keep test answers and private records outside the task agent's reach.

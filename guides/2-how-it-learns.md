@@ -1,98 +1,35 @@
-# How it learns
+# Follow one decision through Learning Studio
 
-> Copying an edit is not learning. Learning is knowing when the same edit would be wrong.
+Open the [Studio](../README.md#try-learning-studio) and choose **New practice run**. This fictional case shows how the same evidence supports a financial conclusion while leaving an operational question open.
 
-Here is the story. An AI agent wrote a weekly note and led with **revenue, up $180M**. The reviewer removed that line and wrote **operating expenses, up $18M**.
+## Setup
 
-The team was $12M under its spending limit. Earlier hiring added $18M, so it was now $6M over. Someone had to decide what to do.
+Finance wants to know how much of the March underspend it can reallocate. A competent answer must distinguish a reduction in the total commitment from a change in timing. The schedule can establish the forecast across both months. Only Operations can confirm delivery.
 
-*The story is made up, and it is about finance. The steps are the same for any work: a support reply, a product text, a lesson plan.*
+## Turn 1 · Independent attempt
 
-## 1. Choose the decision to improve
+The draft recommends spending the 18k reduction. Inspect D1. The analyst stopped after checking March. Keep the original draft and its evidence intact, even after you see the problem.
 
-"Learn this" is too wide. The agent first names one decision. Here it is: which change goes first in the weekly note?
+## Turn 2 · Evidence review
 
-## 2. Save the starting point
+Check S1 yourself. March falls 18k and April rises 18k. The full commitment is unchanged. The recommendation lacks support. D1 establishes where the check stopped. It cannot tell you whether the analyst misunderstood the contract.
 
-What does today's guidance say? It says to sort by size. Is there already a rule about limits? No. If there were one, the agent would find out why it was missed, and would not write a second one.
+If the April schedule had arrived later, the review would change. The reviewer could still challenge a claim of permanent savings without expecting the analyst to know April’s number.
 
-## 3. Find the reason
+## Turn 3 · Learning discovery
 
-The agent opens the hiring plan and the spending limit. The sums show the team is now $6M over.
+The proposed repair asks the writer to reconcile the commitment before releasing budget. A confirmed cancellation could reduce the total, so a rule that treats every decrease as timing would fail. If a good rule already existed, inspect retrieval and use before duplicating it.
 
-It keeps three things apart:
+A partner commitment to confirm delivery would create a separate follow-up. Keep it open through a quiet update. Close it when the outcome is confirmed and retain only useful history.
 
-- **Proven:** the change puts the team over the limit.
-- **Told by a person:** the owner had to decide about the hiring dates.
-- **Unknown:** why the $180M line was removed.
+## Private preview
 
-First it decides what **kind** of learning this is, from a list of [fourteen kinds](../skill/references/types-of-learning.md). Each kind has a guide. Here there are two learnings: an event (the hiring dates moved) and a choice (what goes first).
+Inspect the exact remedy. This case needs a task change and has no new Brain draft. Check whether the repair would protect the next decision without suppressing genuine savings. The owner decides whether to use it.
 
-The unknown stays unknown. The agent does not invent a reason.
+## Verification
 
-## 4. Ask one good question
+Before looking at outputs, define success. The analyst should reconcile the total, avoid unsupported operational claims and preserve genuine reductions. Screen the repair for answer leakage. Give separate analysts the same inputs and only the candidate the proposed repair. Have another reviewer compare the results.
 
-Not "Can you explain this?" but:
+Choose **Record comparison**. Enter what actually happened, including any regression. Replaying this case tests correction. Use unfamiliar work to test transfer, including a situation where the repair should stay inactive. Any scenario described here has already been shown to you. If no opportunity occurred, record that the lesson remains untested.
 
-> "Earlier starts seem to put us $6M over the limit. What decision did that create?"
-
-The agent did its homework first, so the person can answer in one line.
-
-## 5. Propose one small change
-
-The story and the rule go to different places.
-
-| What | Where it goes | How long it is useful |
-|---|---|---|
-| "Hiring added $18M in Q4 2026" | Memory | This quarter |
-| "Check if a change breaks a limit" | Judgment | Every week, for any cost |
-
-There is no rule about $18M, and no rule about hiring.
-
-Before it goes on, the agent asks what it **missed**. It fills in a coverage map:
-
-| Level | The question | In this story |
-|---|---|---|
-| 1. See | What changed? | Done |
-| 2. Understand | What does it mean? | Done |
-| 3. Explain | Why did it matter? | Done for hiring. Open for revenue |
-| 4. Tell apart | When would the choice be different? | Thought through, but not seen in a real week |
-| 5. Reuse | Does it work for something new? | Not tested |
-
-## 6. Try to prove it wrong
-
-Before the test, we write down what should happen:
-
-| New case | The agent should |
-|---|---|
-| A supplier cost breaks the limit | Raise it |
-| The same cost, balanced by another | Stay quiet |
-| The limit is missing | Ask for it, and not claim it is broken |
-
-## 7. Test, then decide
-
-First, a reviewer who did not write the lesson checks that the agent understood it. They open the proof and ask five questions:
-
-1. What is a spending limit, and what is the cushion?
-2. Why did $18M matter more than its size suggests?
-3. Which sources prove it? What is still not proven?
-4. When would it be wrong to put a change like this first?
-5. A different cost goes up next week. How would you decide?
-
-Then two fresh sessions get the same case. One has the old note and one has the new note. A reviewer compares the drafts without knowing which is which.
-
-Last, the owner decides. Explaining a decision to the agent is **not** the same as approving a new rule.
-
-## If the new note is live, but nothing changes
-
-Find the real cause first:
-
-| What happened | What to fix |
-|---|---|
-| The note was not found | The search |
-| The note was found but not used | The job instructions |
-| The note was used and the result was still poor | The note |
-
-Writing the same lesson again does not fix the first two.
-
-Next: [How it thinks](3-how-it-thinks.md)
+The Studio records your assessment. It cannot establish who ran the comparison or whether a financial conclusion was sound.

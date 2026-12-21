@@ -4,7 +4,23 @@
 
 The Institutional Learning Loop gives an agent a way to discover what good work requires, attempt an assignment independently and investigate its decisions. It then proposes what should influence future work. A later agent must demonstrate whether that learning helps.
 
-[The problem](#the-problem) · [The approach](#the-answer) · [A worked example](#find-the-cause-before-writing-a-lesson) · [What carries forward](#what-should-carry-forward) · [Evidence of improvement](#how-we-find-out-whether-learning-helped) · [Start here](#start-with-one-private-assignment)
+[The problem](#the-problem) · [The approach](#the-answer) · [A worked example](#find-the-cause-before-writing-a-lesson) · [What carries forward](#what-should-carry-forward) · [Evidence of improvement](#how-we-find-out-whether-learning-helped) · [Open the Studio](#try-learning-studio) · [Full assignment](#start-with-one-private-assignment)
+
+## Try Learning Studio
+
+From the repository root with Node.js 22 or newer, npm and Python 3.10+ in an active virtual environment, run
+
+```bash
+python3 -m pip install -r requirements.txt
+npm ci --prefix studio
+npm start --prefix studio
+```
+
+Open [Learning Studio](http://127.0.0.1:4173) and choose **New practice run**. [Follow the expense example](guides/2-how-it-learns.md) from the original recommendation to its evidence, the proposed repair and a later test.
+
+Choose **New assignment** to capture a single decision with one original text source and a repair or no change. For linked decisions, multiple sources or specialist drafts, [prepare the full records](#start-with-one-private-assignment) and refresh the run list. The Studio reads the same local files and can freeze an attempt, check a preview and save comparisons.
+
+This is a local coordinator and reviewer workspace. Keep it outside the independent analyst’s access. Separate agents perform the work in their own sessions. The UI records their outputs and the reviewer’s assessment. It cannot launch isolated agents or publish guidance.
 
 ## The problem
 

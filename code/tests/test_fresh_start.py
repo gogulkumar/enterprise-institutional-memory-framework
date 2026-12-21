@@ -50,7 +50,7 @@ class FreshStartTest(unittest.TestCase):
         self.addCleanup(folder.cleanup)
         self.root = Path(folder.name).resolve() / "a folder with spaces"
         shutil.copytree(REPO, self.root, ignore=shutil.ignore_patterns(
-            ".git", "brain", "examples", "private-names.txt", "__pycache__", "*.db*", "handoffs", ".venv"))
+            "node_modules", ".git", "brain", "examples", "private-names.txt", "__pycache__", "*.db*", "handoffs", ".venv"))
 
     def tool(self, *words):
         done = subprocess.run([sys.executable, str(self.root / "code/tools/brain.py"), *words],

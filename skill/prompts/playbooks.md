@@ -16,7 +16,7 @@ Use optional `x-brain.playbook_role: investigation`, `execution` or `mixed` on e
 
 ## Proof you need
 
-Two or more finished examples, the files they started from, and any notes or queries from the work.
+Start with located inputs and observable actions or a documented procedure. Seek a contrasting case before claiming the method generalizes.
 
 ## How to investigate
 
@@ -59,7 +59,7 @@ Until a tool, a file or a rule in it changes. Check it again when someone skips 
 
 ## Compare with the brain
 
-Can an existing playbook be extended? If the steps are right but were skipped, fix the job instructions.
+Can an existing playbook be extended? If a check was skipped, determine whether it applied, reached the analyst and could be executed.
 
 ## Ask a person when
 
@@ -69,7 +69,7 @@ A step needs approval, a manual fix has no reason, or two people do it in differ
 
 The playbook says what you need, each step, each decision point, how to check the result, and what to do when it fails.
 
-**"No change" is a good result.** If the brain already says it, or it happened only once, write that down and stop.
+A single case can suggest a method. Describe what would reverse the branch and mark transfer untested until tried elsewhere. Compare with the current subject and return no change if already covered. Stage any proposed text privately for review.
 
 ## What to write, and where
 
@@ -77,4 +77,4 @@ A note for `brain/<company>/notes/playbooks/`. Code and templates stay with thei
 
 ## How it will be tested
 
-Give a fresh agent new files and the playbook. It should get the right result. Then take one file away. It should stop and name the missing file.
+Give a fresh agent new files and the playbook. It should get the right result. Then take one file away. An optional gap should narrow the affected conclusion. A missing essential basis should stop work that relies on it.

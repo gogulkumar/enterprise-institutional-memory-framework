@@ -73,7 +73,7 @@ You cannot tell if a delay is only timing or a real change, or two explanations 
 
 You can say what happened, when, what proves it, what else could explain it, and when to stop using it.
 
-**"No change" is a good result.** If the brain already says it, or it happened only once, write that down and stop.
+A single verified event can matter. Keep its date and scope. Require separate support for recurrence or cause. Compare with the current subject and return no change if already covered. Stage any proposed text privately for review.
 
 ## What to write, and where
 

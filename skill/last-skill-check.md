@@ -2,12 +2,18 @@
 type: Skill check
 title: The last check of the skill
 description: Who checked the learning skill last, the exact version they checked, and why each part changed.
-fingerprint: ce692b03a3c52a106b1147741178e172785aaa49ddc663b034fef30f56fd9311
+fingerprint: 88fdab83541a35e33f9e518e54f990a86b930c51c964f1628d06cb656db41ea6
 checked_on: "2026-12-20"
 checked_by: "Codex author review and synthetic structural tests. Not an independent task-performance evaluation."
 ---
 
 # The last check of the skill
+
+## Assignment and Studio review
+
+The coordinator now follows one assignment path. Individual note review remains available for scoped teaching. Review includes successful restraint and multiple possible causes. All six specialist guides distinguish one dated observation from evidence of recurrence. The writer checks quiet updates, offsets and operational uncertainty.
+
+Author checks covered a guided assignment, the fictional expense case, rejection of a reused analyst session and persistence of a separate assessment. Live host isolation and improved performance remain untested. The sections below describe previous revisions.
 
 ## What changed, and why
 

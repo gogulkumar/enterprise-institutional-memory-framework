@@ -15,7 +15,13 @@ Read the team's `brief.md` in `brain/<team>/`. It says who reads the report, whi
 
 If a file is missing, say which one, who owns it, and when a person must take over to meet the deadline.
 
-## Steps
+## Follow the story across updates
+
+Start with the reader’s decision. Check prior expectations against current evidence even in a quiet week. Separate offsetting drivers. A forecast can change without the event occurring. Ask for operational confirmation where the numbers only establish a relationship. Close settled issues and retain only relevant history. Revisit these duties as findings emerge.
+
+For a private attempt follow [Turn 1](../../skill/lifecycle/turn1_execution_and_audit.md) using only the supplied packet. Return the draft, evidence, open questions and observable decision summaries to the coordinator for freezing. The coordinator owns the run directory.
+
+## Checks to use as needed
 
 1. **Read the files.** Check that the parts add up to the totals.
 2. **List what is new or different.** Include small things. Do not choose the main point yet.

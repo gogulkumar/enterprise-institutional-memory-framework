@@ -1,56 +1,15 @@
-# How to start with your own work
+# Choose a starting point
 
-You do not need our examples, our field or our way of working. Start empty, with one job of your own.
+For a guided trial, [start Learning Studio](../README.md#try-learning-studio) and follow the [practice case](2-how-it-learns.md). For real work choose **New assignment** and enter a team name. This creates a local team if needed and a numbered run. Complete the team brief and topics before commissioning an attempt.
 
-## Set up (five minutes)
+Use the guided forms for one original text source, one decision and one proposed repair or no change. Review each stage before saving. The coordinator records the work returned by separate participants. Give the analyst only the permitted packet. Keep the reference, review workspace and test answers separate. Choose the saved run from the sidebar to resume.
 
-```bash
-python3 -m pip install -r requirements.txt
-python3 code/tools/brain.py start my-team
-```
+For multiple sources or decisions, or when a specialist will draft a reusable note, start with the [full assignment workflow](8-assignment-learning.md). Finish the files for each turn and refresh the Studio. Use the preview to inspect draft text and the verification screen to compare later outputs.
 
-This makes two folders on your computer. Git ignores both, so your work stays private.
+## When a shorter route fits
 
-| Folder | What goes there |
-|---|---|
-| `examples/my-team/` | Your files: a draft, the reviewed version, and the numbers or notes behind them |
-| `brain/my-team/` | What the skill learns from them. Fill in `topics.md` and `brief.md` first |
+- For a single question, use the evidence and answer it.
+- For an existing pair of drafts, [compare the versions](../report-agents/compare-review/SKILL.md) and disclose prior exposure.
+- For a documented definition or convention, verify its scope and authority. Follow [individual note review](../skill/references/how-a-run-works.md) if the team wants to retain it.
 
-## Your first lesson
-
-1. Find one piece of work that a person corrected. Put the draft and the reviewed version in `examples/my-team/`.
-2. Tell your AI agent:
-
-   > Follow skill/SKILL.md. Learn from these two files. Use only my files and my brief.
-
-3. Answer its one question, if it has one.
-4. Read what it proposes. Is it true for your team? If you approve it, it becomes part of your brain.
-
-## Go step by step
-
-You can stop after any step and keep what works.
-
-| Step | What you do | Go on only if |
-|---|---|---|
-| **1. Find the problem** | For a few weeks, write down what a person had to notice | The same kind of problem keeps coming back |
-| **2. Check drafts** | Use [check-draft](../report-agents/check-draft/SKILL.md), next to your normal review | It finds things that matter |
-| **3. Teach one lesson** | Turn one edit into a [learning run](../skill/references/how-a-run-works.md), and test it | It helps on a new case |
-| **4. Use the lessons** | Let [write-report](../report-agents/write-report/SKILL.md) use your approved notes | The drafts need fewer corrections |
-| **5. Come back on time** | Try a calendar reminder first. Then try the [watcher](7-working-alone.md) | Reminders are not enough |
-
-## Agree on this first
-
-- Which report or job do we start with?
-- Who reviews a lesson, who tests it, and who approves it?
-- Which files may the agent read?
-- Which mistakes are serious?
-- What makes us stop?
-
-## Stop at once if
-
-- something was sent without approval
-- the agent read a file it should not read
-- a deadline or an open question was lost
-- the work got worse after a change
-
-Next: [Scenarios](6-scenarios.md)
+Keep working files under the ignored team directories. Git exclusions do not control read access. The host must enforce access and separate sessions.

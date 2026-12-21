@@ -26,7 +26,7 @@ class BrainTest(unittest.TestCase):
         self.addCleanup(folder.cleanup)
         self.out = Path(folder.name).resolve()
         self.root = self.out / "repo"
-        shutil.copytree(REPO, self.root, ignore=shutil.ignore_patterns(".git", "__pycache__", "*.db*", ".venv"))
+        shutil.copytree(REPO, self.root, ignore=shutil.ignore_patterns("node_modules", ".git", "__pycache__", "*.db*", ".venv"))
         self.run = self.root / "brain/sample-company/learning-runs/LR-042"
 
     def names(self, **changes):

@@ -78,7 +78,7 @@ Two official sources disagree, nobody owns the definition, or a typed-in number 
 
 You can give the meaning, the source, who it helps, the dates it applies to and one case where it does not apply. Anything missing is written down as unknown.
 
-**"No change" is a good result.** If the brain already says it, or it happened only once, write that down and stop.
+An authoritative definition may need only one source. Check scope and revision before treating it as current. Compare with the current subject and return no change if already covered. Stage any proposed text privately for review.
 
 ## What to write, and where
 
