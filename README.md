@@ -203,3 +203,12 @@ The latest public verification ran **107 tests: 72 passed and 35 were skipped** 
 | [Reporting agents](report-agents/write-report/SKILL.md) | Apply relevant approved guidance while performing an assignment |
 | [Assignment helper](code/tools/assignment.py) and [Brain helper](code/tools/brain.py) | Prepare/check private exercises and maintain existing approved-note workflows |
 | [Evaluation guide](guides/4-how-to-prove-it.md) | Compare alternatives, measure effort and accept simpler solutions when they suffice |
+
+
+## Paired assignment execution gates
+
+The [execution contract](skill/references/execution-contract.md) defines all 17 checkpoints from preparation through owner review, plus the criteria for later reuse. The Studio now shows the ordered gates for every run and records evidence attestations separately from the existing practice forms.
+
+Supply existing evidence files relative to the selected run, a responsible session identity and a concise verified finding. The ledger pins file hashes and checks them again before advancing. Changed evidence, skipped gates, stale submissions and reused author identities at independent review checkpoints are rejected. Preserve the original run if pinned evidence changes.
+
+This is a coordinator evidence ledger. It does not launch isolated analyst sessions or certify their access restrictions. Existing practice forms remain a simplified exercise and do not automatically satisfy the gates. The Studio offers no live Brain publication action. Owner review and later performance evidence remain separate.

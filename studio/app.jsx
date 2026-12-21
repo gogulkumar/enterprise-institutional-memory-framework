@@ -1,3 +1,4 @@
+import Workflow from "./workflow.jsx";
 import Intake from "./intake.jsx";
 import React, { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
@@ -640,6 +641,7 @@ function App() {
             {step === 5 && (
               <Verify key={data.run} data={data} send={send} busy={busy} />
             )}
+            <Workflow key={data.run} run={data.run} />
             <footer>
               {step > 0 && <button onClick={() => move(step - 1)}>Back</button>}
               {step < limit && (

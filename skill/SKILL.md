@@ -7,6 +7,8 @@ description: Define what a recurring assignment requires, observe an independent
 
 Start with the decision the next person should be able to make. Return what happened, what the evidence establishes, what should change next time and what remains untested. Sometimes the best outcome is a better source, an open question or no change.
 
+For paired assignments, the [execution contract](references/execution-contract.md) defines all 17 ordered gates and the discovery and reuse criteria. Apply these gates before treating a run as independently verified. Existing practice records do not establish gate completion.
+
 ## Choose one route
 
 - **Own or improve a recurring assignment.** Follow setup and the three turns below. Resume from the last intact handoff. Use the [walkthrough](../guides/8-assignment-learning.md) for commands and [record contract](references/assignment-evidence.md) for fields.
@@ -33,7 +35,7 @@ The [task agent](lifecycle/turn1_execution_and_audit.md) chooses the **Order of 
 
 Follow open developments across updates. Separate offsetting effects, verify commitments against outcomes, revisit silent weeks and revise a view when evidence reverses. End active coverage when resolved. A revised forecast alone cannot establish what happened. Where records show a relationship but leave the operational cause open, retain the relationship and name the precise partner question.
 
-Hand over the reader's draft in before.md, located evidence and consequential actions in trace.md, and linked decisions in assignment.yaml. Include qualifications, guidance used, unresolved dependencies and stopping reasons. Preserve observable work without private reasoning. The coordinator freezes these records before revealing a reference. If the answer leaked, disclose exposure and use a different case for an independent test.
+Hand over the reader's draft in before.md, located evidence and consequential actions in trace.md, and linked decisions in assignment.yaml. Include qualifications, guidance used, unresolved dependencies and stopping reasons. Preserve observable work without private reasoning. The coordinator freezes the analysis before drafting, then records and freezes the complete Turn 1 package before revealing a reference. If the answer leaked, disclose exposure and use a different case for an independent test.
 
 ## Turn 2 · Which decisions stand up to review?
 

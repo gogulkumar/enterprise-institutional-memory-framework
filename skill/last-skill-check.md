@@ -2,12 +2,16 @@
 type: Skill check
 title: The last check of the skill
 description: Who checked the learning skill last, the exact version they checked, and why each part changed.
-fingerprint: 88fdab83541a35e33f9e518e54f990a86b930c51c964f1628d06cb656db41ea6
-checked_on: "2026-12-20"
+fingerprint: 9c898bcfed51576c87167a86a54e07d466d8919de25fdba5a36687a87b32e207
+checked_on: "2026-12-05"
 checked_by: "Codex author review and synthetic structural tests. Not an independent task-performance evaluation."
 ---
 
 # The last check of the skill
+
+## Execution gate revision
+
+Added the paired execution contract, evidence requirements, discovery stress tests and later reuse outcomes. Studio checks ordered coordinator attestations with pinned evidence. Host isolation, substantive independent review and improved task performance remain unverified. Existing simplified practice forms remain available and do not confer gate completion.
 
 ## Assignment and Studio review
 

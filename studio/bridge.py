@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "code/tools"))
 import assignment as a
 import brain
+import workflow
 
 
 def write_doc(run, name, body):
@@ -206,6 +207,10 @@ def main(data):
     preview = ROOT / "brain" / team / "private-previews" / number
     a.need(run.resolve() == run and preview.resolve() == preview, "Use local run directories.")
     a.run_home(ROOT, run)
+    if action == "gates":
+        return workflow.read(run)
+    if action == "gate_record":
+        return workflow.record(run, data["form"], data.get("revision"))
     spec = a.load(a.path_in(run, "assignment.yaml"))
     guided = (run / "studio.json").exists()
     history = json.loads(read_text(run, "studio.json")) if guided else []

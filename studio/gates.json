@@ -1,0 +1,104 @@
+[
+  {
+    "number": 1,
+    "title": "Prepared",
+    "stage": "Setup",
+    "evidence": "Neutral manifest, cutoff with timezone, pinned profile, source contract, inventory and permitted packet."
+  },
+  {
+    "number": 2,
+    "title": "Isolation verified",
+    "stage": "Setup",
+    "evidence": "Host evidence of restricted reads and writes, disabled external calls and excluded prior context."
+  },
+  {
+    "number": 3,
+    "title": "Analysis frozen",
+    "stage": "Turn 1",
+    "evidence": "Completed calculations, located evidence and limits, frozen before executive drafting."
+  },
+  {
+    "number": 4,
+    "title": "Draft recorded",
+    "stage": "Turn 1",
+    "evidence": "Draft and editorial decisions linked to verified findings, with figure identities checked."
+  },
+  {
+    "number": 5,
+    "title": "Turn 1 frozen",
+    "stage": "Turn 1",
+    "evidence": "Draft, observable audit record, evidence manifest and decision record, plus access audit."
+  },
+  {
+    "number": 6,
+    "title": "Independent math frozen",
+    "stage": "Turn 2",
+    "evidence": "Separate reviewer reproduces material calculations from cutoff inputs before human reference access."
+  },
+  {
+    "number": 7,
+    "title": "Reference released",
+    "stage": "Turn 2",
+    "evidence": "Matching edition and audience released after independent math, with excluded material withheld."
+  },
+  {
+    "number": 8,
+    "title": "Turn 2 frozen",
+    "stage": "Turn 2",
+    "evidence": "Reviewed comparison, supported attribution and owner questions. Raw flag tally remains private to Turn 2."
+  },
+  {
+    "number": 9,
+    "title": "Pair verified",
+    "stage": "Turn 3",
+    "evidence": "Trusted identities, artifact versions, coverage and permitted verified subset checked."
+  },
+  {
+    "number": 10,
+    "title": "Classified",
+    "stage": "Turn 3",
+    "evidence": "Each candidate has drawer, scope, subject, source, deliverable, assignment and learned-via tags."
+  },
+  {
+    "number": 11,
+    "title": "Lookup recorded",
+    "stage": "Turn 3",
+    "evidence": "Current notes, semantic overlap and reverse dependencies inspected, with lookup failures distinguished from empty storage."
+  },
+  {
+    "number": 12,
+    "title": "Discovery recorded",
+    "stage": "Turn 3",
+    "evidence": "Exact current and proposed text, evidence depth, five stress tests and explicit disposition for each finding."
+  },
+  {
+    "number": 13,
+    "title": "Independent review",
+    "stage": "Turn 3",
+    "evidence": "Fresh reviewer checks standalone clarity, evidence, exceptions and charter before discovery freezes."
+  },
+  {
+    "number": 14,
+    "title": "Validated",
+    "stage": "Review",
+    "evidence": "Candidate structure, controlled tags, privacy, dependencies and verified finding links checked."
+  },
+  {
+    "number": 15,
+    "title": "Preview",
+    "stage": "Review",
+    "evidence": "Isolated resulting store built with live notes, run records and backups unchanged."
+  },
+  {
+    "number": 16,
+    "title": "Preview reviewed",
+    "stage": "Review",
+    "evidence": "Independent reviewer checks retrieval, exclusions, reverse links and unrelated notes in the actual preview."
+  },
+  {
+    "number": 17,
+    "title": "Owner review",
+    "stage": "Review",
+    "evidence": "Per-item decision on exact reviewed text, including approve, edit, defer or reject. Silence grants no approval."
+  }
+]
