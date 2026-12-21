@@ -58,8 +58,8 @@ def handoff(row, job):
             f"- **Due:** {row['due'] or 'no set date'}\n{resumed}"
             f"{what_changed(row)}\n"
             "## Before you start\n\n"
-            "Check again which files and comparisons are allowed, and use the newest versions.\n"
-            "Draft only. A person decides what is sent.\n")
+            "Check again which files and comparisons are allowed, and use the versions permitted at the assignment cutoff.\n"
+            "Follow the route and first unverified gate. Draft and preview only. No publication permission is implied.\n")
 
 
 def next_jobs(root=store.ROOT, folder=store.HERE, now=None):

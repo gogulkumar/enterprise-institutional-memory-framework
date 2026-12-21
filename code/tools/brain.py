@@ -11,12 +11,12 @@ add --team NAME before the command. "check" always looks at all of them.
   brain.py new KIND                  print an empty note with the right sections
   brain.py find [--subject S] [--task T] [--date D] [--comparison C]
                                      list the notes a job may use
-  brain.py trial RUN_FOLDER OUT      make two clean copies (a and b) for a fair test
+  brain.py trial RUN_FOLDER OUT      disabled legacy shortcut; use the assignment preview
   brain.py fingerprint PATH          print the fingerprint of a file, or of the learning skill
-  brain.py release RUN_FOLDER        put an approved change into the live brain
+  brain.py release RUN_FOLDER        disabled in preview-only mode
   brain.py approve NOTE --by human:NAME
-                                     a person has checked a draft note: make it live
-  brain.py undo NOTE --by human:NAME go back to the version before
+                                     disabled in preview-only mode
+  brain.py undo NOTE --by human:NAME disabled in preview-only mode
   brain.py dispute NOTE --by NAME --why TEXT
                                      hide a note while people disagree about it
   brain.py settle NOTE --by human:NAME
@@ -42,24 +42,22 @@ except ImportError:
 ROOT = Path(__file__).resolve().parents[2]
 SAMPLE = "sample-company"
 KINDS = {"knowledge": "Knowledge", "memory": "Memory",
-         "playbooks": "Playbook", "judgment": "Judgment"}
-INTRO = {"knowledge": "What things mean", "memory": "What happened, and what is still open",
-         "playbooks": "How to do the work", "judgment": "What matters, and when to stop"}
+         "playbooks": "Playbook", "judgment": "Judgment", "expectations": "Expectation"}
+INTRO = {"knowledge": "What things mean", "memory": "Resolved history and known-then evidence",
+         "playbooks": "How to do the work", "judgment": "What matters, and when to stop", "expectations": "Open commitments and watches"}
 REQUIRED = ["type", "title", "description", "status", "sources", "generated", "stale_after", "x-brain"]
-DETAILS = ["kind", "subject", "also_called", "version", "owner", "scope", "comparison", "connected_to"]
+DETAILS = ["kind", "subject", "also_called", "version", "owner", "scope", "comparison", "connected_to", "drawer", "source", "deliverable", "assignment", "learned_via"]
 STATES = {"open", "met", "missed", "closed"}
 ENDED = STATES - {"open"}
-LEVELS = {"company", "team", "job"}
+LEVELS = {"org", "shared", "deliverables", "assignment"}
 SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
-RUN_FILES = ["run.md", "sources.md", "questions.md", "before.md", "evidence.md", "coverage.md",
-             "proposed.md", "test-plan.md", "after.md", "decision.md"]
+RUN_FILES = ["run.md"]
 # The check looks only here, so other folders in the repo can have their own rules.
 PRIVATE = ["brain", "examples"]  # git ignores these, so public pages must not link to them
 TEMPLATES = "skill/templates"
 NAMES = "private-names.txt"  # git ignores this list, because it holds the names we must not publish
 CHECKED = ["guides", "skill", "examples", "brain", "report-agents", "code"]
 SKILL_FILES = ["SKILL.md", "prompts/*.md", "references/*.md", "lifecycle/*.md", "templates/assignment/*"]
-TRIAL_MARK = "THIS_IS_A_TEST_COPY"
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 
 
@@ -131,7 +129,7 @@ def companies(root):
 
 
 def notes(root, company=SAMPLE):
-    """Every note in the four live folders, with its header."""
+    """Every note in the five drawers, with its header."""
     brain = home(root, company)
     for folder in KINDS:
         for path in sorted((brain / folder).glob("*.md")):
@@ -191,11 +189,8 @@ def held_back(root, company=SAMPLE):
             continue
         name = f"{folder}/{path.name}"
         approved = in_use(log, name)
-        on_trial = (root / TRIAL_MARK).exists() and (header.get("verified") or {}).get("by") == "process:trial-copy"
         if name in disputed:
             held[name] = f"people disagree about it: {disputed[name]}"
-        elif on_trial:
-            continue
         elif not approved:
             held[name] = "nobody has approved it"
         elif approved["fingerprint"] != fingerprint(path):
@@ -251,7 +246,7 @@ def build_graph(root, company=SAMPLE):
     lines += ["", "## Who each note helps", "", "| Note | Kind | Helps | Checked by a person | Check again on |", "|---|---|---|---|---|"]
     for name, header in live.items():
         scope = header["x-brain"]["scope"]
-        who = {"company": "The whole company", "team": "The finance team"}.get(scope["level"], ", ".join(scope["jobs"]))
+        who = {"org": "The organization", "shared": "Organization and scoped deliverables"}.get(scope["level"], ", ".join(scope["jobs"]))
         state = "Yes" if header["status"] == "stable" else "**Not yet**"
         lines.append(f"| {title(name)} | {header['x-brain']['kind']} | {who} | {state} | {header['stale_after']} |")
     alone = [name for name in live if not any(name in (a, b) for a, _, b in links)]
@@ -284,6 +279,13 @@ def check_note(root, folder, text, rules=None, company=SAMPLE):
     problems += [f"missing 'x-brain: {key}'" for key in DETAILS if key not in details]
     if problems:
         return problems
+    if details.get("drawer") != folder:
+        problems.append("drawer must match the storage folder")
+    for tag in ("source", "deliverable", "assignment"):
+        if not isinstance(details.get(tag), list) or not details[tag]:
+            problems.append(f"{tag} needs a nonempty list")
+    if details.get("learned_via") not in {"paired_learning", "direct_teaching", "human_feedback", "post_ship_review", "ordinary_investigation", "policy_charter", "owner_escalation"}:
+        problems.append("learned_via must name a controlled provenance channel")
     role = details.get("playbook_role")
     if role is not None and (details["kind"] != "steps" or role not in {"investigation", "execution", "mixed"}):
         problems.append("playbook_role is investigation, execution or mixed, on steps notes only")
@@ -298,17 +300,18 @@ def check_note(root, folder, text, rules=None, company=SAMPLE):
         problems.append("comparison should be 'any', or the one comparison this note is for")
     scope = details["scope"]
     if scope.get("level") not in LEVELS or not isinstance(scope.get("jobs"), list) or not scope["jobs"]:
-        problems.append("scope needs a level (company, team or job) and a list of jobs")
-    elif (scope["level"] == "job") == ("all" in scope["jobs"]):
-        problems.append("scope: name the jobs for the level 'job', and use [all] for team and company")
+        problems.append("scope needs org, shared, deliverables or assignment and a list of jobs")
+    elif scope["level"] in {"deliverables", "assignment"} and "all" in scope["jobs"]:
+        problems.append("deliverables and assignment scopes need exact job identities")
+    if not isinstance(scope.get("include_chat"), bool) or (scope.get("level") in {"deliverables", "assignment"} and scope.get("include_chat")):
+        problems.append("scope must declare include_chat; local scopes cannot enter general chat")
 
     # Who added it, who checked it, and what it is based on
     if not (header["generated"] or {}).get("by") or not header["generated"].get("at"):
         problems.append("generated needs 'by' and 'at': who added it, and when")
     verified = header.get("verified") or {}
     checker = str(verified.get("by", "")) if isinstance(verified, dict) else ""
-    on_trial = checker == "process:trial-copy" and (root / TRIAL_MARK).exists()
-    if header["status"] == "stable" and not checker.startswith("human:") and not on_trial:
+    if header["status"] == "stable" and not checker.startswith("human:"):
         problems.append("a live note must be verified by a person ('human:...')")
     for source in header["sources"]:
         if not source.get("version"):
@@ -332,10 +335,18 @@ def check_note(root, folder, text, rules=None, company=SAMPLE):
                  if not found.get(name, "").strip()]
     links = details["connected_to"]
     ways = [link.get("how") for link in links]
-    if folder == "memory" and not (valid.get("from") and valid.get("to")):
+    if folder in {"memory", "expectations"} and not (valid.get("from") and valid.get("to")):
         problems.append("a memory note needs 'valid' with a first and last day")
     if details["kind"] in {"expectation", "watch"} and details.get("state") not in STATES:
         problems.append(f"it needs a state: {', '.join(sorted(STATES))}")
+    if folder == "memory":
+        for field in ("resolved_at", "known_then", "known_now"):
+            if not details.get(field): problems.append(f"resolved history requires {field}")
+    if folder == "expectations":
+        for field in ("settlement", "break_condition"):
+            if not details.get(field): problems.append(f"active expectations require {field}")
+        if details["kind"] == "expectation" and details.get("commitment_type") not in {"owner_commitment", "analyst_inference"}:
+            problems.append("expectation must distinguish owner commitment from analyst inference")
     if details["kind"] == "expectation" and not details.get("expected_by"):
         problems.append("an expectation needs 'expected_by'")
     if details["kind"] in {"expectation", "watch"} and "watches" not in ways:
@@ -423,25 +434,16 @@ def check_jobs(root):
 
 
 def check_runs(root, company=SAMPLE):
-    """Every learning run has all its files, and its sources have not changed."""
-    problems = []
-    for run in sorted(home(root, company).with_name("learning-runs").glob("LR-*")):
-        missing = [name for name in RUN_FILES if not (run / name).is_file()]
-        problems += [f"{run.name}: {name} is missing" for name in missing]
-        if "sources.md" not in missing:
-            for source in read(run / "sources.md")[0].get("files") or []:
-                path = root / source["file"]
-                if not path.is_file():
-                    problems.append(f"{run.name}: the source {source['file']} does not exist")
-                elif fingerprint(path) != source["fingerprint"]:
-                    problems.append(f"{run.name}: the source {source['file']} changed after it was used as proof")
-        if "proposed.md" in missing or "decision.md" in missing:
+    """Validate version 2 records. Legacy runs remain read-only history."""
+    import assignment
+    problems=[]
+    for run in sorted(home(root,company).with_name("learning-runs").glob("LR-*")):
+        if not (run/"run.json").exists():
             continue
-        if read(run / "proposed.md")[0].get("status") == "not written yet":
-            continue
-        folder = Path(read(run / "decision.md")[0]["target"] or "").parent.name
-        problems += [f"{run.name}/proposed.md: {problem}" for problem in
-                     check_note(root, folder, (run / "proposed.md").read_text(encoding="utf-8"), company=company)]
+        try:
+            assignment.status(run)
+        except (ValueError, OSError, KeyError, TypeError) as error:
+            problems.append(f"{run.name}: {error}")
     return problems
 
 
@@ -474,6 +476,9 @@ def check(root, today):
     for path in sorted(pages):
         relative = path.relative_to(root)
         if any(part.startswith(".") or part == "handoffs" for part in relative.parts):
+            continue
+        if relative.parts[0] == "brain" and any(part in {"gates", "private-previews"} for part in relative.parts):
+            # Frozen snapshots are checked by their engine, not as public website pages.
             continue
         text = path.read_text(encoding="utf-8")
         try:
@@ -549,7 +554,14 @@ def find(root, task=None, date=None, comparison=None, subject=None, company=SAMP
                 root, folder, path.read_text(encoding="utf-8"), rules, company):
             continue
         details = header["x-brain"]
+        verified = header.get("verified") or {}
+        if not drafts and (not verified.get("at") or day(verified["at"]) > date):
+            continue
+        if day(header["stale_after"]) <= date:
+            continue
         if f"{folder}/{path.name}" in held or (details.get("state") in ENDED and not ended):
+            continue
+        if not task and not details["scope"].get("include_chat", False):
             continue
         if task and not {task, "all"} & set(details["scope"]["jobs"]):
             continue
@@ -565,132 +577,14 @@ def find(root, task=None, date=None, comparison=None, subject=None, company=SAMP
 
 # ---------- trial ----------
 
-def make_live(text, checker, now):
-    """Turn a draft into a live note, with the name of who checked it."""
-    stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
-    return text.replace("\nstatus: draft\n",
-                        f'\nstatus: stable\nverified: {{by: "{checker}", at: "{stamp}"}}\n', 1)
-
-
-def live_target(root, run, company=SAMPLE):
-    """The live note that a run wants to change."""
-    decision = read(run / "decision.md")[0]
-    brain = home(root, company).resolve()
-    live = (root / decision["target"]).resolve()
-    if live.parent.parent != brain or live.parent.name not in KINDS or live.suffix != ".md":
-        raise Refused("the target must be a note in one of the four folders of this team's brain")
-    if not live.is_file() and decision["live_fingerprint_at_start"] != "new":
-        raise Refused("there is no such note. For a new one, write: live_fingerprint_at_start: new")
-    return decision, live
-
-
 def trial(root, run, out, now, company=SAMPLE):
-    """Copy a = today's brain. Copy b = the same, with the proposed note.
-
-    Only the files a draft needs are copied. Learning runs, the ledger and the
-    answer key stay behind, so the agent cannot see the answer.
-    """
-    if out.exists():
-        raise Refused(f"{out} already exists. Choose a new folder")
-    if out == root or root in out.parents:
-        raise Refused("choose a folder outside this repo, so the agent cannot find the answers")
-    decision, _ = live_target(root, run, company)
-    for name in ("a", "b"):
-        copy = out / name
-        for folder in (f"brain/{company}/notes", "report-agents", "code/tools",
-                       "skill/references"):
-            shutil.copytree(root / folder, copy / folder, ignore=shutil.ignore_patterns("__pycache__", "history", "graph.md"))
-        for case in sorted((root / "examples" / company / "practice-cases").glob("case-*")):
-            shutil.copytree(case, copy / "cases" / case.name)
-        (copy / TRIAL_MARK).write_text("A copy for testing. Do not use it for real work.\n", encoding="utf-8")
-    swapped = out / "b" / decision["target"]
-    swapped.parent.mkdir(exist_ok=True)
-    swapped.write_text(make_live((run / "proposed.md").read_text(encoding="utf-8"),
-                                 "process:trial-copy", now), encoding="utf-8")
-    write_safely(home(out / "b", company) / "index.md", build_index(out / "b", company))
-
-
-# ---------- release ----------
-
-def retire(text, live):
-    """Mark an old version as replaced, and fix its links for the history folder.
-
-    The history folder is one step down from the brain, like the live folders, so links
-    to other folders still work. Links inside the same folder need the folder name.
-    """
-    text = text.replace("\nstatus: stable\n",
-                        f"\nstatus: deprecated\nsuperseded_by: /{live.parent.name}/{live.name}\n", 1)
-    return re.sub(r"\]\((?!\.\./|[a-z]+:|#|/)", f"](../{live.parent.name}/", text)
+    """Reserved legacy command. Live publication is disabled."""
+    raise Refused("This version ends at private preview. Live publication and legacy trial shortcuts are disabled.")
 
 
 def release(root, run, now, company=SAMPLE):
-    """Move an approved, tested proposal into the live brain. Refuse anything else."""
-    if (run / "assignment.yaml").exists():
-        raise Refused("assignment exercises stop at a private preview; they cannot use the legacy live release path")
-    decision, live = live_target(root, run, company)
-    brain = live.parent.parent
-    proposal = run / "proposed.md"
-    header, _ = read(proposal)
-    review, test, approval = decision["review"], decision["test"], decision["approval"]
-    author = header["generated"]["by"]
-    simple_fact = review["result"] == "not needed" and live.parent.name == "knowledge" and review["notes"]
-    if review["result"] != "pass" and not simple_fact:
-        raise Refused(f"the review result is '{review['result']}', not 'pass'")
-    if review["opened_the_proof"] is not True:
-        raise Refused("the reviewer has not opened the proof")
-    if review["still_open"]:
-        raise Refused("the reviewer listed a problem that is still open")
-    if test["result"] != "pass":
-        raise Refused(f"the test result is '{test['result']}', not 'pass'")
-    if approval["decision"] != "approved":
-        raise Refused(f"the owner's decision is '{approval['decision']}', not 'approved'")
-    if not str(approval["by"]).startswith("human:"):
-        raise Refused("a person must approve the change ('human:...')")
-    if not review["by"] or not test["by"] or author in {review["by"], test["by"], approval["by"]}:
-        raise Refused("the author cannot review, test or approve their own change")
-    current = fingerprint(proposal)
-    if any(part["proposed_fingerprint"] != current for part in (review, test, approval)):
-        raise Refused("the proposed text is not the text that was reviewed, tested and approved")
-    if header.get("status") != "draft":
-        raise Refused("the proposed note should have the status 'draft'")
-    if decision["live_fingerprint_at_start"] == "new":
-        if live.exists():
-            raise Refused("a note with this name is already live. Compare them and test again")
-        if header["x-brain"]["version"] != 1:
-            raise Refused("the version of a new note should be 1")
-        text = make_live(proposal.read_text(encoding="utf-8"), approval["by"], now)
-        problems = check_note(root, live.parent.name, text, company=company)
-        if problems:
-            raise Refused("; ".join(problems))
-        live.parent.mkdir(exist_ok=True)
-        write_safely(live, text)
-        record(root, company, live, approval["by"], now, run.name)
-        rebuild(root, company)
-        return live
-    if fingerprint(live) != decision["live_fingerprint_at_start"]:
-        raise Refused("the live note changed after this proposal was written. Compare them and test again")
-    name = f"{live.parent.name}/{live.name}"
-    if name in held_back(root, company):
-        raise Refused(f"the live note cannot be replaced yet: {held_back(root, company)[name]}")
-    old_header, _ = read(live)
-    old = old_header["x-brain"]["version"]
-    last = max([old, *(a["version"] for a in approvals(root, company)["approvals"] if a["note"] == name)])
-    if header["x-brain"]["version"] != last + 1:
-        raise Refused(f"the new version should be {last + 1}")
-
-    text = make_live(proposal.read_text(encoding="utf-8"), approval["by"], now)
-    problems = check_note(root, live.parent.name, text, company=company)
-    if problems:
-        raise Refused("; ".join(problems))
-
-    history = brain / "history"
-    history.mkdir(exist_ok=True)
-    kept = retire(live.read_text(encoding="utf-8"), live)
-    write_safely(history / f"{live.stem}.v{old}.md", kept)
-    write_safely(live, text)
-    record(root, company, live, approval["by"], now, run.name)
-    rebuild(root, company)
-    return live
+    """Reserved legacy command. Live publication is disabled."""
+    raise Refused("This version ends at private preview. Live publication and legacy trial shortcuts are disabled.")
 
 
 def person(by):
@@ -706,51 +600,13 @@ def note_at(root, company, path):
 
 
 def approve(root, path, by, now, company=SAMPLE):
-    """A person checked a draft against its sources. Make it live, and save its fingerprint."""
-    person(by)
-    live, name = note_at(root, company, path)
-    header, _ = read(live)
-    if in_use(approvals(root, company), name):
-        raise Refused("this note is already live. Change it with a learning run, not by hand")
-    if header["generated"]["by"] == by and header["status"] == "draft":
-        raise Refused("the author cannot approve their own note")
-    before = live.read_text(encoding="utf-8")
-    text = make_live(before, by, now)
-    problems = check_note(root, live.parent.name, text, company=company)
-    if problems:
-        raise Refused("; ".join(problems))
-    write_safely(live, text)
-    record(root, company, live, by, now, "checked by a person")
-    rebuild(root, company)
-    return live
+    """Reserved legacy command. Live publication is disabled."""
+    raise Refused("This version ends at private preview. Live publication and legacy trial shortcuts are disabled.")
 
 
 def undo(root, path, by, now, company=SAMPLE):
-    """Bring back the version before. The saved fingerprint proves that the text is the same."""
-    person(by)
-    live, name = note_at(root, company, path)
-    log = approvals(root, company)
-    current = in_use(log, name)
-    older = [a for a in log["approvals"] if a["note"] == name and a["state"] == "replaced"]
-    if not current or not older:
-        raise Refused("there is no version before this one")
-    history, last = live.parent.parent / "history", older[-1]
-    saved = history / f"{live.stem}.v{last['version']}.md"
-    if not saved.is_file():
-        raise Refused(f"{saved.name} is missing from the history folder")
-    text = saved.read_text(encoding="utf-8").replace(
-        f"\nstatus: deprecated\nsuperseded_by: /{name}\n", "\nstatus: stable\n", 1)
-    text = text.replace(f"](../{live.parent.name}/", "](")
-    if hashlib.sha256(text.encode()).hexdigest() != last["fingerprint"]:
-        raise Refused("the saved version is not the text that was approved")
-    write_safely(history / f"{live.stem}.v{current['version']}.undone.md",
-                 retire(live.read_text(encoding="utf-8"), live))
-    write_safely(live, text)
-    current["state"] = "undone"
-    last["state"] = "in use"
-    save_approvals(root, company, log)
-    rebuild(root, company)
-    return live
+    """Reserved legacy command. Live publication is disabled."""
+    raise Refused("This version ends at private preview. Live publication and legacy trial shortcuts are disabled.")
 
 
 def dispute(root, path, by, why, now, company=SAMPLE):
@@ -804,14 +660,9 @@ def start(root, name, today):
 
 
 def learn(root, title, today, company):
-    """A new learning run, with the next free number."""
-    runs = home(root, company).with_name("learning-runs")
-    runs.mkdir(exist_ok=True)
-    used = [int(match[1]) for path in runs.iterdir() if (match := re.fullmatch(r"LR-(\d+)", path.name))]
-    run = runs / f"LR-{max(used, default=0) + 1:03d}"
-    copy_templates(root / TEMPLATES / "run", run, {"run": run.name, "team": company, "today": today.isoformat(),
-                                                   "title": title.replace('"', "'").replace("\n", " ")})
-    return run
+    """Create a version 2 paired assignment using the shared engine."""
+    import assignment
+    return assignment.create(root, company, title)
 
 
 def pick_team(root, asked, path):
@@ -840,8 +691,13 @@ def blank(root, kind):
     rule = rules["kinds"][kind]
     extra = {"expectation": '  state: open\n  expected_by: ""\n', "watch": "  state: open\n",
              "choice": '  learned_period: {from: "", to: ""}   # or policy: the name of the written rule\n'}.get(kind, "")
-    if rule["folder"] == "memory":
+    if rule["folder"] in {"memory", "expectations"}:
         extra = '  valid: {from: "", to: ""}\n' + extra
+    if rule["folder"] == "memory":
+        extra += '  resolved_at: ""\n  known_then: ""\n  known_now: ""\n'
+    if rule["folder"] == "expectations":
+        extra += '  settlement: ""\n  break_condition: ""\n'
+        if kind == "expectation": extra += '  commitment_type: ""\n'
     names = ["In short", *rule["sections"], *rules["every_note"][1:]]
     return (f"""---
 type: {rule['type']}
@@ -854,11 +710,16 @@ generated: {{by: "", at: ""}}
 stale_after: ""
 x-brain:
   kind: {kind}
+  drawer: {rule['folder']}
+  source: []
+  deliverable: []
+  assignment: []
+  learned_via: ""
   subject:
   also_called: []
   version: 1
   owner:
-  scope: {{level: job, jobs: []}}
+  scope: {{level: assignment, jobs: [], include_chat: false}}
   comparison: any
 {extra}  connected_to:
     - {{note: "", how: "", why: ""}}

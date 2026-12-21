@@ -80,51 +80,16 @@ class FreshStartTest(unittest.TestCase):
             self.assertEqual(code, 0, said)
             self.assertIn(number, said)
         run = self.root / "brain" / TEAM / "learning-runs/LR-002"
-        self.assertEqual({page.name for page in run.iterdir()}, set(brain.RUN_FILES))
+        self.assertEqual({page.name for page in run.iterdir()}, {"run.json", "gates", "transfers"})
         self.assertEqual(self.tool("check"), (0, "All good.\n"))
 
-    def test_the_whole_path_from_first_lesson_to_undo(self):
+    def test_live_write_shortcuts_are_disabled(self):
         self.tool("start", TEAM)
-        rules = brain.ontology(self.root)
-        notes = brain.home(self.root, TEAM)
-        event = notes / "memory/late-parcels.md"
-        event.write_text(note("event", rules["kinds"]["event"], "event.parcels", "late parcels", rules,
-                              '  valid: {from: "2030-03-01", to: "2031-03-01"}\n'), encoding="utf-8")
-        self.assertIn("Approved", self.tool("approve", str(event), "--by", "human:lead")[1])
-
-        self.tool("learn", "What goes first in a reply?")
-        run = self.root / "brain" / TEAM / "learning-runs/LR-001"
-        live = notes / "judgment/first-line.md"
-
-        def propose(version):
-            text = note("choice", rules["kinds"]["choice"], "reply.first", "first line", rules,
-                        '  learned_period: {from: "2030-03-01", to: "2030-03-04"}\n',
-                        '[{note: /memory/late-parcels.md, how: learned_from, why: "it started here"}]')
-            (run / "proposed.md").write_text(text.replace("version: 1", f"version: {version}"), encoding="utf-8")
-            decision, body = brain.read(run / "decision.md")
-            mark = brain.fingerprint(run / "proposed.md")
-            decision["target"] = live.relative_to(self.root).as_posix()
-            decision["live_fingerprint_at_start"] = brain.fingerprint(live) if live.exists() else "new"
-            decision["review"].update(result="pass", by="human:reviewer", opened_the_proof=True, proposed_fingerprint=mark)
-            decision["test"].update(result="pass", by="human:tester", proposed_fingerprint=mark)
-            decision["approval"].update(decision="approved", by="human:lead", proposed_fingerprint=mark)
-            (run / "decision.md").write_text(f"---\n{yaml.safe_dump(decision)}---\n{body}", encoding="utf-8")
-
-        propose(1)
-        brain.trial(self.root, run, self.root.parent / "trial", NOW, TEAM)
-        found = [len(list(brain.find(self.root.parent / "trial" / copy, "support-replies", NOW.date(), company=TEAM)))
-                 for copy in ("a", "b")]
-        self.assertEqual(found, [1, 2])
-        self.assertIn("Released", self.tool("release", str(run))[1])
-        self.assertIn("already live", self.tool("release", str(run))[1])
-        self.assertIn("first-line", self.tool("find", "--subject", "first line", "--date", "2030-03-04")[1])
-        first = live.read_bytes()
-
-        propose(2)
-        self.assertIn("Released", self.tool("release", str(run))[1])
-        self.assertIn("Back to version 1", self.tool("undo", str(live), "--by", "human:lead")[1])
-        self.assertEqual(live.read_bytes(), first)
-        self.assertEqual(self.tool("check"), (0, "All good.\n"))
+        for command in ("release", "trial", "approve", "undo"):
+            with self.assertRaises(brain.Refused):
+                if command == "trial": brain.trial(self.root, self.root, self.root / "out", NOW, TEAM)
+                elif command == "release": brain.release(self.root, self.root, NOW, TEAM)
+                else: getattr(brain,command)(self.root,self.root,"human:owner",NOW,TEAM)
 
     def test_with_two_teams_the_tool_asks_which_one(self):
         self.tool("start", TEAM)

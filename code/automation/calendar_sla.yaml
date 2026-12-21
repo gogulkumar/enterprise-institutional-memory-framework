@@ -1,10 +1,2 @@
-# When your work is due. Only a person changes this file.
-# It is empty on purpose. Copy the example, remove the # signs, and use your own work.
-
+# Supply actual owner-confirmed dates and readiness conditions.
 deadlines: []
-#  - id: monthly-report-2027-01
-#    task_skill: write-report
-#    due: "2027-01-15"
-#    start_days_before: 2
-#    priority: P0                                  # P0 is the most urgent, P3 the least
-#    ready_when_file_exists: examples/my-team/january.csv

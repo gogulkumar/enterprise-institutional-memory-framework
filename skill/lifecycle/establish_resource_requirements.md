@@ -1,15 +1,11 @@
 ---
 type: Learning lifecycle
-title: Establish resource requirements
-description: Identify evidence needed for each problem and the conclusions blocked by missing inputs.
+title: Establish the source contract
+description: Establish the source contract
 ---
 
-# Establish the evidence required
+# Establish the source contract
 
-For each current problem, identify what evidence would settle it, its authorized owner, revision, time available and inspection limits. Separate essential inputs, optional corroboration and withheld review material. A list of required resources neither grants access nor proves a source exists.
+Separate required resources, approved role access, actual cutoff inventory and evidence used. Pin cutoff with timezone, revisions and availability. Distinguish missing data from missing guidance, restricted access and unassessed capability. Copies share provenance and do not add independent support. Inventory gaps limit dependent conclusions. Prepare the neutral analyst packet and keep review materials outside it. Gates 1 and 2 precede real blind execution.
 
-Record what each source can establish: numerical/operational observation, explicitly reported claim, attributed teaching, generated output, scoped human acceptance, actual business outcome or actual behavioral evaluation. Follow derivation and provenance families through summaries and copies. Generated statements cannot confirm themselves. Repeated human teaching is not independent confirmation. An expectation or forecast is not a realized outcome; acceptance is not proof of every inference.
-
-An unavailable optional schedule limits dependent conclusions. An invalid reporting basis or answer exposure may invalidate an independent exercise. Ask the smallest owner question that matters; keep unrelated supported work moving. The resource remedy may be sufficient without a Brain change.
-
-Return the source requirements, permitted source contract, cutoff, missing dependencies and affected decisions. Prepare separate learner/reviewer access through the host. [The evidence contract](../references/assignment-evidence.md) defines the declarations and their limits.
+Follow the [execution contract](../references/execution-contract.md).

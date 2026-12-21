@@ -1,24 +1,9 @@
 ---
-type: Learning run
-title: "{run}: {title}"
-description: "One investigation by {team}. Not finished yet."
-status: started
-started: "{today}"
+type: Template
+title: Assignment outcome
+description: Assignment outcome
 ---
 
-# {run}: {title}
+# Assignment outcome
 
-## What happened
-
-## The decision to improve
-
-## Starting point
-
-- **What the brain says today:**
-- **Did a note already cover this?**
-
-## What we learned
-
-## What we do not know
-
-## Next step
+Describe the mandate, what went right or wrong, what was learned, the proposed next action and what remains unproved. The version 2 engine stores gate records separately. This page is a writing aid and grants no transition or publication permission.

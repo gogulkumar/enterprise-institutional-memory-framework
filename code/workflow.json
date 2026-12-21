@@ -1,0 +1,310 @@
+{
+  "schema_version": 2,
+  "mode": "private_preview",
+  "gates": [
+    {
+      "number": 1,
+      "title": "Prepared",
+      "stage": "Setup",
+      "evidence": "Neutral manifest, cutoff with timezone, pinned profile, source contract, inventory and permitted packet.",
+      "fields": {
+        "assignment": "text",
+        "cutoff": "timestamp",
+        "profile_version": "text",
+        "charter": "text",
+        "source_contract": "text",
+        "inventory": "text",
+        "authorization": "text",
+        "cadence": "text",
+        "packet": "text",
+        "lookup_status": [
+          "empty",
+          "found",
+          "no_match",
+          "unavailable"
+        ]
+      },
+      "role": "coordinator"
+    },
+    {
+      "number": 2,
+      "title": "Isolation verified",
+      "stage": "Setup",
+      "evidence": "Host evidence of restricted reads and writes, disabled external calls and excluded prior context.",
+      "fields": {
+        "host_receipt": "text",
+        "read_boundary": "text",
+        "write_boundary": "text",
+        "external_tools_disabled": "boolean",
+        "prior_context_excluded": "boolean",
+        "delegation_disabled": "boolean"
+      },
+      "role": "coordinator"
+    },
+    {
+      "number": 3,
+      "title": "Analysis frozen",
+      "stage": "Turn 1",
+      "evidence": "Completed calculations, located evidence and limits, frozen before executive drafting.",
+      "fields": {
+        "analysis": "text",
+        "calculations": "text",
+        "evidence_manifest": "text",
+        "limits": "text",
+        "draft_absent": "boolean",
+        "access_audit": "text"
+      },
+      "role": "analyst"
+    },
+    {
+      "number": 4,
+      "title": "Draft recorded",
+      "stage": "Turn 1",
+      "evidence": "Draft and editorial decisions linked to verified findings, with figure identities checked.",
+      "fields": {
+        "draft": "text",
+        "editorial_decisions": "text",
+        "figure_checks": "text",
+        "package_check": "text"
+      },
+      "role": "analyst"
+    },
+    {
+      "number": 5,
+      "title": "Turn 1 frozen",
+      "stage": "Turn 1",
+      "evidence": "Draft, observable audit record, evidence manifest and decision record, plus access audit.",
+      "fields": {
+        "access_audit": "text",
+        "plain_language_review": "text",
+        "contamination_absent": "boolean"
+      },
+      "role": "coordinator"
+    },
+    {
+      "number": 6,
+      "title": "Independent math frozen",
+      "stage": "Turn 2",
+      "evidence": "Separate reviewer reproduces material calculations from cutoff inputs before human reference access.",
+      "fields": {
+        "independent_math": "text",
+        "tie_outs": "text",
+        "reference_unopened": "boolean"
+      },
+      "role": "reviewer"
+    },
+    {
+      "number": 7,
+      "title": "Reference released",
+      "stage": "Turn 2",
+      "evidence": "Matching edition and audience released after independent math, with excluded material withheld.",
+      "fields": {
+        "reference": "text",
+        "edition": "text",
+        "audience": "text",
+        "basis": "text",
+        "exclusions": "text"
+      },
+      "role": "coordinator"
+    },
+    {
+      "number": 8,
+      "title": "Turn 2 frozen",
+      "stage": "Turn 2",
+      "evidence": "Reviewed comparison, supported attribution and owner questions. Raw flag tally remains private to Turn 2.",
+      "fields": {
+        "findings": "json",
+        "comparison": "text",
+        "continuity": "text",
+        "private_flags": "json",
+        "owner_questions": "text"
+      },
+      "role": "reviewer",
+      "examples": {
+        "findings": [
+          {
+            "id": "F1",
+            "bucket": "confirmed_catch",
+            "evidence": "",
+            "conclusion": ""
+          }
+        ],
+        "private_flags": []
+      }
+    },
+    {
+      "number": 9,
+      "title": "Pair verified",
+      "stage": "Turn 3",
+      "evidence": "Trusted identities, artifact versions, coverage and permitted verified subset checked.",
+      "fields": {
+        "status": [
+          "verified",
+          "partial",
+          "blocked"
+        ],
+        "verified_finding_ids": "json",
+        "pair_check": "text"
+      },
+      "role": "coordinator",
+      "examples": {
+        "verified_finding_ids": [
+          "F1"
+        ]
+      }
+    },
+    {
+      "number": 10,
+      "title": "Classified",
+      "stage": "Turn 3",
+      "evidence": "Each candidate has drawer, scope, subject, source, deliverable, assignment and learned-via tags.",
+      "fields": {
+        "candidates": "json"
+      },
+      "role": "learner",
+      "examples": {
+        "candidates": [
+          {
+            "id": "C1",
+            "finding_ids": [
+              "F1"
+            ],
+            "evidence_depth": "observation",
+            "tags": {
+              "drawer": "knowledge",
+              "scope": {
+                "level": "assignment",
+                "jobs": [
+                  "assignment-name"
+                ],
+                "include_chat": false
+              },
+              "subject": "subject.name",
+              "source": [
+                "registered-source-type"
+              ],
+              "deliverable": [
+                "deliverable-name"
+              ],
+              "assignment": [
+                "assignment-name"
+              ],
+              "learned_via": "paired_learning"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "number": 11,
+      "title": "Lookup recorded",
+      "stage": "Turn 3",
+      "evidence": "Current notes, semantic overlap and reverse dependencies inspected, with lookup failures distinguished from empty storage.",
+      "fields": {
+        "lookup_status": [
+          "empty",
+          "found",
+          "no_match",
+          "unavailable"
+        ],
+        "lookup_results": "text",
+        "reverse_dependencies": "text"
+      },
+      "role": "learner"
+    },
+    {
+      "number": 12,
+      "title": "Discovery recorded",
+      "stage": "Turn 3",
+      "evidence": "Exact current and proposed text, evidence depth, five stress tests and explicit disposition for each finding.",
+      "fields": {
+        "changes": "json",
+        "outcome": "text"
+      },
+      "role": "learner",
+      "examples": {
+        "changes": [
+          {
+            "id": "C1",
+            "disposition": "no_change",
+            "reason": "",
+            "stress_tests": {
+              "baseline": "",
+              "event_deduplication": "",
+              "reversal": "",
+              "three_regimes": "",
+              "adjacent_and_combined": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "number": 13,
+      "title": "Independent review",
+      "stage": "Turn 3",
+      "evidence": "Fresh reviewer checks standalone clarity, evidence, exceptions and charter before discovery freezes.",
+      "fields": {
+        "review": "text",
+        "passed": "boolean"
+      },
+      "role": "discovery_reviewer"
+    },
+    {
+      "number": 14,
+      "title": "Validated",
+      "stage": "Review",
+      "evidence": "Candidate structure, controlled tags, privacy, dependencies and verified finding links checked.",
+      "fields": {
+        "validation": "text",
+        "passed": "boolean"
+      },
+      "role": "coordinator"
+    },
+    {
+      "number": 15,
+      "title": "Preview",
+      "stage": "Review",
+      "evidence": "Isolated resulting store built with live notes, run records and backups unchanged.",
+      "fields": {
+        "preview_request": "text"
+      },
+      "role": "coordinator"
+    },
+    {
+      "number": 16,
+      "title": "Preview reviewed",
+      "stage": "Review",
+      "evidence": "Independent reviewer checks retrieval, exclusions, reverse links and unrelated notes in the actual preview.",
+      "fields": {
+        "retrieval_check": "text",
+        "exclusions_check": "text",
+        "dependencies_check": "text",
+        "unrelated_notes_check": "text",
+        "passed": "boolean"
+      },
+      "role": "preview_reviewer"
+    },
+    {
+      "number": 17,
+      "title": "Owner review",
+      "stage": "Review",
+      "evidence": "Per-item decision on exact reviewed text, including approve, edit, defer or reject. Silence grants no approval.",
+      "fields": {
+        "decisions": "json",
+        "outcome": "text",
+        "unproved": "text"
+      },
+      "role": "owner",
+      "examples": {
+        "decisions": [
+          {
+            "id": "C1",
+            "decision": "defer",
+            "proposal_fingerprint": ""
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,8 +1,2 @@
-# The only files the watcher may look at. Only a person changes this file.
-# It is empty on purpose. Copy the example, remove the # signs, and use your own files.
-
+# Explicit owner-selected source events. Copies do not add independent evidence.
 sources: []
-#  - id: reviewed-report
-#    path: examples/my-team/reviewed.md
-#    job: compare-review         # compare first. Learning starts only if nothing explains the change
-#    priority: P2

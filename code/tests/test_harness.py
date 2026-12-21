@@ -160,6 +160,10 @@ class HarnessTest(unittest.TestCase):
         self.assertEqual(self.status(1), "done")
 
     def test_question_limit_and_quiet_dates(self):
+        config = self.folder / "guardrails.yaml"
+        rules = yaml.safe_load(config.read_text())
+        rules["quiet_dates"] = [{"from": "2027-01-04", "to": "2027-01-15"}]
+        config.write_text(yaml.safe_dump(rules))
         self.watch()
         for value in "2345":
             self.change_plan(f"a,{value}\n")

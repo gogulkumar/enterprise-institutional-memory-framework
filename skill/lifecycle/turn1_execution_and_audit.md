@@ -1,17 +1,13 @@
 ---
 type: Learning lifecycle
-title: Execute the assignment independently
-description: Preserve permitted evidence and observable decisions before exposing the reviewed answer.
+title: Turn 1 analysis and drafting
+description: Turn 1 analysis and drafting
 ---
 
-# Turn 1: independent execution
+# Turn 1 analysis and drafting
 
-Give a fresh task agent the responsibility, pinned Learning Profile, permitted evidence, applicable approved notes and authorized tools. Withhold reference answers, correction lists, prior case-specific lessons and reviewer material. The host must enforce context and tool access; a folder list, hash or role heading does not provide isolation. Record the actual host receipt or mark independence unverified.
+Use only permitted cutoff inputs and approved guidance. Verify units, signs, definitions, comparisons and tie-outs. Investigate material offsets and alternatives using evidence. Preserve missing values and unresolved residuals. Record observable checks and concise conclusions, without private reasoning.
 
-Check approved guidance without confusing an empty Brain, no match and a failed lookup. General reasoning remains available when no learned note fits. Do not infer team preferences from examples or stop all delivery because persistent acquisition is unavailable.
+Freeze calculations, evidence manifest and limits at Gate 3 before drafting. Then record editorial selection, figure identity and package consistency at Gate 4. Return to analysis only through an explicit new reviewed record if an unchecked claim appears. Gate 5 freezes the package and access review. Missing inputs are blocked dependencies. A partner question names the unexplained gap, relevance and exact question after permitted checks are exhausted. Contamination prevents an independence claim.
 
-Follow the actual observations. Develop consequential questions, choose discriminating checks and revisit earlier findings as evidence changes. The profile names responsibilities, not a mandatory thought sequence. Stop or qualify when permitted work cannot change the conclusion or a consequential dependency remains unavailable. Preserve qualifications through the analysis-to-writing handoff.
-
-Save the original output in before.md and observable evidence/actions in trace.md and assignment.yaml: problem ID, located observation, prior decision dependencies, action, finding, uncertainty, next check, decision and concise reason. Do not request private chain of thought or fabricate a past rationale after seeing the answer.
-
-Run assignment.py freeze before any reviewer-reference exposure. It pins the setup, profiles, permitted source bytes, output and decision summaries. It refuses a second freeze. Exposure or missing host isolation must be disclosed; a checksum cannot retrospectively make an attempt independent.
+Follow the [execution contract](../references/execution-contract.md).

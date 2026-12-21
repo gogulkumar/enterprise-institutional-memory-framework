@@ -66,6 +66,8 @@ Diagnose the failed layer before repair. Check domain facts, historical interpre
 
 Cross-assignment reuse needs both owners to confirm definitions, evidence rights and audiences. An authorized report producer retrieves active approved notes through ordinary scoped lookup. Review packets and raw private tallies remain outside that handoff.
 
-## Studio support and limits
+## Shared runtime and limits
 
-The Studio displays all gates and can pin supplied evidence in an ordered coordinator ledger. It checks order, unchanged evidence, concurrent changes and reviewer identities. Gate entries are coordinator attestations. The Studio does not launch isolated analysts, inspect external host enforcement, or certify that supplied evidence satisfies its substantive claim. Existing six-stage practice records are retained as practice records and never converted automatically into verified gates. Gate 17 records review evidence and provides no live write or publication action.
+The [catalog](../../code/workflow.json) supplies all required fields to both the CLI and Studio. The engine validates ordered submissions, independent identities, verified finding links, seven tags, stress-test records, candidate structure and exact owner fingerprints. Gate 15 builds the complete resulting note store. Role exports omit private flags and exclude coordinator inventory details from analyst packets.
+
+Version 1 exercises remain read-only history. The old six-stage UI and stand-alone attestation ledger have been removed. New records use the shared version 2 engine. The engine enforces record integrity and structural requirements. Hosts must still enforce physical isolation and authenticate actors. Substantive evidence cannot be certified from a text field alone.

@@ -1,43 +1,53 @@
-# The jobs the agent can do: when each one starts, what it needs, and when it is finished.
-# Only a person changes this file. The dispatcher reads it to find the right instructions.
-
+# Queue eligibility does not complete gates or grant publication permission.
 responsibilities:
-  - id: write-report
-    skill: report-agents/write-report/SKILL.md
-    starts_when: A person asks for a report, or its deadline is near and its files are ready.
-    needs: [the team's brief, the files named in the brief]
-    finished_when: Every claim has a source, and each open question has an owner.
-    if_blocked: Name the missing file and its owner. Tell a person in time to meet the deadline by hand.
-    continues_when: The missing file arrives, or the question is answered.
-
-  - id: check-draft
-    skill: report-agents/check-draft/SKILL.md
-    starts_when: A person asks for a review, or a source behind an open claim changes.
-    needs: [the draft, the files behind it]
-    finished_when: The most important claim is tested, or the missing proof is named.
-    if_blocked: Give the safer wording and keep the question open.
-    continues_when: The missing proof arrives. Test only the claim it affects.
-
-  - id: compare-review
-    skill: report-agents/compare-review/SKILL.md
-    starts_when: A person confirmed a reviewed version that differs from the draft.
-    needs: [the draft that was sent, the version a person confirmed as reviewed]
-    finished_when: Every difference has a group. "Nothing to learn" is a good result.
-    if_blocked: If nobody confirmed the review, stop and say so.
-    continues_when: A person confirms the review.
-
-  - id: learn-from-work
-    skill: skill/SKILL.md
-    starts_when: A person says "learn this", or compare-review found a difference that nothing explains.
-    needs: [the draft, the version a person confirmed as reviewed, a topic on the scope list]
-    finished_when: A change is ready for testing, or the run says why no change is needed.
-    if_blocked: Save the run with its open question. Other findings may go ahead.
-    continues_when: The person who can answer gives a real answer to that question.
-
-  - id: keep-memory-current
-    skill: report-agents/keep-memory-current/SKILL.md
-    starts_when: Actuals arrive, a period ends, or a note is past its review date.
-    needs: [the notes to review, the actuals for the period]
-    finished_when: Each note under review is kept, changed, closed, or has a new review date.
-    if_blocked: Keep the expectation open and say what is missing.
-    continues_when: The actuals arrive.
+- id: write-report
+  skill: report-agents/write-report/SKILL.md
+  starts_when: A person asks for a report, or its deadline is near and its files are
+    ready.
+  needs:
+  - the team's brief
+  - the files named in the brief
+  finished_when: Every claim has a source, and each open question has an owner.
+  if_blocked: Name the missing file and its owner. Tell a person in time to meet the
+    deadline by hand.
+  continues_when: The missing file arrives, or the question is answered.
+- id: check-draft
+  skill: report-agents/check-draft/SKILL.md
+  starts_when: A person asks for a review, or a source behind an open claim changes.
+  needs:
+  - the draft
+  - the files behind it
+  finished_when: The most important claim is tested, or the missing proof is named.
+  if_blocked: Give the safer wording and keep the question open.
+  continues_when: The missing proof arrives. Test only the claim it affects.
+- id: compare-review
+  skill: report-agents/compare-review/SKILL.md
+  starts_when: A person confirmed a reviewed version that differs from the draft.
+  needs:
+  - the draft that was sent
+  - the version a person confirmed as reviewed
+  finished_when: Every difference has a group. "Nothing to learn" is a good result.
+  if_blocked: If nobody confirmed the review, stop and say so.
+  continues_when: A person confirms the review.
+- id: learn-from-work
+  skill: skill/SKILL.md
+  starts_when: An authorized learning question, verified assignment or source investigation
+    is ready.
+  needs:
+  - team charter
+  - defined route and scope
+  - permitted source evidence
+  finished_when: Verified findings have reviewed dispositions and a private preview
+    or explicit no change.
+  if_blocked: Save the run with its open question. Other findings may go ahead.
+  continues_when: The person who can answer gives a real answer to that question.
+- id: keep-memory-current
+  skill: report-agents/keep-memory-current/SKILL.md
+  starts_when: Actuals arrive, a period ends, or a note is past its review date.
+  needs:
+  - the notes to review
+  - the actuals for the period
+  finished_when: Each note under review is kept, changed, closed, or has a new review
+    date.
+  if_blocked: Keep the expectation open and say what is missing.
+  continues_when: The actuals arrive.
